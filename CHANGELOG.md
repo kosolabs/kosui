@@ -1,5 +1,27 @@
 # kosui
 
+## [0.6.0](https://github.com/kosolabs/kosui/compare/v0.5.1...v0.6.0) (2026-11-30)
+
+
+### ⚠ BREAKING CHANGES
+
+* Rename Box to Surface ([#244](https://github.com/kosolabs/kosui/issues/244))
+* Plain is the neutral color and inherit matches its surroundings ([#243](https://github.com/kosolabs/kosui/issues/243))
+
+### Features
+
+* Plain is the neutral color and inherit matches its surroundings ([#243](https://github.com/kosolabs/kosui/issues/243)) ([11a84ef](https://github.com/kosolabs/kosui/commit/11a84ef07400a33dd7c104dfcf57eebdd573f6b1))
+
+
+### Bug Fixes
+
+* A tap outside a popover only closes it ([#225](https://github.com/kosolabs/kosui/issues/225)) ([867beb4](https://github.com/kosolabs/kosui/commit/867beb4f9f5991724df8436ecdde4296b92d6710))
+
+
+### Code Refactoring
+
+* Rename Box to Surface ([#244](https://github.com/kosolabs/kosui/issues/244)) ([df6b6a1](https://github.com/kosolabs/kosui/commit/df6b6a160525e6c22f297dfac5f1b2c92b7fe3a4))
+
 ## [0.5.1](https://github.com/kosolabs/kosui/compare/v0.5.0...v0.5.1) (2026-11-27)
 
 
