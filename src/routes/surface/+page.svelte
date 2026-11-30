@@ -1,8 +1,8 @@
 <script lang="ts">
   import {
-    Box,
     COLORS,
     SHAPES,
+    Surface,
     VARIANTS,
     type Color,
     type Shape,
@@ -20,7 +20,9 @@
   {#snippet playground()}
     <Playground>
       {#snippet component()}
-        <Box {variant} {color} {shape} class="p-4">A box of content</Box>
+        <Surface {variant} {color} {shape} class="p-4"
+          >Content on a surface</Surface
+        >
       {/snippet}
       {#snippet controls()}
         <ToggleButtonSetting
@@ -41,10 +43,10 @@
       {/snippet}
       {#snippet code()}
         <Code
-          component="Box"
+          component="Surface"
           defaults={{}}
           values={{ variant, color, shape, class: "p-4" }}
-          children="A box of content"
+          children="Content on a surface"
         />
       {/snippet}
     </Playground>

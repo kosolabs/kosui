@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Box, type BoxProps } from "#lib/box/index.js";
+  import { Surface, type SurfaceProps } from "#lib/surface/index.js";
   import { cn } from "#lib/utils.js";
 
-  export type SkeletonProps = BoxProps;
+  export type SkeletonProps = SurfaceProps;
   let {
     children,
     class: className,
@@ -12,7 +12,7 @@
   }: SkeletonProps = $props();
 </script>
 
-<Box
+<Surface
   class={cn(
     "min-h-lh motion-safe:animate-pulse",
     !variant && "bg-m3-surface-container",
@@ -25,4 +25,4 @@
   {#if children}
     <div class="invisible">{@render children()}</div>
   {/if}
-</Box>
+</Surface>

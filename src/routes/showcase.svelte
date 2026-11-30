@@ -1,11 +1,11 @@
 <script lang="ts">
   import {
     Avatar,
-    Box,
     Button,
     Chip,
     Input,
     Slider,
+    Surface,
     Switch,
     ToggleButton,
     ToggleGroup,
@@ -20,7 +20,7 @@
   let created = $state(false);
 </script>
 
-<Box
+<Surface
   variant="elevated"
   shape="xl"
   class="flex w-full max-w-md flex-col gap-5 p-6"
@@ -77,4 +77,4 @@
       Create task
     </Button>
   </div>
-</Box>
+</Surface>

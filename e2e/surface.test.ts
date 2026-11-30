@@ -2,31 +2,33 @@ import { expect, test, type Page } from "@playwright/test";
 
 test.describe.configure({ mode: "parallel" });
 
-test.describe("Box Component Tests", () => {
+test.describe("Surface Component Tests", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/box");
+    await page.goto("/surface");
   });
 
-  const box = (page: Page) =>
-    page.getByTestId("preview").getByText("A box of content", { exact: true });
+  const surface = (page: Page) =>
+    page
+      .getByTestId("preview")
+      .getByText("Content on a surface", { exact: true });
   const choose = (page: Page, setting: string, option: string) =>
     page
       .getByRole("radiogroup", { name: setting })
       .getByRole("radio", { name: option, exact: true })
       .click();
   const style = (page: Page, property: string) =>
-    box(page).evaluate(
+    surface(page).evaluate(
       (el, property) => getComputedStyle(el).getPropertyValue(property),
       property,
     );
 
-  test("attributes pass through to the box", async ({ page }) => {
+  test("attributes pass through to the surface", async ({ page }) => {
     await expect(
       page.getByRole("region", { name: "Weekly report" }),
     ).toBeVisible();
   });
 
-  test("filled boxes have a background and plain ones don't", async ({
+  test("filled surfaces have a background and plain ones don't", async ({
     page,
   }) => {
     await choose(page, "Variant", "filled");
@@ -39,7 +41,7 @@ test.describe("Box Component Tests", () => {
       .toBe("rgba(0, 0, 0, 0)");
   });
 
-  test("plain boxes fill with a neutral surface and inherit ones don't", async ({
+  test("plain surfaces fill with a neutral color and inherit ones don't", async ({
     page,
   }) => {
     for (const variant of ["filled", "tonal"]) {
@@ -55,7 +57,7 @@ test.describe("Box Component Tests", () => {
     }
   });
 
-  test("outlined plain boxes take the theme's outline color, not the text color", async ({
+  test("outlined plain surfaces take the theme's outline color, not the text color", async ({
     page,
   }) => {
     await choose(page, "Variant", "outlined");

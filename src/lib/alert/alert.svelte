@@ -1,8 +1,8 @@
 <script lang="ts" module>
-  import { Box, type BoxProps } from "#lib/box/index.js";
+  import { Surface, type SurfaceProps } from "#lib/surface/index.js";
   import { cn } from "#lib/utils.js";
 
-  export type AlertProps = BoxProps;
+  export type AlertProps = SurfaceProps;
 </script>
 
 <script lang="ts">
@@ -16,7 +16,7 @@
   }: AlertProps = $props();
 </script>
 
-<Box
+<Surface
   bind:el
   role="alert"
   {variant}
