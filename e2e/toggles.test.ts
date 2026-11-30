@@ -118,10 +118,9 @@ test.describe("Toggle Group Component Tests", () => {
     const widths = (name: string) =>
       page
         .getByRole("radiogroup", { name })
-        .getByRole("radio")
-        .evaluateAll((radios) =>
-          radios.map((radio) =>
-            Math.round(radio.parentElement!.getBoundingClientRect().width),
+        .evaluate((group) =>
+          [...group.children].map((button) =>
+            Math.round(button.getBoundingClientRect().width),
           ),
         );
     await expect
