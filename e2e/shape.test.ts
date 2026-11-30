@@ -24,8 +24,10 @@ test.describe("Shape", () => {
   const preview = (page: Page) => page.getByTestId("preview");
 
   test("shapes follow Material 3's corner scale", async ({ page }) => {
-    await page.goto("/box");
-    const box = preview(page).getByText("A box of content", { exact: true });
+    await page.goto("/surface");
+    const surface = preview(page).getByText("Content on a surface", {
+      exact: true,
+    });
     const scale = [
       ["none", 0],
       ["xs", 4],
@@ -40,7 +42,7 @@ test.describe("Shape", () => {
         .getByRole("radiogroup", { name: "Shape" })
         .getByRole("radio", { name: shape, exact: true })
         .click();
-      await expectRadius(box, pixels);
+      await expectRadius(surface, pixels);
     }
   });
 

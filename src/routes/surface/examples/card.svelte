@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { Box, Button } from "#lib/index.js";
+  import { Button, Surface } from "#lib/index.js";
 
   const id = $props.id();
 </script>
 
-<Box
+<Surface
   variant="elevated"
   shape="md"
   role="region"
@@ -14,4 +14,4 @@
   <h3 id="{id}-title" class="text-lg font-medium">Weekly report</h3>
   <p class="text-sm">12 tasks done, 3 in progress and 1 blocked.</p>
   <Button variant="tonal" class="self-end">Open report</Button>
-</Box>
+</Surface>

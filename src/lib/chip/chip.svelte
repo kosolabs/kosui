@@ -1,6 +1,6 @@
 <script lang="ts" module>
   import type { Size, SizeProp } from "#lib/base.js";
-  import { Box, type BoxProps } from "#lib/box/index.js";
+  import { Surface, type SurfaceProps } from "#lib/surface/index.js";
   import { cn } from "#lib/utils.js";
   import { X } from "@lucide/svelte";
   import type { Snippet } from "svelte";
@@ -11,7 +11,7 @@
     onDelete?: (event: MouseEvent | KeyboardEvent) => void;
     children: Snippet;
   } & SizeProp &
-    BoxProps;
+    SurfaceProps;
 
   const LABEL_SIZES: Record<Size, string> = {
     xs: "px-2 py-0.5 text-xs",
@@ -58,7 +58,7 @@
   }
 </script>
 
-<Box
+<Surface
   bind:el
   {variant}
   {color}
@@ -101,4 +101,4 @@
       <X size={iconSize} />
     </button>
   {/if}
-</Box>
+</Surface>

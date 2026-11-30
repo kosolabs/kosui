@@ -1,11 +1,11 @@
 <script lang="ts" module>
-  import { Box, type BoxProps } from "#lib/box/index.js";
+  import { Surface, type SurfaceProps } from "#lib/surface/index.js";
   import { cn } from "#lib/utils.js";
 
   export type AvatarProps = {
     src?: string;
     alt?: string;
-  } & BoxProps;
+  } & SurfaceProps;
 </script>
 
 <script lang="ts">
@@ -24,7 +24,7 @@
   let failedSrc: string | undefined = $state();
 </script>
 
-<Box
+<Surface
   bind:el
   role={alt ? "img" : undefined}
   aria-label={alt || undefined}
@@ -50,4 +50,4 @@
       {@render children?.()}
     </span>
   {/if}
-</Box>
+</Surface>

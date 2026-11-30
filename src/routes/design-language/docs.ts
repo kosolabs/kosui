@@ -118,19 +118,19 @@ export const VOCABULARY = [
     prop: "variant",
     values: VARIANTS.join(", "),
     components:
-      "Alert, Avatar, Badge, Box, Button, Chip, Fab, Skeleton. Input and Textarea take outlined, filled and plain.",
+      "Alert, Avatar, Badge, Button, Chip, Fab, Skeleton, Surface. Input and Textarea take outlined, filled and plain.",
   },
   {
     prop: "color",
     values: COLORS.join(", "),
     components:
-      "Alert, Avatar, Badge, Box, Breadcrumbs, Button, Chip, Circular Progress, Fab, Input, Link, Menu Item, Skeleton, Slider, Switch, Textarea, Toggle Group",
+      "Alert, Avatar, Badge, Breadcrumbs, Button, Chip, Circular Progress, Fab, Input, Link, Menu Item, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group",
   },
   {
     prop: "shape",
     values: SHAPES.join(", "),
     components:
-      "Alert, Avatar, Box, Button, Chip, Dialog, Drawer, Fab, Input, Menu, Modal, Nav Item, Skeleton, Slider, Switch, Textarea, Toggle Group",
+      "Alert, Avatar, Button, Chip, Dialog, Drawer, Fab, Input, Menu, Modal, Nav Item, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group",
   },
   {
     prop: "size",

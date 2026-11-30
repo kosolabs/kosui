@@ -4,7 +4,7 @@
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
 
-  export type BoxProps = {
+  export type SurfaceProps = {
     children?: Snippet;
   } & ElementRef &
     ClassName &
@@ -18,7 +18,7 @@
     color,
     shape,
     ...restProps
-  }: BoxProps = $props();
+  }: SurfaceProps = $props();
 </script>
 
 <div
