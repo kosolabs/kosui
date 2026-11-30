@@ -41,21 +41,6 @@ jobs:
       - name: Setup pnpm and node
         uses: ./.github/actions/setup-pnpm
       - run: pnpm test:e2e --project=${{ matrix.browser }}
-        if: matrix.browser != 'webkit'
-      - run: pnpm exec playwright test --project=webkit --workers=2 --output=results-w2
-        if: matrix.browser == 'webkit'
-        continue-on-error: true
-      - run: pnpm exec playwright test --project=webkit --workers=3 --output=results-w3
-        if: matrix.browser == 'webkit'
-        continue-on-error: true
-      - run: pnpm exec playwright test --project=webkit --workers=4 --output=results-w4
-        if: matrix.browser == 'webkit'
-        continue-on-error: true
-      - uses: actions/upload-artifact@v4
-        if: always() && matrix.browser == 'webkit'
-        with:
-          name: webkit-results
-          path: results-w*/
 
   e2e:
     if: always()
