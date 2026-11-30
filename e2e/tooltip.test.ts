@@ -28,9 +28,7 @@ test.describe("Tooltip Component Tests", () => {
     const tip = tooltip(page, "Moves the project");
     await expect(tip).toBeVisible();
     const box = (await tip.boundingBox())!;
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, {
-      steps: 8,
-    });
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.waitForTimeout(300);
     await expect(tip).toBeVisible();
     await page.mouse.move(1, 1);
