@@ -160,11 +160,7 @@
   role="menu"
   aria-labelledby="{id}-trigger"
   tabindex={-1}
-  class={cn(
-    baseClasses({ shape }),
-    "max-h-[min(60vh,32rem)] min-w-40 overflow-y-auto bg-m3-surface-container p-1 text-m3-on-surface shadow-md shadow-m3-shadow/20 outline-none",
-    className,
-  )}
+  class={cn(baseClasses({ shape }), "m3-menu min-w-40 outline-none", className)}
   {...mergeProps(restProps, {
     onkeydown,
     onpointerleave,
