@@ -13,7 +13,7 @@ export const docs: ComponentDocs = {
     {
       title: "Checkable items and groups",
       description:
-        "A `checked` item shows a check mark and tells screen readers whether it's on. `MenuGroup` labels a set of items, and `MenuDivider` separates groups.",
+        "A `checked` item shows a check mark and tells screen readers whether it's on. Choosing an item closes the menu; add `keepOpen` to items people toggle several of in a row, like the Show options here. `MenuGroup` labels a set of items, and `MenuDivider` separates groups.",
       source: viewOptionsSource,
       component: ViewOptionsExample,
     },
@@ -36,6 +36,7 @@ export const docs: ComponentDocs = {
     "The trigger gets `aria-haspopup` and `aria-expanded`, and the menu is named by the trigger. Give an icon-only trigger a name, for example with a tooltip.",
     "Enter, Space or Down Arrow on the trigger opens the menu on its first item, and Up Arrow on its last. A click opens it with focus on the menu, ready for the arrow keys.",
     "In the menu, the arrow keys, Home and End move between items, skipping disabled ones, and typing a letter jumps to the next item that starts with it. Enter or Space chooses an item.",
+    "Choosing a `keepOpen` item leaves the menu open with focus on the item, so people can toggle several in a row.",
     "Escape closes the menu and returns focus to the trigger, and Tab closes it and moves on, as in the ARIA menu button pattern.",
     "Checked items are `menuitemcheckbox` with `aria-checked`, and a `MenuGroup` is a `group` labelled by its heading.",
   ],
@@ -87,13 +88,20 @@ export const docs: ComponentDocs = {
           name: "onSelect",
           type: "() => void",
           description:
-            "Called when the item is chosen, after the menu closes and focus returns to the trigger.",
+            "Called when the item is chosen, after the menu closes and focus returns to the trigger. With `keepOpen`, the menu stays open and focus stays on the item.",
         },
         {
           name: "checked",
           type: "boolean",
           description:
             "Makes the item checkable, with a check mark when true. Leave it out for plain items.",
+        },
+        {
+          name: "keepOpen",
+          type: "boolean",
+          default: "false",
+          description:
+            "Keeps the menu open when the item is chosen, for checkable items people toggle several of in a row.",
         },
         {
           name: "color",

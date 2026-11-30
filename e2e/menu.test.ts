@@ -31,6 +31,9 @@ test.describe("Menu Component Tests", () => {
         - menuitem "Rename"
         - menuitem "Duplicate"
         - separator
+        - menuitemcheckbox "Starred"
+        - menuitemcheckbox "Pinned"
+        - separator
         - menuitem "Delete"
     `);
   });
@@ -149,9 +152,33 @@ test.describe("Menu Component Tests", () => {
     });
     await expect(hidden).not.toBeChecked();
     await hidden.click();
+    await expect(hidden).toBeChecked();
+  });
+
+  test("a keepOpen item toggles without closing the menu", async ({ page }) => {
+    const view = page.getByRole("button", { name: "View" });
     await view.focus();
     await page.keyboard.press("Enter");
+    const viewMenu = menu(page, "View");
+    const hidden = viewMenu.getByRole("menuitemcheckbox", {
+      name: "Hidden files",
+    });
+    const extensions = viewMenu.getByRole("menuitemcheckbox", {
+      name: "File extensions",
+    });
+    await hidden.click();
     await expect(hidden).toBeChecked();
+    await expect(hidden).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Space");
+    await expect(extensions).not.toBeChecked();
+    await expect(extensions).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(extensions).toBeChecked();
+    await expect(viewMenu).toBeVisible();
+    await viewMenu.getByRole("menuitemcheckbox", { name: "Size" }).click();
+    await expect(viewMenu).toBeHidden();
+    await expect(view).toBeFocused();
   });
 
   test("disabled items are skipped", async ({ page }) => {
@@ -172,7 +199,7 @@ test.describe("Menu Component Tests", () => {
     page,
   }) => {
     await options(page).click();
-    const separator = menu(page).getByRole("separator");
+    const separator = menu(page).getByRole("separator").first();
     await expect(separator).toBeVisible();
     await expect
       .poll(async () => {
