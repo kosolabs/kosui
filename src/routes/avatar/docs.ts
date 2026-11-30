@@ -52,6 +52,13 @@ export const docs: ComponentDocs = {
           description: "Corner rounding.",
         },
         {
+          name: "size",
+          type: `"xs" | "sm" | "md" | "lg" | "xl"`,
+          default: `"sm"`,
+          description:
+            "The row height, on Button's scale: 28, 36, 44, 52 or 60 pixels. Fallback text scales with it.",
+        },
+        {
           name: "el",
           type: "HTMLElement",
           description: "Bindable. The avatar's `<div>`.",
@@ -60,7 +67,7 @@ export const docs: ComponentDocs = {
           name: "class",
           type: "ClassValue",
           description:
-            "Classes for the avatar. Set its size with a height or size class, like `size-16`; fallback text scales with it.",
+            "Classes for the avatar. For a one-off size, use a height or size class like `size-16`.",
         },
         {
           name: "children",

@@ -80,6 +80,7 @@
           <Button size={size as Size}>Save</Button>
           <Button size={size as Size} icon={Plus} aria-label="Add" />
           <Chip size={size as Size}>Design</Chip>
+          <Avatar size={size as Size}>AL</Avatar>
         </div>
       {/snippet}
     </GuidanceTable>

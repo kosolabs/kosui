@@ -49,6 +49,26 @@ test.describe("Avatar Component Tests", () => {
     await expect(avatar(page).locator("img")).toBeVisible();
   });
 
+  test("an avatar is a square the height of its size's row", async ({
+    page,
+  }) => {
+    for (const [size, height] of Object.entries({
+      xs: 28,
+      sm: 36,
+      md: 44,
+      lg: 52,
+      xl: 60,
+    })) {
+      await choose(page, "Size", size);
+      await expect
+        .poll(async () => {
+          const box = (await avatar(page).boundingBox())!;
+          return [Math.round(box.width), Math.round(box.height)];
+        })
+        .toEqual([height, height]);
+    }
+  });
+
   test("initials scale with the avatar's size", async ({ page }) => {
     await choose(page, "Content", "initials");
     const fontSize = async () =>
@@ -56,7 +76,7 @@ test.describe("Avatar Component Tests", () => {
         .locator("span")
         .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     const sizes: Record<string, number> = {};
-    for (const size of ["small", "medium", "large"]) {
+    for (const size of ["xs", "xl"]) {
       await choose(page, "Size", size);
       const width = (await avatar(page).boundingBox())!.width;
       sizes[size] = (await fontSize()) / width;
@@ -66,8 +86,8 @@ test.describe("Avatar Component Tests", () => {
       ]);
       expect(scroll).toBeLessThanOrEqual(client);
     }
-    expect(sizes.small).toBeCloseTo(0.5, 1);
-    expect(sizes.large).toBeCloseTo(0.5, 1);
+    expect(sizes.xs).toBeCloseTo(0.5, 1);
+    expect(sizes.xl).toBeCloseTo(0.5, 1);
   });
 
   test("an avatar without alt is decorative", async ({ page }) => {

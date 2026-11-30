@@ -3,9 +3,11 @@
     Avatar,
     COLORS,
     SHAPES,
+    SIZES,
     VARIANTS,
     type Color,
     type Shape,
+    type Size,
     type Variant,
   } from "#lib/index.js";
   import { asset } from "$app/paths";
@@ -13,14 +15,8 @@
   import { UserRound } from "@lucide/svelte";
 
   const CONTENTS = ["image", "initials", "icon", "broken image"];
-  const SIZES: Record<string, string | undefined> = {
-    small: "size-6",
-    medium: undefined,
-    large: "size-16",
-  };
-
   let content = $state("image");
-  let size = $state("medium");
+  let size: Size = $state("sm");
   let variant: Variant = $state("tonal");
   let color: Color = $state("secondary");
   let shape: Shape = $state("full");
@@ -51,14 +47,7 @@
   {#snippet playground()}
     <Playground>
       {#snippet component()}
-        <Avatar
-          {src}
-          alt="Ada Lovelace"
-          {variant}
-          {color}
-          {shape}
-          class={SIZES[size]}
-        >
+        <Avatar {src} alt="Ada Lovelace" {variant} {color} {shape} {size}>
           {#if content === "icon"}
             <UserRound />
           {:else if content !== "image"}
@@ -74,7 +63,7 @@
         />
         <ToggleButtonSetting
           bind:value={size}
-          options={Object.keys(SIZES)}
+          options={[...SIZES]}
           label="Size"
         />
         <ToggleButtonSetting
@@ -102,7 +91,7 @@
             variant: "tonal",
             color: "secondary",
             shape: "full",
-            class: "",
+            size: "sm",
           }}
           values={{
             src: srcCode,
@@ -110,7 +99,7 @@
             variant,
             color,
             shape,
-            class: SIZES[size] ?? "",
+            size,
           }}
           imports={content === "icon"
             ? [`import { UserRound } from "@lucide/svelte";`]
