@@ -130,6 +130,18 @@ test.describe("Popover Component Tests", () => {
     await expect(panel(page)).toBeHidden();
   });
 
+  test("a click outside closes it without reaching the page", async ({
+    page,
+  }) => {
+    await trigger(page).click();
+    await countClicks(page);
+    await page.mouse.click(5, 5);
+    await expect(panel(page)).toBeHidden();
+    expect(await clicks(page)).toBe(0);
+    await page.mouse.click(5, 5);
+    expect(await clicks(page)).toBeGreaterThan(0);
+  });
+
   test("clicks inside a popover reach the rest of the page", async ({
     page,
   }) => {
@@ -150,6 +162,23 @@ test.describe("Popover Component Tests", () => {
   });
 });
 
+test.describe("Popover on a touch screen", () => {
+  test.use({ hasTouch: true });
+
+  test("a tap outside closes it without reaching the page", async ({
+    page,
+  }) => {
+    await page.goto("/popover");
+    await page.getByRole("button", { name: "View options" }).tap();
+    const panel = page.getByRole("dialog", { name: "View options" });
+    await expect(panel).toBeVisible();
+    await countClicks(page);
+    await page.touchscreen.tap(5, 5);
+    await expect(panel).toBeHidden();
+    expect(await clicks(page)).toBe(0);
+  });
+});
+
 test.describe("Popover with reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
 
@@ -161,3 +190,17 @@ test.describe("Popover with reduced motion", () => {
     expect(await panel.evaluate((el) => el.getAnimations().length)).toBe(0);
   });
 });
+
+async function countClicks(page: Page) {
+  await page.evaluate(() => {
+    const counter = window as unknown as { clicks: number };
+    counter.clicks = 0;
+    for (const type of ["pointerup", "click"]) {
+      document.addEventListener(type, () => counter.clicks++);
+    }
+  });
+}
+
+function clicks(page: Page) {
+  return page.evaluate(() => (window as unknown as { clicks: number }).clicks);
+}
