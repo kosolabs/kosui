@@ -1,11 +1,21 @@
 <script lang="ts" module>
+  import type { Size, SizeProp } from "#lib/base.js";
   import { Surface, type SurfaceProps } from "#lib/surface/index.js";
   import { cn } from "#lib/utils.js";
 
   export type AvatarProps = {
     src?: string;
     alt?: string;
-  } & SurfaceProps;
+  } & SurfaceProps &
+    SizeProp;
+
+  const HEIGHTS: Record<Size, string> = {
+    xs: "h-7",
+    sm: "h-9",
+    md: "h-11",
+    lg: "h-13",
+    xl: "h-15",
+  };
 </script>
 
 <script lang="ts">
@@ -18,6 +28,7 @@
     variant = "tonal",
     color = "secondary",
     shape = "full",
+    size = "sm",
     ...restProps
   }: AvatarProps = $props();
 
@@ -32,7 +43,8 @@
   {color}
   {shape}
   class={cn(
-    "@container flex aspect-square h-9 items-center justify-center overflow-clip",
+    "@container flex aspect-square items-center justify-center overflow-clip",
+    HEIGHTS[size],
     className,
   )}
   {...restProps}
