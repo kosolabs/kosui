@@ -79,9 +79,8 @@
       {#snippet code()}
         <Code
           component="Drawer"
-          bindables={["open"]}
+          bindables={{ open: false }}
           defaults={{
-            open: false,
             side: "start",
             shape: "lg",
             "aria-label": "",

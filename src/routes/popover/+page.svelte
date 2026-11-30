@@ -45,7 +45,7 @@
       {#snippet code()}
         <Code
           component="Popover"
-          bindables={["open"]}
+          bindables={{ open: false }}
           defaults={{ placement: "top" }}
           values={{ placement }}
           expressions={{ anchorEl: "trigger" }}

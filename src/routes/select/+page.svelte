@@ -77,7 +77,7 @@
       {#snippet code()}
         <Code
           component="Select"
-          bindables={["value"]}
+          bindables={{ value: "medium" }}
           defaults={{
             variant: "outlined",
             color: "primary",

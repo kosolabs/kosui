@@ -63,7 +63,7 @@
       {#snippet code()}
         <Code
           component="Switch"
-          bindables={["checked"]}
+          bindables={{ checked: false }}
           defaults={{
             color: "primary",
             size: "sm",

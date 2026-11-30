@@ -74,7 +74,7 @@
       {#snippet code()}
         <Code
           component="Slider"
-          bindables={["value"]}
+          bindables={{ value: 30 }}
           defaults={{
             color: "primary",
             size: "sm",

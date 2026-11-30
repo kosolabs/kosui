@@ -71,7 +71,7 @@
       {#snippet code()}
         <Code
           component="Input"
-          bindables={["value"]}
+          bindables={{ value: "" }}
           defaults={{
             variant: "outlined",
             color: "primary",

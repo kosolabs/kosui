@@ -58,7 +58,7 @@
         <Code
           component="ToggleGroup"
           components={["ToggleButton"]}
-          bindables={["value"]}
+          bindables={{ value: "week" }}
           defaults={{
             color: "primary",
             size: "sm",

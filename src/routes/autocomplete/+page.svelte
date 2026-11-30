@@ -59,8 +59,8 @@
       {#snippet code()}
         <Code
           component="Autocomplete"
-          bindables={["value"]}
-          defaults={{ value: "", variant: "outlined", size: "sm" }}
+          bindables={{ value: "" }}
+          defaults={{ variant: "outlined", size: "sm" }}
           values={{ variant, size }}
           expressions={{ options: "matches" }}
         />
