@@ -10,6 +10,12 @@ type Workaround = {
 
 const WORKAROUNDS: Workaround[] = [
   {
+    feature: "customizable-select",
+    files: ["src/lib/select/select.svelte"],
+    adopt:
+      "Drop the supports-[appearance:base-select] guards, so every browser opens the styled list.",
+  },
+  {
     feature: "dialog-closedby",
     files: ["src/lib/modal/modal.svelte"],
     adopt:

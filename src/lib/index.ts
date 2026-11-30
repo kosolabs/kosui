@@ -34,6 +34,7 @@ export * from "./modal/index.js";
 export * from "./nav/index.js";
 export * from "./popover/index.js";
 export * from "./progress/index.js";
+export * from "./select/index.js";
 export * from "./shortcut/index.js";
 export * from "./skeleton/index.js";
 export * from "./slider/index.js";
