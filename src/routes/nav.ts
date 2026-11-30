@@ -21,6 +21,7 @@ import {
   Plus,
   RectangleEllipsis,
   SlidersHorizontal,
+  SquareChevronDown,
   Square,
   SquareMenu,
   TextCursorInput,
@@ -87,6 +88,12 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/textarea"),
         description: "Longer text, like a comment or a message.",
         icon: RectangleEllipsis,
+      },
+      {
+        name: "Select",
+        href: resolve("/select"),
+        description: "One option from a list, like a priority.",
+        icon: SquareChevronDown,
       },
       {
         name: "Autocomplete",
