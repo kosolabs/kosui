@@ -39,6 +39,32 @@ test.describe("Box Component Tests", () => {
       .toBe("rgba(0, 0, 0, 0)");
   });
 
+  test("plain boxes fill with a neutral surface and inherit ones don't", async ({
+    page,
+  }) => {
+    for (const variant of ["filled", "tonal"]) {
+      await choose(page, "Variant", variant);
+      await choose(page, "Color", "plain");
+      await expect
+        .poll(() => style(page, "background-color"))
+        .not.toBe("rgba(0, 0, 0, 0)");
+      await choose(page, "Color", "inherit");
+      await expect
+        .poll(() => style(page, "background-color"))
+        .toBe("rgba(0, 0, 0, 0)");
+    }
+  });
+
+  test("outlined plain boxes take the theme's outline color, not the text color", async ({
+    page,
+  }) => {
+    await choose(page, "Variant", "outlined");
+    await choose(page, "Color", "inherit");
+    const inherit = await style(page, "box-shadow");
+    await choose(page, "Color", "plain");
+    await expect.poll(() => style(page, "box-shadow")).not.toBe(inherit);
+  });
+
   test("shape sets the corners", async ({ page }) => {
     await choose(page, "Shape", "none");
     await expect.poll(() => style(page, "border-radius")).toBe("0px");

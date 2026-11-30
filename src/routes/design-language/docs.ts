@@ -75,8 +75,14 @@ export const SCALES = {
         use: "Your theme's tertiary color, for contrasting accents.",
       },
       { name: "error", use: "Errors and destructive actions." },
-      { name: "plain", use: "The surrounding text color." },
-      { name: "inherit", use: "The surrounding text color." },
+      {
+        name: "plain",
+        use: "Neutral: your theme's surface colors, for menus, cards and controls that shouldn't draw the eye.",
+      },
+      {
+        name: "inherit",
+        use: "The surrounding text color, to match whatever the component sits in.",
+      },
     ] satisfies GuidanceRow<Color>[],
   },
   shape: {

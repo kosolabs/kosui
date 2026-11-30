@@ -108,6 +108,29 @@ test.describe("Button Component Tests", () => {
       last = width;
     }
   });
+
+  test("outlined and plain buttons tint on hover in every color", async ({
+    page,
+  }) => {
+    const background = () =>
+      save(page).evaluate((el) => getComputedStyle(el).backgroundColor);
+    for (const variant of ["outlined", "plain"]) {
+      await choose(page, "Variant", variant);
+      for (const color of [
+        "primary",
+        "secondary",
+        "tertiary",
+        "error",
+        "plain",
+        "inherit",
+      ]) {
+        await choose(page, "Color", color);
+        await expect.poll(background).toBe("rgba(0, 0, 0, 0)");
+        await save(page).hover();
+        await expect.poll(background).not.toBe("rgba(0, 0, 0, 0)");
+      }
+    }
+  });
 });
 
 test.describe("Button with tooltip", () => {

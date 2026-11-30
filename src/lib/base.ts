@@ -66,21 +66,7 @@ const hoverBaseClasses = ({ variant, color }: VariantProp & ColorProp) =>
       color === "error" &&
       "hover:bg-m3-error-container/30",
 
-    (variant === "outlined" || variant === "plain") &&
-      color === "primary" &&
-      "hover:bg-m3-primary/15",
-
-    (variant === "outlined" || variant === "plain") &&
-      color === "secondary" &&
-      "hover:bg-m3-secondary/15",
-
-    (variant === "outlined" || variant === "plain") &&
-      color === "tertiary" &&
-      "hover:bg-m3-tertiary/15",
-
-    (variant === "outlined" || variant === "plain") &&
-      color === "error" &&
-      "hover:bg-m3-error/15",
+    (variant === "outlined" || variant === "plain") && "hover:bg-current/15",
   );
 
 const focusBaseClasses = ({ variant, color }: VariantProp & ColorProp) =>
@@ -109,20 +95,7 @@ const focusBaseClasses = ({ variant, color }: VariantProp & ColorProp) =>
       "focus-visible:bg-m3-error-container/30",
 
     (variant === "outlined" || variant === "plain") &&
-      color === "primary" &&
-      "focus-visible:bg-m3-primary/15",
-
-    (variant === "outlined" || variant === "plain") &&
-      color === "secondary" &&
-      "focus-visible:bg-m3-secondary/15",
-
-    (variant === "outlined" || variant === "plain") &&
-      color === "tertiary" &&
-      "focus-visible:bg-m3-tertiary/15",
-
-    (variant === "outlined" || variant === "plain") &&
-      color === "error" &&
-      "focus-visible:bg-m3-error/15",
+      "focus-visible:bg-current/15",
   );
 
 export const baseClasses = ({
@@ -137,6 +110,7 @@ export const baseClasses = ({
     variant === "elevated" &&
       "bg-m3-surface-container-low shadow shadow-m3-shadow/20",
     variant === "outlined" && "ring-1",
+    variant === "outlined" && color === "plain" && "ring-m3-outline-variant",
     variant === "plain" && "",
     variant === "text" && "underline-offset-4",
 
@@ -144,6 +118,7 @@ export const baseClasses = ({
     color === "secondary" && "text-m3-secondary",
     color === "tertiary" && "text-m3-tertiary",
     color === "error" && "text-m3-error",
+    color === "plain" && "text-m3-on-surface",
 
     shape === "none" && "rounded-none",
     shape === "xs" && "rounded-sm",
@@ -167,6 +142,9 @@ export const baseClasses = ({
       color === "tertiary" &&
       "bg-m3-tertiary text-m3-on-tertiary",
     variant === "filled" && color === "error" && "bg-m3-error text-m3-on-error",
+    variant === "filled" &&
+      color === "plain" &&
+      "bg-m3-surface-container-highest",
 
     variant === "tonal" &&
       color === "primary" &&
@@ -180,6 +158,7 @@ export const baseClasses = ({
     variant === "tonal" &&
       color === "error" &&
       "bg-m3-error-container text-m3-on-error-container",
+    variant === "tonal" && color === "plain" && "bg-m3-surface-container",
 
     hover && hoverBaseClasses({ variant, color }),
     focus && focusBaseClasses({ variant, color }),
