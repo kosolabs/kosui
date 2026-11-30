@@ -28,10 +28,12 @@ test.describe("Avatar Component Tests", () => {
   test("a picture fills the avatar, cropped to its shape", async ({ page }) => {
     const img = avatar(page).locator("img");
     await expect(img).toHaveJSProperty("complete", true);
-    const [frame, picture] = await Promise.all([
-      avatar(page).boundingBox(),
-      img.boundingBox(),
-    ]);
+    const [frame, picture] = await avatar(page).evaluate((el) =>
+      [el, el.querySelector("img")!].map((node) => {
+        const { x, y, width, height } = node.getBoundingClientRect();
+        return { x, y, width, height };
+      }),
+    );
     expect(picture).toEqual(frame);
     await expect(img).toHaveCSS("object-fit", "cover");
   });
