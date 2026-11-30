@@ -110,7 +110,7 @@
   placement="bottom-start"
   id="{id}-listbox"
   role="listbox"
-  class="max-h-72 min-w-[anchor-size(width)] overflow-y-auto rounded-sm bg-m3-surface-container p-1 text-m3-on-surface shadow-md shadow-m3-shadow/20"
+  class="m3-menu min-w-[anchor-size(width)]"
 >
   {#each options as option, index (index)}
     <!-- svelte-ignore a11y_click_events_have_key_events -->
@@ -119,7 +119,7 @@
       role="option"
       tabindex="-1"
       aria-selected={index === current}
-      class="flex min-h-8 cursor-pointer items-center gap-2 rounded-sm px-3 py-1 text-sm aria-selected:bg-m3-on-surface/10"
+      class="m3-menu-item cursor-pointer aria-selected:bg-current/10"
       onmousedown={(event) => event.preventDefault()}
       onpointermove={() => (active = index)}
       onclick={() => choose(option)}

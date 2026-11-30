@@ -8,6 +8,10 @@ Record the conventions you learn while working on Kosui in this file. Write each
 
 When you hand-roll something because a browser lacks a platform feature, add it to `WORKAROUNDS` in `src/workarounds.test.ts` with its [web-features](https://github.com/web-platform-dx/web-features) id. The test fails once the feature becomes Baseline, so we know to adopt it.
 
+## Dropdown Lists
+
+Style a list that drops down from a control with the `m3-menu` utility from `theme.css`, and its options with `m3-menu-item`, so Menu, Select, Autocomplete and anything new look the same. Each component adds only what's its own, like width or how an option shows it's highlighted.
+
 ## Laying Out Examples
 
 Playgrounds and examples share one layout, so nothing moves when someone tries them:
