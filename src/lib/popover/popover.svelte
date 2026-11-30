@@ -39,6 +39,30 @@
     "right-start": "right span-bottom",
     "right-end": "right span-top",
   };
+
+  // As on iOS, macOS and Android, a tap outside a popover only dismisses it:
+  // the rest of that tap doesn't reach what's underneath.
+  function swallowRestOfTap() {
+    const swallow = (event: Event) => {
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    const listeners: [string, (event: Event) => void][] = [
+      ["pointerup", swallow],
+      ["click", (event) => (swallow(event), stop())],
+      ["pointercancel", stop],
+      ["pointerdown", stop],
+      ["keydown", stop],
+    ];
+    function stop() {
+      for (const [type, listener] of listeners) {
+        window.removeEventListener(type, listener, true);
+      }
+    }
+    for (const [type, listener] of listeners) {
+      window.addEventListener(type, listener, true);
+    }
+  }
 </script>
 
 <script lang="ts">
@@ -66,7 +90,7 @@
     }
   }
 
-  function handleClickOutside(event: MouseEvent) {
+  function handleClickOutside(event: PointerEvent) {
     if (
       popoverEl &&
       event.target instanceof Node &&
@@ -74,6 +98,7 @@
       (!anchorEl || !anchorEl.contains(event.target))
     ) {
       popoverEl.hidePopover();
+      if (restProps.role !== "tooltip") swallowRestOfTap();
     }
   }
 
@@ -88,12 +113,12 @@
     }
     events.on("keydown", handleEscape);
     events.on("keydown", onKeydownWhileOpen);
-    events.on("mousedown", handleClickOutside);
+    events.on("pointerdown", handleClickOutside);
 
     return () => {
       events.remove("keydown", handleEscape);
       events.remove("keydown", onKeydownWhileOpen);
-      events.remove("mousedown", handleClickOutside);
+      events.remove("pointerdown", handleClickOutside);
     };
   });
 </script>

@@ -17,7 +17,7 @@ export const docs: ComponentDocs = {
   accessibility: [
     "Popover renders in the browser's top layer with the Popover API, so it sits above everything without moving in the DOM. Place it right after its trigger, so it comes next in the tab order.",
     "Popover adds no role. Give it one that matches its content: `dialog` for a panel of controls, or use Tooltip, Menu or Autocomplete, which set their own.",
-    "Escape closes the most recently opened popover and moves focus back to its anchor. Clicking outside the popover and its anchor closes it.",
+    "Escape closes the most recently opened popover and moves focus back to its anchor. Clicking outside the popover and its anchor closes it, and that click goes no further, so it can't also press whatever is underneath. Tooltips are the exception: a click outside one carries on as usual.",
     "Popovers don't animate when reduced motion is requested.",
   ],
   api: [
