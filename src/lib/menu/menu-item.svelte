@@ -41,7 +41,7 @@
   tabindex={-1}
   class={cn(
     baseClasses({ color }),
-    "flex h-8 w-full items-center gap-2 rounded-sm px-3 text-left text-sm outline-none focus:bg-current/10 disabled:text-m3-on-surface/38",
+    "m3-menu-item w-full text-left focus:bg-current/10",
     className,
   )}
   {...mergeProps(

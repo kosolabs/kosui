@@ -64,6 +64,14 @@
   );
 }
 
+@utility m3-menu {
+  @apply max-h-[min(60vh,32rem)] overflow-y-auto rounded-sm bg-m3-surface-container p-1 text-m3-on-surface shadow-md shadow-m3-shadow/20;
+}
+
+@utility m3-menu-item {
+  @apply flex min-h-8 items-center gap-2 rounded-sm px-3 py-1 text-sm outline-none disabled:text-m3-on-surface/38;
+}
+
 @layer base {
   :root {
     color-scheme: light;
