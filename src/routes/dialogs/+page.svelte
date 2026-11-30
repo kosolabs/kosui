@@ -58,12 +58,12 @@
           component="Dialog"
           components={["Button"]}
           imports={icon ? [`import { Trash2 } from "@lucide/svelte";`] : []}
-          bindables={["open"]}
-          defaults={{ open: false, title: "", shape: "xl" }}
+          bindables={{ open: false }}
+          defaults={{ title: "", shape: "xl" }}
           values={{ title: "Discard draft?", shape }}
           expressions={{
             icon: icon ? "Trash2" : undefined,
-            onSelect: "(discard) => …",
+            onSelect: "(discard) => discard && deleteDraft()",
           }}
           children={`Your unsent message will be deleted.
       {#snippet actions(select)}

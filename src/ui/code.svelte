@@ -1,14 +1,13 @@
 <script lang="ts">
   import CodeBlock from "./code-block.svelte";
+  import { formatSvelte } from "./format.js";
 
-  export type CodeProps<
-    T extends Record<string, unknown> = Record<string, unknown>,
-  > = {
+  export type CodeProps = {
     component: string;
     components?: string[];
-    bindables?: (keyof T)[];
-    defaults: T;
-    values: Partial<T>;
+    bindables?: Record<string, unknown>;
+    defaults: Record<string, unknown>;
+    values: Record<string, unknown>;
     expressions?: Record<string, string | undefined>;
     imports?: string[];
     children?: string;
@@ -16,7 +15,7 @@
   let {
     component,
     components = [],
-    bindables = [],
+    bindables = {},
     defaults,
     values,
     expressions = {},
@@ -28,81 +27,53 @@
     return JSON.stringify(objA) === JSON.stringify(objB);
   }
 
-  function joinProps(props: string[]): string {
-    if (
-      props.some((prop) => prop.includes("\n")) ||
-      props.join(" ").length > 50
-    ) {
-      return `\n  ${props.join("\n  ")}\n`;
+  function attribute(key: string, value: unknown): string {
+    if (value === true) {
+      return key;
     }
-    if (props.length > 0) {
-      return ` ${props.join(" ")} `;
+    if (typeof value === "string") {
+      return `${key}="${value}"`;
     }
-    return " ";
+    return `${key}={${JSON.stringify(value)}}`;
   }
 
   const code = $derived.by(() => {
-    const props = [];
-
-    for (const bindable of bindables) {
-      props.push(`bind:${bindable}`);
-    }
-
+    const props = Object.keys(bindables).map((name) => `bind:${name}`);
     for (const [key, value] of Object.entries(values)) {
-      if (
-        !bindables.includes(key) &&
-        value !== undefined &&
-        !eq(value, defaults[key])
-      ) {
-        if (typeof defaults[key] === "boolean" && value === true) {
-          props.push(key);
-        } else if (typeof defaults[key] === "string") {
-          props.push(`${key}="${value}"`);
-        } else {
-          props.push(
-            `${key}={${JSON.stringify(value, null, 2).replaceAll("\n", "\n  ")}}`,
-          );
-        }
+      if (value !== undefined && !eq(value, defaults[key])) {
+        props.push(attribute(key, value));
       }
     }
-
     for (const [key, expression] of Object.entries(expressions)) {
       if (expression !== undefined) {
         props.push(`${key}={${expression}}`);
       }
     }
 
-    const script = [
-      `import { ${[component, ...components].join(", ")} } from "kosui";`,
-      ...imports,
-    ];
-    if (bindables.length > 0) {
-      script.push(``);
-    }
-    for (const bindable of bindables) {
-      script.push(
-        `let ${bindable}: ${typeof defaults[bindable]} = $state(${defaults[bindable]})`,
-      );
-    }
-
+    const state = Object.entries(bindables).map(
+      ([name, initial]) => `let ${name} = $state(${JSON.stringify(initial)});`,
+    );
+    const tag = [component, ...props].join(" ");
     return [
       `<${"script"} lang="ts">`,
-      ...script.map((line) => `  ${line}`),
+      `import { ${[component, ...components].join(", ")} } from "kosui";`,
+      ...imports,
+      ...(state.length > 0 ? ["", ...state] : []),
       `</${"script"}>`,
-      ``,
-      element(joinProps(props)),
+      "",
+      children === undefined
+        ? `<${tag} />`
+        : `<${tag}>\n${children}\n</${component}>`,
     ].join("\n");
   });
 
-  function element(props: string): string {
-    if (children === undefined) {
-      return `<${component}${props}/>`;
-    }
-    if (props.includes("\n") || children.includes("\n")) {
-      return `<${component}${props.trimEnd()}>\n  ${children}\n</${component}>`;
-    }
-    return `<${component}${props.trimEnd()}>${children}</${component}>`;
-  }
+  let formatted = $state<string>();
+  $effect(() => {
+    const unformatted = code;
+    formatSvelte(unformatted).then((result) => {
+      if (unformatted === code) formatted = result;
+    });
+  });
 </script>
 
-<CodeBlock {code} />
+<CodeBlock code={formatted ?? code} />

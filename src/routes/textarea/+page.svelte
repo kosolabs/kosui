@@ -72,7 +72,7 @@
       {#snippet code()}
         <Code
           component="Textarea"
-          bindables={["value"]}
+          bindables={{ value: "" }}
           defaults={{
             variant: "outlined",
             color: "primary",
