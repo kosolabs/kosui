@@ -56,7 +56,7 @@
     secondary: "text-m3-secondary",
     tertiary: "text-m3-tertiary",
     error: "text-m3-error",
-    plain: "",
+    plain: "text-m3-on-surface",
     inherit: "",
   };
 

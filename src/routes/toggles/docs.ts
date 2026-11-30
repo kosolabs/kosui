@@ -44,7 +44,7 @@ export const docs: ComponentDocs = {
   accessibility: [
     "A toggle group is a `radiogroup` of native radio buttons. Tab moves into the group once, onto the chosen button, and the arrow keys move between buttons and choose them.",
     "Name the group with `aria-label` or `aria-labelledby`. A button is named by its content, or by its own `aria-label` when it shows only an icon.",
-    "The chosen button fills with the group's color. In plain and inherit, it's tinted and outlined with a thicker edge in the text color.",
+    "The chosen button fills with the group's color. In plain and inherit, it's tinted and outlined with a thicker edge in the neutral or surrounding text color.",
     "Focus draws a 2-pixel outline in the group's color, above the neighboring buttons.",
   ],
   api: [

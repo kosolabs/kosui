@@ -44,7 +44,7 @@
     error:
       "border-m3-error text-m3-error has-checked:bg-m3-error has-checked:text-m3-on-error",
     plain:
-      "border-current has-checked:bg-current/10 has-checked:shadow-[inset_0_0_0_2px_currentColor]",
+      "text-m3-on-surface border-current has-checked:bg-current/10 has-checked:shadow-[inset_0_0_0_2px_currentColor]",
     inherit:
       "border-current has-checked:bg-current/10 has-checked:shadow-[inset_0_0_0_2px_currentColor]",
   };

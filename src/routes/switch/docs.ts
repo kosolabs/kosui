@@ -43,7 +43,7 @@ export const docs: ComponentDocs = {
           type: `"primary" | "secondary" | "tertiary" | "error" | "plain" | "inherit"`,
           default: `"primary"`,
           description:
-            "The color of the track when on. Plain and inherit use the surrounding text color.",
+            "The color of the track when on. Plain uses your theme's neutral text color, and inherit the surrounding text color.",
         },
         {
           name: "size",

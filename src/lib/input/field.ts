@@ -25,6 +25,7 @@ export const fieldClasses = ({
     color === "secondary" && "focus-visible:outline-m3-secondary",
     color === "tertiary" && "focus-visible:outline-m3-tertiary",
     color === "error" && "focus-visible:outline-m3-error",
+    color === "plain" && "text-m3-on-surface",
     (color === "plain" || color === "inherit") &&
       "focus-visible:outline-current",
 

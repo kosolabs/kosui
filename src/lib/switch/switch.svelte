@@ -55,6 +55,7 @@
       "checked:bg-m3-tertiary checked:ring-m3-tertiary checked:before:bg-m3-on-tertiary focus-visible:outline-m3-tertiary",
     color === "error" &&
       "checked:bg-m3-error checked:ring-m3-error checked:before:bg-m3-on-error focus-visible:outline-m3-error",
+    color === "plain" && "text-m3-on-surface",
     (color === "plain" || color === "inherit") &&
       "checked:bg-current checked:ring-current checked:before:bg-m3-surface focus-visible:outline-current",
 

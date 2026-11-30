@@ -71,8 +71,14 @@ export const docs: ComponentDocs = {
             use: "Contrasting accents, in your theme's tertiary color.",
           },
           { name: "error", use: "Destructive actions, like Delete." },
-          { name: "plain", use: "Uses the surrounding text color." },
-          { name: "inherit", use: "Uses the surrounding text color." },
+          {
+            name: "plain",
+            use: "Neutral actions that shouldn't draw the eye, like toolbar icons.",
+          },
+          {
+            name: "inherit",
+            use: "Matches the surrounding text color, for buttons inside colored content.",
+          },
         ],
       },
     },
