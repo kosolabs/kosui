@@ -1,5 +1,15 @@
 # kosui
 
+## [0.7.0](https://github.com/kosolabs/kosui/compare/v0.6.0...v0.7.0) (2026-11-30)
+
+
+### Features
+
+* Add m3-menu utilities so Menu, Select and Autocomplete lists match ([#252](https://github.com/kosolabs/kosui/issues/252)) ([3b92620](https://github.com/kosolabs/kosui/commit/3b9262093c79ff8746e77a24bca189b3c3e5848b))
+* Add Select ([#247](https://github.com/kosolabs/kosui/issues/247)) ([69c28e1](https://github.com/kosolabs/kosui/commit/69c28e11374fff34582e6e5a66c20a4860b86bbf))
+* Avatar takes size from the shared row-height scale ([#245](https://github.com/kosolabs/kosui/issues/245)) ([d7440e6](https://github.com/kosolabs/kosui/commit/d7440e6bb124d6cd46da924188194a27e83dff1a))
+* MenuItem keepOpen leaves the menu open when chosen ([#249](https://github.com/kosolabs/kosui/issues/249)) ([b9253ab](https://github.com/kosolabs/kosui/commit/b9253ab2961e285387bbdcf6d786e90b543644de))
+
 ## [0.6.0](https://github.com/kosolabs/kosui/compare/v0.5.1...v0.6.0) (2026-11-30)
 
 
