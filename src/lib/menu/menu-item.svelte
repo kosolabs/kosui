@@ -10,6 +10,7 @@
   export type MenuItemProps = {
     onSelect?: () => void;
     checked?: boolean;
+    keepOpen?: boolean;
     el?: HTMLButtonElement;
     children: Snippet;
   } & ClassName &
@@ -21,6 +22,7 @@
   let {
     onSelect,
     checked,
+    keepOpen = false,
     children,
     el = $bindable(),
     color = "plain",
@@ -45,7 +47,7 @@
   {...mergeProps(
     {
       onclick: () => {
-        menu.close();
+        if (!keepOpen) menu.close();
         onSelect?.();
       },
       onpointermove: () => {

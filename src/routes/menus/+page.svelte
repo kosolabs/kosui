@@ -8,7 +8,13 @@
     type PopoverPlacement,
     type Shape,
   } from "#lib/index.js";
-  import { Code, DocPage, Playground, ToggleButtonSetting } from "#ui";
+  import {
+    Code,
+    DocPage,
+    Playground,
+    SwitchSetting,
+    ToggleButtonSetting,
+  } from "#ui";
 
   const PLACEMENTS = [
     "bottom-start",
@@ -19,7 +25,10 @@
 
   let placement: PopoverPlacement = $state("bottom-start");
   let shape: Shape = $state("xs");
-  let last = $state("");
+  let keepOpen = $state(false);
+  let starred = $state(false);
+  let pinned = $state(false);
+  let last = $state("Nothing chosen yet.");
   import { docs } from "./docs.js";
 </script>
 
@@ -35,6 +44,27 @@
             <MenuItem onSelect={() => (last = "Renamed")}>Rename</MenuItem>
             <MenuItem onSelect={() => (last = "Duplicated")}>Duplicate</MenuItem
             >
+            <MenuDivider />
+            <MenuItem
+              checked={starred}
+              {keepOpen}
+              onSelect={() => {
+                starred = !starred;
+                last = starred ? "Starred" : "Unstarred";
+              }}
+            >
+              Starred
+            </MenuItem>
+            <MenuItem
+              checked={pinned}
+              {keepOpen}
+              onSelect={() => {
+                pinned = !pinned;
+                last = pinned ? "Pinned" : "Unpinned";
+              }}
+            >
+              Pinned
+            </MenuItem>
             <MenuDivider />
             <MenuItem color="error" onSelect={() => (last = "Deleted")}>
               Delete
@@ -54,6 +84,7 @@
           options={[...SHAPES]}
           label="Shape"
         />
+        <SwitchSetting label="Keep open" bind:value={keepOpen} />
       {/snippet}
       {#snippet code()}
         <Code
@@ -66,6 +97,9 @@
       {/snippet}
       <MenuItem onSelect={rename}>Rename</MenuItem>
       <MenuItem onSelect={duplicate}>Duplicate</MenuItem>
+      <MenuDivider />
+      <MenuItem checked={starred}${keepOpen ? " keepOpen" : ""} onSelect={toggleStar}>Starred</MenuItem>
+      <MenuItem checked={pinned}${keepOpen ? " keepOpen" : ""} onSelect={togglePin}>Pinned</MenuItem>
       <MenuDivider />
       <MenuItem color="error" onSelect={remove}>Delete</MenuItem>`}
         />

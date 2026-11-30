@@ -38,11 +38,12 @@
     </MenuGroup>
     <MenuDivider />
     <MenuGroup label="Show">
-      <MenuItem checked={hidden} onSelect={() => (hidden = !hidden)}>
+      <MenuItem checked={hidden} keepOpen onSelect={() => (hidden = !hidden)}>
         Hidden files
       </MenuItem>
       <MenuItem
         checked={extensions}
+        keepOpen
         onSelect={() => (extensions = !extensions)}
       >
         File extensions
