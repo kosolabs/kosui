@@ -16,6 +16,11 @@
     {
       "matchPackageNames": ["web-features"],
       "groupName": "web-features"
+    },
+    {
+      "description": "Svelte's tooling needs APIs that TypeScript 7.0 lacks and 7.1 adds",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7.0.0 || >=7.1.0"
     }
   ]
 }
