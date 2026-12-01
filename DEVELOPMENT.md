@@ -58,6 +58,8 @@ To run them in one browser:
 pnpm test:e2e --project=webkit
 ```
 
+CI runs only Chromium and Firefox, so run the WebKit tests on a Mac before merging a change that could behave differently in Safari.
+
 On a Mac, WebKit's keyboard tests need **Keyboard navigation** turned on in System Settings › Keyboard. Without it, Tab skips buttons, as it does in Safari.
 
 To run a specific test file:

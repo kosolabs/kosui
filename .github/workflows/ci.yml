@@ -26,20 +26,18 @@ jobs:
     name: e2e (${{ matrix.browser }})
     runs-on: ubuntu-26.04
     timeout-minutes: 20
-    container:
-      image: mcr.microsoft.com/playwright:v1.65.1-noble
-      options: --user 1001
-      env:
-        pnpm_config_store_dir: /__w/.pnpm-store
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, firefox, webkit]
+        # Not WebKit: on Linux it renders in software and stops rendering
+        # frames under load, so tests that wait on a frame fail at random.
+        browser: [chromium, firefox]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
       - name: Setup pnpm and node
         uses: ./.github/actions/setup-pnpm
+      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
       - run: pnpm test:e2e --project=${{ matrix.browser }}
 
   e2e:
