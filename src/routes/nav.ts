@@ -21,6 +21,7 @@ import {
   Plus,
   RectangleEllipsis,
   SlidersHorizontal,
+  SquareCheck,
   SquareChevronDown,
   Square,
   SquareMenu,
@@ -106,6 +107,12 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/slider"),
         description: "A number from a range, picked by dragging.",
         icon: SlidersHorizontal,
+      },
+      {
+        name: "Checkbox",
+        href: resolve("/checkbox"),
+        description: "Choose any number of options, or agree to something.",
+        icon: SquareCheck,
       },
       {
         name: "Switch",

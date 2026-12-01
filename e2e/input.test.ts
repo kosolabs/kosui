@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { contrast } from "./contrast.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -89,34 +90,22 @@ test.describe("Input Component Tests", () => {
   test("the resting edge contrasts at least 3:1 with the fill", async ({
     page,
   }) => {
-    const contrast = (input: Locator, edge: "outline" | "border-bottom") =>
-      input.evaluate((el, edge) => {
-        const canvas = document.createElement("canvas").getContext("2d")!;
-        const luminance = (color: string) => {
-          canvas.clearRect(0, 0, 1, 1);
-          canvas.fillStyle = color;
-          canvas.fillRect(0, 0, 1, 1);
-          const [r, g, b] = [...canvas.getImageData(0, 0, 1, 1).data].map(
-            (v) => {
-              const c = v / 255;
-              return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-            },
-          );
-          return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-        };
+    const edgeContrast = async (
+      input: Locator,
+      edge: "outline" | "border-bottom",
+    ) => {
+      const [edgeColor, fill] = await input.evaluate((el, edge) => {
         const style = getComputedStyle(el);
-        const [a, b] = [
-          luminance(style.getPropertyValue(`${edge}-color`)),
-          luminance(style.backgroundColor),
-        ].sort((x, y) => y - x);
-        return (a + 0.05) / (b + 0.05);
+        return [style.getPropertyValue(`${edge}-color`), style.backgroundColor];
       }, edge);
+      return contrast(input.page(), edgeColor, fill);
+    };
     await expect
-      .poll(() => contrast(playground(page), "outline"))
+      .poll(() => edgeContrast(playground(page), "outline"))
       .toBeGreaterThanOrEqual(3);
     await choose(page, "Variant", "filled");
     await expect
-      .poll(() => contrast(playground(page), "border-bottom"))
+      .poll(() => edgeContrast(playground(page), "border-bottom"))
       .toBeGreaterThanOrEqual(3);
   });
 

@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { contrast } from "./contrast.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -70,39 +71,24 @@ test.describe("Switch Component Tests", () => {
   test("an off switch's edge and thumb contrast at least 3:1", async ({
     page,
   }) => {
-    const contrasts = await wifi(page).evaluate((el) => {
-      const canvas = document.createElement("canvas").getContext("2d")!;
-      const luminance = (color: string) => {
-        canvas.clearRect(0, 0, 1, 1);
-        canvas.fillStyle = color;
-        canvas.fillRect(0, 0, 1, 1);
-        const [r, g, b] = [...canvas.getImageData(0, 0, 1, 1).data].map((v) => {
-          const c = v / 255;
-          return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-        });
-        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      };
-      const ratio = (a: string, b: string) => {
-        const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p);
-        return (x + 0.05) / (y + 0.05);
-      };
+    const colors = await wifi(page).evaluate((el) => {
       let surface = el.parentElement!;
       while (getComputedStyle(surface).backgroundColor === "rgba(0, 0, 0, 0)")
         surface = surface.parentElement!;
       const style = getComputedStyle(el);
-      const edge = style.boxShadow.match(
-        /((?:rgb|color)\([^)]*\))[^,]*inset/,
-      )![1];
       return {
-        edge: ratio(edge, getComputedStyle(surface).backgroundColor),
-        thumb: ratio(
-          getComputedStyle(el, "::before").backgroundColor,
-          style.backgroundColor,
-        ),
+        edge: style.boxShadow.match(/((?:rgb|color)\([^)]*\))[^,]*inset/)![1],
+        surface: getComputedStyle(surface).backgroundColor,
+        thumb: getComputedStyle(el, "::before").backgroundColor,
+        track: style.backgroundColor,
       };
     });
-    expect(contrasts.edge).toBeGreaterThanOrEqual(3);
-    expect(contrasts.thumb).toBeGreaterThanOrEqual(3);
+    expect(
+      await contrast(page, colors.edge, colors.surface),
+    ).toBeGreaterThanOrEqual(3);
+    expect(
+      await contrast(page, colors.thumb, colors.track),
+    ).toBeGreaterThanOrEqual(3);
   });
 
   test("a switch sits inside the shared row, 24 pixels or taller from sm up", async ({
