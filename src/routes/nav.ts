@@ -4,6 +4,7 @@ import {
   Bell,
   BookOpen,
   ChevronRight,
+  CircleDot,
   CircleUserRound,
   Command,
   PanelLeft,
@@ -113,6 +114,12 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/checkbox"),
         description: "Choose any number of options, or agree to something.",
         icon: SquareCheck,
+      },
+      {
+        name: "Radio Group",
+        href: resolve("/radio-group"),
+        description: "Pick one option from a short list.",
+        icon: CircleDot,
       },
       {
         name: "Switch",
