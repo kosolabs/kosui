@@ -1,5 +1,12 @@
 # kosui
 
+## [0.7.1](https://github.com/kosolabs/kosui/compare/v0.7.0...v0.7.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* A dismissed Popover shrinks away where it was ([#259](https://github.com/kosolabs/kosui/issues/259)) ([091e4cc](https://github.com/kosolabs/kosui/commit/091e4cc43dfb61066984429ceede567fdfe2cf3c))
+
 ## [0.7.0](https://github.com/kosolabs/kosui/compare/v0.6.0...v0.7.0) (2026-11-30)
 
 
