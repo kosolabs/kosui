@@ -83,7 +83,7 @@
 
   function handleEscape(event: KeyboardEvent) {
     if (popoverEl && Shortcut.ESCAPE.matches(event)) {
-      popoverEl.hidePopover();
+      open = false;
       anchorEl?.focus();
       event.preventDefault();
       event.stopImmediatePropagation();
@@ -97,7 +97,7 @@
       !popoverEl.contains(event.target) &&
       (!anchorEl || !anchorEl.contains(event.target))
     ) {
-      popoverEl.hidePopover();
+      open = false;
       if (restProps.role !== "tooltip") swallowRestOfTap();
     }
   }
