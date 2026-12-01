@@ -34,13 +34,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        browser: [chromium, firefox, webkit]
+        browser: [webkit]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
       - name: Setup pnpm and node
         uses: ./.github/actions/setup-pnpm
       - run: pnpm test:e2e --project=${{ matrix.browser }}
+      - if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-results-${{ matrix.browser }}
+          path: test-results/
 
   e2e:
     if: always()

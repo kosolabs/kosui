@@ -12,6 +12,7 @@ const config: PlaywrightTestConfig = {
   testDir: "e2e",
   fullyParallel: true,
   workers: process.env.CI ? "100%" : undefined,
+  use: { trace: "retain-on-failure", screenshot: "only-on-failure" },
   projects: [
     { name: "chromium", use: devices["Desktop Chrome"] },
     { name: "firefox", use: devices["Desktop Firefox"] },
