@@ -19,6 +19,7 @@ export * from "./avatar/index.js";
 export * from "./badge/index.js";
 export * from "./surface/index.js";
 export * from "./breadcrumbs/index.js";
+export * from "./checkbox/index.js";
 export * from "./button/index.js";
 export * from "./chip/index.js";
 export * from "./command/index.js";

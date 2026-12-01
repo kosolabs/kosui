@@ -91,7 +91,7 @@ export const SCALES = {
       "How rounded a component's corners are, on Material 3's shape scale. Each component defaults to the shape Material 3 gives it: buttons are pills, chips are slightly rounded, and text fields are nearly square. For a one-off radius, use `class`.",
     rows: [
       { name: "none", use: "Square corners." },
-      { name: "xs", use: "4 pixels, for text fields and menus." },
+      { name: "xs", use: "4 pixels, for text fields, menus and checkboxes." },
       { name: "sm", use: "8 pixels, for chips." },
       { name: "md", use: "12 pixels, for cards and alerts." },
       { name: "lg", use: "16 pixels, for Fabs." },
@@ -124,19 +124,19 @@ export const VOCABULARY = [
     prop: "color",
     values: COLORS.join(", "),
     components:
-      "Alert, Avatar, Badge, Breadcrumbs, Button, Chip, Circular Progress, Fab, Input, Link, Menu Item, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group",
+      "Alert, Avatar, Badge, Breadcrumbs, Button, Checkbox, Chip, Circular Progress, Fab, Input, Link, Menu Item, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group",
   },
   {
     prop: "shape",
     values: SHAPES.join(", "),
     components:
-      "Alert, Avatar, Button, Chip, Dialog, Drawer, Fab, Input, Menu, Modal, Nav Item, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group",
+      "Alert, Avatar, Button, Checkbox, Chip, Dialog, Drawer, Fab, Input, Menu, Modal, Nav Item, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group",
   },
   {
     prop: "size",
     values: SIZES.join(", "),
     components:
-      "Avatar, Button, Chip, Circular Progress, Fab, Input, Nav Item, Slider, Switch, Textarea, Toggle Group",
+      "Avatar, Button, Checkbox, Chip, Circular Progress, Fab, Input, Nav Item, Slider, Switch, Textarea, Toggle Group",
   },
   {
     prop: "underline",

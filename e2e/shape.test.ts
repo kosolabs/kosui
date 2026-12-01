@@ -64,6 +64,7 @@ test.describe("Shape", () => {
     ["/skeleton", (page) => preview(page).locator(":scope > *"), 4],
     ["/input", (page) => preview(page).getByRole("textbox"), 4],
     ["/textarea", (page) => preview(page).getByRole("textbox"), 4],
+    ["/checkbox", (page) => preview(page).getByRole("checkbox"), 4],
     ["/switch", (page) => preview(page).getByRole("switch"), FULL],
     ["/slider", (page) => preview(page).getByRole("slider"), FULL],
   ];
