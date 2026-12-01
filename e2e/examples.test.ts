@@ -5,6 +5,7 @@ test.describe.configure({ mode: "parallel" });
 function pagePosition(control: Locator) {
   return control.evaluate(async (el) => {
     await document.fonts.ready;
+    await Promise.allSettled(el.getAnimations().map((a) => a.finished));
     const scroller = el.closest("main")!;
     const rect = el.getBoundingClientRect();
     const origin = scroller.getBoundingClientRect();
