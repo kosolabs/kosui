@@ -109,6 +109,30 @@ test.describe("Popover Component Tests", () => {
     await expect(popover).toBeVisible();
   });
 
+  for (const dismissal of ["Escape", "a click outside"]) {
+    test(`after ${dismissal}, it shrinks away where it was`, async ({
+      page,
+    }) => {
+      await trigger(page).click();
+      await expect(panel(page)).toBeVisible();
+      const drift = await panel(page).evaluate(async (el, dismissal) => {
+        const before = el.getBoundingClientRect();
+        document.body.dispatchEvent(
+          dismissal === "Escape"
+            ? new KeyboardEvent("keydown", { key: "Escape", bubbles: true })
+            : new PointerEvent("pointerdown", { bubbles: true }),
+        );
+        await new Promise(requestAnimationFrame);
+        const during = el.getBoundingClientRect();
+        return Math.max(
+          Math.abs(during.left - before.left),
+          Math.abs(during.top - before.top),
+        );
+      }, dismissal);
+      expect(drift).toBeLessThan(10);
+    });
+  }
+
   test("Escape closes the popover and returns focus to its anchor", async ({
     page,
   }) => {
