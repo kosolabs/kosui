@@ -64,7 +64,7 @@ export const docs: ComponentDocs = {
           type: `"xs" | "sm" | "md" | "lg" | "xl"`,
           default: `"sm"`,
           description:
-            "The row height: 28, 36, 44, 52 or 60 pixels, with text to match. Inputs line up with buttons of the same size.",
+            "The row height: 28, 36, 44, 52 or 60 pixels. Text is 16 pixels up to `md`, so iOS doesn't zoom in on focus. Inputs line up with buttons of the same size.",
         },
         {
           name: "shape",

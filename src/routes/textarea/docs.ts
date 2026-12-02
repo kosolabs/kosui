@@ -54,7 +54,7 @@ export const docs: ComponentDocs = {
           type: `"xs" | "sm" | "md" | "lg" | "xl"`,
           default: `"sm"`,
           description:
-            "Text size and padding. One row is the shared row height: 28, 36, 44, 52 or 60 pixels.",
+            "Padding, and text size from `lg` up. One row is the shared row height: 28, 36, 44, 52 or 60 pixels. Text is 16 pixels up to `md`, so iOS doesn't zoom in on focus.",
         },
         {
           name: "shape",
