@@ -24,15 +24,21 @@ jobs:
     runs-on: ubuntu-26.04
     needs: build
     permissions:
-      pages: write # to deploy to Pages
-      id-token: write # to verify the deployment originates from an appropriate source
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      contents: write # to push the site to the gh-pages branch
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5.0.1
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+      - name: Download static files
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: site
+          path: build/
+      - name: Deploy to the gh-pages branch
+        uses: JamesIves/github-pages-deploy-action@v4.9.0
+        with:
+          folder: build/
+          branch: gh-pages
+          clean-exclude: pr-preview/
   release:
     # prevents this action from running on forks
     if: github.repository == 'kosolabs/kosui'
