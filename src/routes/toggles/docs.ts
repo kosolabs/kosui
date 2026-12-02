@@ -10,7 +10,7 @@ import themeSource from "./examples/theme.svelte?raw";
 
 export const docs: ComponentDocs = {
   intro:
-    "Toggle groups let people pick one of a few options, like a view or a mode, from a row of connected buttons, and the choice takes effect right away. For a choice in a form, or options with longer labels or explanations, use a [Radio Group](/radio-group).",
+    "Toggle groups let people pick one of a few options, like a view or a mode, from a row of connected buttons, and the choice takes effect right away. For a choice in a form, or options with longer labels or explanations, use a [Radio Group](/radio-group). To switch between sections of different content, use [Tabs](/tabs).",
   examples: [
     {
       title: "Icons and labels",

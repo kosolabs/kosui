@@ -124,7 +124,7 @@ export const VOCABULARY = [
     prop: "color",
     values: COLORS.join(", "),
     components:
-      "Alert, Avatar, Badge, Breadcrumbs, Button, Checkbox, Chip, Circular Progress, Fab, Input, Link, Menu Item, Radio Group, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group",
+      "Alert, Avatar, Badge, Breadcrumbs, Button, Checkbox, Chip, Circular Progress, Fab, Input, Link, Menu Item, Radio Group, Skeleton, Slider, Surface, Switch, Tabs, Textarea, Toggle Group",
   },
   {
     prop: "shape",
@@ -136,7 +136,7 @@ export const VOCABULARY = [
     prop: "size",
     values: SIZES.join(", "),
     components:
-      "Avatar, Button, Checkbox, Chip, Circular Progress, Fab, Input, Nav Item, Radio Group, Slider, Switch, Textarea, Toggle Group",
+      "Avatar, Button, Checkbox, Chip, Circular Progress, Fab, Input, Nav Item, Radio Group, Slider, Switch, Tabs, Textarea, Toggle Group",
   },
   {
     prop: "underline",
