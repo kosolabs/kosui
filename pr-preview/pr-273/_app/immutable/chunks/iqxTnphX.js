@@ -1,0 +1,49 @@
+import{n as e}from"./XKyaHtl9.js";import{B as t,H as n,O as r,P as i,St as a,T as o,W as s,Z as c,_ as l,a as u,bt as d,ct as f,d as p,dt as m,ft as h,g,lt as _,mt as v,n as y,nt as b,ot as x,p as S,r as C,s as w,st as T,t as E,v as D,yt as O}from"./D64341MQ.js";import{y as k}from"./BoKFei3H.js";import{n as A}from"./v_Andjig.js";var j={name:`volume-1`,size:24,node:[[`path`,{d:`M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z`}],[`path`,{d:`M16 9a5 5 0 0 1 0 6`}]]};j.node;var M=new Set([`$$slots`,`$$events`,`$$legacy`]);function N(e,t){let n=y(t,M);A(e,C(()=>n,{get icon(){return j}}))}var P={name:`volume-2`,size:24,node:[[`path`,{d:`M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z`}],[`path`,{d:`M16 9a5 5 0 0 1 0 6`}],[`path`,{d:`M19.364 18.364a9 9 0 0 0 0-12.728`}]]};P.node;var F=new Set([`$$slots`,`$$events`,`$$legacy`]);function I(e,t){let n=y(t,F);A(e,C(()=>n,{get icon(){return P}}))}var L={name:`volume-x`,size:24,node:[[`path`,{d:`M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z`}],[`path`,{d:`m16.5 14.5 5-5`}],[`path`,{d:`m16.5 9.5 5 5`}]]};L.node;var R=new Set([`$$slots`,`$$events`,`$$legacy`]);function z(e,t){let n=y(t,R);A(e,C(()=>n,{get icon(){return L}}))}var B={xs:`[--height:1.25rem] [--thumb:0.75rem] [--track:0.25rem]`,sm:`[--height:1.5rem] [--thumb:1rem] [--track:0.375rem]`,md:`[--height:1.75rem] [--thumb:1.25rem] [--track:0.5rem]`,lg:`[--height:2rem] [--thumb:1.5rem] [--track:0.625rem]`,xl:`[--height:2.25rem] [--thumb:1.75rem] [--track:0.75rem]`},V={none:`[--radius:0]`,xs:`[--radius:0.25rem]`,sm:`[--radius:0.5rem]`,md:`[--radius:0.75rem]`,lg:`[--radius:1rem]`,xl:`[--radius:1.75rem]`,full:`[--radius:9999px]`},ee={primary:`text-m3-primary`,secondary:`text-m3-secondary`,tertiary:`text-m3-tertiary`,error:`text-m3-error`,plain:`text-m3-on-surface`,inherit:``},te=(e,t,n)=>Math.min(Math.max(e,t),n),ne=new Set([`$$slots`,`$$events`,`$$legacy`,`value`,`min`,`max`,`step`,`marks`,`format`,`showValue`,`el`,`class`,`color`,`size`,`shape`,`disabled`]),re=n(`<span></span>`),ie=n(`<span class="at absolute top-(--height) -translate-x-1/2 pt-1 text-xs whitespace-nowrap text-m3-on-surface-variant svelte-1w61xpi"> </span>`),H=n(`<!> <!>`,1),U=n(`<div aria-hidden="true" class="pointer-events-none"></div>`),W=n(`<div><input/> <!> <span aria-hidden="true"> </span></div>`);function G(e,n){d(n,!0);let s=E(n,`value`,15),m=E(n,`min`,3,0),h=E(n,`max`,3,100),S=E(n,`step`,3,1),C=E(n,`marks`,19,()=>[]),A=E(n,`format`,3,String),j=E(n,`showValue`,3,!1),M=E(n,`el`,15),N=E(n,`color`,3,`primary`),P=E(n,`size`,3,`sm`),F=E(n,`shape`,3,`full`),I=y(n,ne),L=e=>h()>m()?(te(e,m(),h())-m())/(h()-m()):0,R=v(()=>s()??(m()+h())/2),z=v(()=>A()(c(R)));var G=W();let K;var q=x(G);p(q,()=>({type:`range`,min:m(),max:h(),step:S(),disabled:n.disabled,"aria-valuetext":c(z),class:`peer block h-(--height) w-full cursor-pointer appearance-none bg-transparent disabled:cursor-not-allowed`,...I}),void 0,void 0,void 0,`svelte-1w61xpi`,!0),u(q,e=>M(e),()=>M());var J=_(q,2),Y=e=>{var n=U();o(n,21,C,e=>e.value,(e,n)=>{var a=H(),o=T(a),s=e=>{var r=re();let i,a;b(e=>{i=l(r,1,`at dot absolute top-[calc(var(--height)/2)] size-1 -translate-1/2 rounded-full svelte-1w61xpi`,null,i,{filled:c(n).value<=c(R)}),a=g(r,``,a,{"--at":e})},[()=>L(c(n).value)]),t(e,r)};r(o,e=>{c(n).value!==c(R)&&e(s)});var u=_(o,2),d=e=>{var r=ie();let a;var o=f(r,!0);b(e=>{a=g(r,``,a,{"--at":e}),i(o,c(n).label)},[()=>L(c(n).value)]),t(e,r)};r(u,e=>{c(n).label&&e(d)}),t(e,a)}),a(n),t(e,n)};r(J,e=>{C().length>0&&e(Y)});var X=_(J,2);let Z;var Q=f(X,!0);a(G),b((e,t,n,r)=>{l(G,1,e,`svelte-1w61xpi`),K=g(G,``,K,{"--fraction":t}),l(X,1,n,`svelte-1w61xpi`),Z=g(X,``,Z,{"--at":r}),i(Q,c(z))},[()=>D(k(`slider relative w-full`,B[P()],V[F()],ee[N()],C().some(e=>e.label)&&`pb-5`,n.disabled&&`opacity-38`,n.class)),()=>L(c(R)),()=>D(k(`at pointer-events-none absolute bottom-full mb-1 -translate-x-1/2 rounded-md bg-m3-inverse-surface px-2 py-1 text-xs whitespace-nowrap text-m3-inverse-on-surface opacity-0 transition-opacity peer-hover:opacity-100 peer-focus-visible:opacity-100 peer-active:opacity-100`,j()&&`opacity-100`,n.disabled&&`hidden`)),()=>L(c(R))]),w(q,s),t(e,G),O()}var K=n(`<div class="flex w-full max-w-sm flex-col gap-2 pt-8"><label class="text-sm font-medium">Effort</label> <!></div>`);function q(e){let n=s(),r=[`None`,`Low`,`Medium`,`High`,`Max`],i=h(2);var o=K(),l=x(o),u=_(l,2);{let e=v(()=>r.length-1),t=v(()=>r.map((e,t)=>({value:t,label:e})));G(u,{get id(){return`${n}-effort`},min:0,get max(){return c(e)},get marks(){return c(t)},format:e=>r[e],color:`tertiary`,size:`md`,get value(){return c(i)},set value(e){m(i,e,!0)}})}a(o),b(()=>S(l,`for`,`${n}-effort`)),t(e,o)}var J=n(`<div class="flex w-full max-w-sm flex-col gap-2 pt-8"><div class="flex items-center gap-3"><!> <!></div> <p class="text-sm"> </p></div>`);function Y(e){let n=h(40),o=h(40);var s=J(),l=x(s),u=x(l),d=e=>{z(e,{size:20,"aria-hidden":`true`})},p=e=>{N(e,{size:20,"aria-hidden":`true`})},g=e=>{I(e,{size:20,"aria-hidden":`true`})};r(u,e=>{c(n)===0?e(d):c(n)<50?e(p,1):e(g,-1)}),G(_(u,2),{format:e=>`${e}%`,"aria-label":`Volume`,onchange:()=>m(o,c(n),!0),get value(){return c(n)},set value(e){m(n,e,!0)}}),a(l);var v=_(l,2),y=f(v);a(s),b(()=>i(y,`Saved volume: ${c(o)??``}%`)),t(e,s)}var X=`<script lang="ts">
+  import { Slider } from "#lib/index.js";
+
+  const LEVELS = ["None", "Low", "Medium", "High", "Max"];
+
+  const id = $props.id();
+  let effort = $state(2);
+<\/script>
+
+<div class="flex w-full max-w-sm flex-col gap-2 pt-8">
+  <label for="{id}-effort" class="text-sm font-medium">Effort</label>
+  <Slider
+    id="{id}-effort"
+    bind:value={effort}
+    min={0}
+    max={LEVELS.length - 1}
+    marks={LEVELS.map((label, value) => ({ value, label }))}
+    format={(v) => LEVELS[v]}
+    color="tertiary"
+    size="md"
+  />
+</div>
+`,Z=`<script lang="ts">
+  import { Slider } from "#lib/index.js";
+  import { Volume1, Volume2, VolumeX } from "@lucide/svelte";
+
+  let volume = $state(40);
+  let saved = $state(40);
+<\/script>
+
+<div class="flex w-full max-w-sm flex-col gap-2 pt-8">
+  <div class="flex items-center gap-3">
+    {#if volume === 0}
+      <VolumeX size={20} aria-hidden="true" />
+    {:else if volume < 50}
+      <Volume1 size={20} aria-hidden="true" />
+    {:else}
+      <Volume2 size={20} aria-hidden="true" />
+    {/if}
+    <Slider
+      bind:value={volume}
+      format={(v) => \`\${v}%\`}
+      aria-label="Volume"
+      onchange={() => (saved = volume)}
+    />
+  </div>
+  <p class="text-sm">Saved volume: {saved}%</p>
+</div>
+`,Q=e({docs:()=>$}),$={intro:`Sliders let people pick a number from a range by dragging, like a volume or a price limit.`,examples:[{title:`Volume`,description:"Name a slider with `aria-label` or a `<label>`. Use `oninput` to follow the value as it moves and `onchange` to act when someone lets go.",source:Z,component:Y},{title:`Steps with marks`,description:"A `step` and labeled `marks` turn a slider into a short scale. `format` gives each value a name, which screen readers announce instead of the number.",source:X,component:q}],accessibility:['Slider renders a native `<input type="range">`. Arrow keys move it by a step, Page Up and Page Down by larger jumps, and Home and End to the ends.','Give it a name with a `<label>` or `aria-label`. `format` also sets `aria-valuetext`, so screen readers announce "40%" or "Medium" rather than a bare number.',`The thumb and filled track use the slider's color, including plain and inherit, and keyboard focus draws an outline around the thumb.`,`Marks and the value label are decoration; the input's value text carries their meaning.`],api:[{rows:[{name:`value`,type:`number`,description:`Bindable. The chosen number. Without one, a slider starts in the middle, as a native range input does.`},{name:`min`,type:`number`,default:`0`,description:`The smallest value.`},{name:`max`,type:`number`,default:`100`,description:`The largest value.`},{name:`step`,type:`number | "any"`,default:`1`,description:`The increment between values.`},{name:`marks`,type:`{ value: number; label?: string }[]`,description:`Dots on the track, with optional labels below.`},{name:`format`,type:`(value: number) => string`,description:`Turns the value into text for the value label and for screen readers.`},{name:`showValue`,type:`boolean`,default:`false`,description:`Always show the value label. Otherwise it shows while someone hovers, drags or focuses the slider with the keyboard.`},{name:`color`,type:`"primary" | "secondary" | "tertiary" | "error" | "plain" | "inherit"`,default:`"primary"`,description:`The color of the thumb and the filled track.`},{name:`size`,type:`"xs" | "sm" | "md" | "lg" | "xl"`,default:`"sm"`,description:`The thumb, 12 to 28 pixels, on an input 20 to 36 pixels tall that sits inside the shared row.`},{name:`shape`,type:`"none" | "xs" | "sm" | "md" | "lg" | "xl" | "full"`,default:`"full"`,description:`Corner rounding, for the track and the thumb.`},{name:`el`,type:`HTMLInputElement`,description:"Bindable. The `<input>`."},{name:`class`,type:`ClassValue`,description:`Classes for the slider's wrapper, which also holds the marks and value label. Use it to set the width.`}],note:"Every other attribute, event handler and attachment passes through to the `<input>`, including `name`, `disabled`, `oninput` and `onchange`."}]};export{Q as n,G as r,$ as t};
