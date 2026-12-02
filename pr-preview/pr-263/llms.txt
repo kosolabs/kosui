@@ -71,6 +71,7 @@ The full documentation in one file is at https://kosui.kosolabs.com/llms-full.tx
 
 ## Content
 - [Avatar](https://kosui.kosolabs.com/avatar.md): A person's picture, initials or icon.
+- [Disclosure](https://kosui.kosolabs.com/disclosure.md): Content that opens under a summary, like an accordion.
 - [Markdown](https://kosui.kosolabs.com/markdown.md): Markdown that people write, rendered safely.
 - [Shortcut](https://kosui.kosolabs.com/shortcuts.md): Keyboard shortcuts that work on every platform.
 - [Surface](https://kosui.kosolabs.com/surface.md): A container that speaks the design language.

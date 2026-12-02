@@ -89,5 +89,5 @@ A size is the height of a row. Controls like Button and Fab fill the row, and sm
 | `variant` | elevated, filled, tonal, outlined, plain, text | Alert, Avatar, Badge, Button, Chip, Fab, Skeleton, Surface. Input and Textarea take outlined, filled and plain. |
 | `color` | primary, secondary, tertiary, error, plain, inherit | Alert, Avatar, Badge, Breadcrumbs, Button, Checkbox, Chip, Circular Progress, Fab, Input, Link, Menu Item, Radio Group, Skeleton, Slider, Surface, Switch, Tabs, Textarea, Toggle Group |
 | `shape` | none, xs, sm, md, lg, xl, full | Alert, Avatar, Button, Checkbox, Chip, Dialog, Drawer, Fab, Input, Menu, Modal, Nav Item, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group |
-| `size` | xs, sm, md, lg, xl | Avatar, Button, Checkbox, Chip, Circular Progress, Fab, Input, Nav Item, Radio Group, Slider, Switch, Tabs, Textarea, Toggle Group |
+| `size` | xs, sm, md, lg, xl | Avatar, Button, Checkbox, Chip, Circular Progress, Disclosure, Fab, Input, Nav Item, Radio Group, Slider, Switch, Tabs, Textarea, Toggle Group |
 | `underline` | always, hover, none | Link |
