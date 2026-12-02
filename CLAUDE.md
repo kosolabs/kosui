@@ -12,6 +12,10 @@ When you hand-roll something because a browser lacks a platform feature, add it 
 
 Style a list that drops down from a control with the `m3-menu` utility from `theme.css`, and its options with `m3-menu-item`, so Menu, Select, Autocomplete and anything new look the same. Each component adds only what's its own, like width or how an option shows it's highlighted.
 
+## Text Sizes
+
+Text a person types into is at least 16px at every size, as Material 3's Body Large; iOS zooms the page in when a field with smaller text gets focus. Labels, like those on buttons, chips and menu items, can be smaller and scale with `size`.
+
 ## Laying Out Examples
 
 Playgrounds and examples share one layout, so nothing moves when someone tries them:

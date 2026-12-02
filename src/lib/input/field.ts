@@ -5,8 +5,8 @@ export const INPUT_VARIANTS = ["outlined", "filled", "plain"] as const;
 export type InputVariant = (typeof INPUT_VARIANTS)[number];
 
 export const FIELD_SIZES: Record<Size, string> = {
-  xs: "h-7 px-2.5 text-xs",
-  sm: "h-9 px-3 text-sm",
+  xs: "h-7 px-2.5 text-base",
+  sm: "h-9 px-3 text-base",
   md: "h-11 px-3.5 text-base",
   lg: "h-13 px-4 text-lg",
   xl: "h-15 px-5 text-xl",
