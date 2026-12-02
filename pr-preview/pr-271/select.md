@@ -115,7 +115,7 @@ Group options under headings with `<optgroup>`. A select can apply its choice ri
 | `children` | `Snippet` |  | The `<option>` and `<optgroup>` elements. |
 | `variant` | `"outlined" \| "filled" \| "plain"` | `"outlined"` | An outline, a fill with a bottom line, or no container for selects that sit in their own surface. |
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The color of the focus outline. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 28, 36, 44, 52 or 60 pixels, with text to match. Selects line up with inputs and buttons of the same size. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 28, 36, 44, 52 or 60 pixels. Text is 16 pixels up to `md`, so iOS doesn't zoom in on focus. Selects line up with inputs and buttons of the same size. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"xs"` | Corner rounding. |
 | `el` | `HTMLSelectElement` |  | Bindable. The `<select>`. |
 | `class` | `ClassValue` |  | Classes for the select. Your classes override the select's. |

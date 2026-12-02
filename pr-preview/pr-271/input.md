@@ -133,7 +133,7 @@ Without a visible label, name the input with `aria-label`. A placeholder isn't a
 | `value` | `string \| number` |  | Bindable. The input's value. |
 | `variant` | `"outlined" \| "filled" \| "plain"` | `"outlined"` | An outline, a fill with a bottom line, or no container for inputs that sit in their own surface. |
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The color of the focus outline. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 28, 36, 44, 52 or 60 pixels, with text to match. Inputs line up with buttons of the same size. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 28, 36, 44, 52 or 60 pixels. Text is 16 pixels up to `md`, so iOS doesn't zoom in on focus. Inputs line up with buttons of the same size. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"xs"` | Corner rounding. |
 | `el` | `HTMLInputElement` |  | Bindable. The `<input>`. |
 | `class` | `ClassValue` |  | Classes for the input. Your classes override the input's. |
