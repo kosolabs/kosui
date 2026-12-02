@@ -19,7 +19,11 @@ jobs:
         uses: ./.github/actions/setup-pnpm
       - name: Build docs site
         if: github.event.action != 'closed'
-        run: pnpm vite build
+        # The deploy action never deletes CNAME or .nojekyll, so a preview
+        # that contained them would leave them behind when it's removed.
+        run: |
+          pnpm vite build
+          rm build/CNAME build/.nojekyll
         env:
           BASE_PATH: /pr-preview/pr-${{ github.event.number }}
       - name: Deploy or remove preview
