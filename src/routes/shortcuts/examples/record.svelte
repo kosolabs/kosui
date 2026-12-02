@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, Shortcut, ShortcutHint } from "#lib/index.js";
+  import { Button, events, Shortcut, ShortcutHint } from "#lib/index.js";
 
   const MODIFIERS = ["Alt", "Control", "Meta", "Shift"];
 
@@ -7,16 +7,19 @@
   let recording = $state(false);
 
   function onkeydown(event: KeyboardEvent) {
-    if (!recording || MODIFIERS.includes(event.key)) return;
+    if (MODIFIERS.includes(event.key)) return;
     event.preventDefault();
+    event.stopImmediatePropagation();
     if (event.key !== "Escape") {
       shortcut = Shortcut.fromEvent(event);
     }
     recording = false;
   }
-</script>
 
-<svelte:window {onkeydown} />
+  $effect(() => {
+    if (recording) return events.on("keydown", onkeydown);
+  });
+</script>
 
 <div class="flex w-full max-w-sm items-center gap-3">
   <span class="flex-1 text-sm">Search shortcut</span>

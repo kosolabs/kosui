@@ -1,60 +1,112 @@
 <script lang="ts">
-  import { afterNavigate } from "$app/navigation";
+  import { afterNavigate, goto } from "$app/navigation";
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { Button, Drawer, NavGroup, NavItem } from "#lib/index.js";
+  import {
+    Action,
+    Button,
+    CommandPalette,
+    Drawer,
+    NavGroup,
+    NavItem,
+    Registry,
+    Shortcut,
+    ShortcutHint,
+  } from "#lib/index.js";
   import { KosuiLogo } from "#ui";
-  import { Menu, Monitor, Moon, Sun } from "@lucide/svelte";
+  import {
+    CodeXml,
+    House,
+    Menu,
+    Monitor,
+    Moon,
+    Search,
+    Sun,
+    type LucideIcon,
+  } from "@lucide/svelte";
   import type { Snippet } from "svelte";
   import { on } from "svelte/events";
-  import { MediaQuery } from "svelte/reactivity";
   import "../app.css";
   import GithubMark from "./github-mark.svelte";
   import { SUMMARY } from "./docs.js";
-  import { CATEGORIES, findPage, GUIDES } from "./nav.js";
+  import { CATEGORIES, findPage, GUIDES, type NavItem as Page } from "./nav.js";
+  import { Theme, type ThemeName } from "./theme.svelte.js";
 
   const { children }: { children: Snippet } = $props();
 
-  type Theme = "light" | "dark" | "system";
-
-  const THEME_KEY = "theme";
-  const THEME_ICONS = { light: Sun, dark: Moon, system: Monitor };
-  const THEME_LABELS = { light: "Light", dark: "Dark", system: "System" };
+  const THEMES: Record<ThemeName, { label: string; icon: LucideIcon }> = {
+    light: { label: "Light", icon: Sun },
+    dark: { label: "Dark", icon: Moon },
+    system: { label: "System", icon: Monitor },
+  };
+  const GITHUB = "https://github.com/kosolabs/kosui";
   const home = resolve("/");
+  const OVERVIEW: Page = {
+    name: "Overview",
+    href: home,
+    description: SUMMARY,
+    icon: House,
+  };
+  const GUIDE_PAGES = [OVERVIEW, ...GUIDES];
+  const SECTIONS = [{ name: "Guides", items: GUIDE_PAGES }, ...CATEGORIES];
+  const PALETTE_SHORTCUT = new Shortcut({ key: "k", mod: true });
 
-  const systemDark = new MediaQuery("(prefers-color-scheme: dark)");
-  let theme = $state(storedTheme());
+  const theme = new Theme();
+  const registry = new Registry();
   let navOpen = $state(false);
+  let paletteOpen = $state(false);
 
   const current = $derived(findPage(page.url.pathname));
-  const dark = $derived(
-    theme === "system" ? systemDark.current : theme === "dark",
+  const currentTheme = $derived(THEMES[theme.name]);
+
+  $effect(() =>
+    registry.register(
+      new Action({
+        id: "palette",
+        name: "Search docs",
+        icon: Search,
+        shortcut: PALETTE_SHORTCUT,
+        enabled: () => !paletteOpen,
+        callback: () => (paletteOpen = true),
+      }),
+      ...SECTIONS.flatMap((section) =>
+        section.items.map(
+          (item) =>
+            new Action({
+              id: item.href,
+              category: section.name,
+              name: item.name,
+              description: item.description,
+              icon: item.icon,
+              // eslint-disable-next-line svelte/no-navigation-without-resolve -- nav.ts resolves every href
+              callback: () => goto(item.href),
+            }),
+        ),
+      ),
+      ...(Object.keys(THEMES) as ThemeName[]).map(
+        (name) =>
+          new Action({
+            id: `theme-${name}`,
+            category: "Theme",
+            name: THEMES[name].label,
+            icon: THEMES[name].icon,
+            selected: () => theme.name === name,
+            callback: () => theme.set(name),
+          }),
+      ),
+      new Action({
+        id: "github",
+        category: "Open",
+        name: "GitHub",
+        description: "The Kosui repository on GitHub",
+        icon: CodeXml,
+        callback: () => (location.href = GITHUB),
+      }),
+    ),
   );
 
-  function storedTheme(): Theme {
-    try {
-      const stored = localStorage.getItem(THEME_KEY);
-      return stored === "light" || stored === "dark" ? stored : "system";
-    } catch {
-      return "system";
-    }
-  }
-
-  function cycleTheme() {
-    const order: Theme[] = systemDark.current
-      ? ["system", "light", "dark"]
-      : ["system", "dark", "light"];
-    theme = order[(order.indexOf(theme) + 1) % order.length];
-    try {
-      if (theme === "system") localStorage.removeItem(THEME_KEY);
-      else localStorage.setItem(THEME_KEY, theme);
-    } catch {
-      return;
-    }
-  }
-
   $effect(() => {
-    document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.classList.toggle("dark", theme.dark);
   });
 
   $effect(() =>
@@ -73,7 +125,7 @@
 
 {#snippet navigation(inDrawer: boolean)}
   <nav aria-label="Docs" class="flex flex-col gap-0.5">
-    {#each [{ name: "Overview", href: home }, ...GUIDES] as item (item.href)}
+    {#each GUIDE_PAGES as item (item.href)}
       <NavItem
         href={item.href}
         current={item.href === page.url.pathname}
@@ -99,6 +151,14 @@
     {/each}
   </nav>
 {/snippet}
+
+<!-- Before the page, so the page's own shortcuts take precedence -->
+<CommandPalette
+  bind:open={paletteOpen}
+  {registry}
+  label="Search docs"
+  placeholder="Search pages and commands"
+/>
 
 <a
   href="#main"
@@ -128,7 +188,22 @@
     </a>
     <div class="ml-auto flex items-center gap-1">
       <Button
-        href="https://github.com/kosolabs/kosui"
+        icon={Search}
+        variant="plain"
+        color="plain"
+        aria-label="Search docs"
+        aria-keyshortcuts={PALETTE_SHORTCUT.toString()}
+        aria-haspopup="dialog"
+        onclick={() => (paletteOpen = true)}
+      >
+        {#snippet tooltip()}
+          <span class="flex items-center gap-2">
+            Search docs <ShortcutHint shortcut={PALETTE_SHORTCUT} />
+          </span>
+        {/snippet}
+      </Button>
+      <Button
+        href={GITHUB}
         variant="plain"
         color="plain"
         aria-label="GitHub"
@@ -137,11 +212,11 @@
         <GithubMark class="size-5" />
       </Button>
       <Button
-        icon={THEME_ICONS[theme]}
+        icon={currentTheme.icon}
         variant="plain"
         color="plain"
-        tooltip="Theme: {THEME_LABELS[theme]}"
-        onclick={cycleTheme}
+        tooltip="Theme: {currentTheme.label}"
+        onclick={() => theme.cycle()}
       />
     </div>
   </header>

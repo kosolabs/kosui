@@ -78,7 +78,7 @@ test.describe("Shortcuts on Apple devices", () => {
     await toggle(page, "mod");
     await toggle(page, "alt");
     await page.evaluate(() =>
-      window.dispatchEvent(
+      document.dispatchEvent(
         new KeyboardEvent("keydown", {
           key: "˚",
           code: "KeyK",
@@ -123,7 +123,7 @@ test.describe("Shortcuts on Windows and Linux", () => {
 
   test("non-Latin layouts match the physical key", async ({ page }) => {
     await page.evaluate(() =>
-      window.dispatchEvent(
+      document.dispatchEvent(
         new KeyboardEvent("keydown", {
           key: "л",
           code: "KeyK",
@@ -157,7 +157,11 @@ test.describe("Shortcuts on Windows and Linux", () => {
     await page.keyboard.press("Control+Shift+P");
     await expect(current).toHaveText("Ctrl+Shift+P");
     await page.getByRole("button", { name: "Change" }).click();
+    await page.keyboard.press("Control+k");
+    await expect(current).toHaveText("Ctrl+K");
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await page.getByRole("button", { name: "Change" }).click();
     await page.keyboard.press("Escape");
-    await expect(current).toHaveText("Ctrl+Shift+P");
+    await expect(current).toHaveText("Ctrl+K");
   });
 });

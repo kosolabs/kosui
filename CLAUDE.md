@@ -4,6 +4,14 @@ Apply the Design Philosophy in the README when deciding how to build or change a
 
 Record the conventions you learn while working on Kosui in this file. Write each as a lasting rule, not as a history of how it came about.
 
+## Testing Before a PR
+
+Run the whole e2e suite, `pnpm test:e2e`, before pushing, not only the tests for the files you changed. The docs layout and global keyboard handling reach every page, so a change in one place can break tests for another component.
+
+## Keyboard Listeners
+
+Listen for document-wide keys with `events.on` from `#lib`, not `<svelte:window>` or `<svelte:document>`. `events` runs the newest listener first, so a page or an open dialog can claim a key with `stopImmediatePropagation()` before the docs site's own shortcuts, like the command palette's ⌘K, see it.
+
 ## Platform Workarounds
 
 When you hand-roll something because a browser lacks a platform feature, add it to `WORKAROUNDS` in `src/workarounds.test.ts` with its [web-features](https://github.com/web-platform-dx/web-features) id. The test fails once the feature becomes Baseline, so we know to adopt it.
