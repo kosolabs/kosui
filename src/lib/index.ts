@@ -25,6 +25,7 @@ export * from "./chip/index.js";
 export * from "./command/index.js";
 export * from "./common/index.js";
 export * from "./dialog/index.js";
+export * from "./disclosure/index.js";
 export * from "./drawer/index.js";
 export * from "./fab/index.js";
 export * from "./input/index.js";

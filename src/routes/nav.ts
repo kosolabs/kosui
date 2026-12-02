@@ -12,6 +12,7 @@ import {
   Keyboard,
   Layers,
   Link,
+  ListCollapse,
   ListFilter,
   Loader,
   MessageCircleQuestionMark,
@@ -243,6 +244,12 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/avatar"),
         description: "A person's picture, initials or icon.",
         icon: CircleUserRound,
+      },
+      {
+        name: "Disclosure",
+        href: resolve("/disclosure"),
+        description: "Content that opens under a summary, like an accordion.",
+        icon: ListCollapse,
       },
       {
         name: "Markdown",
