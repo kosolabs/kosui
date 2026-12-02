@@ -103,6 +103,56 @@ test.describe("Docs Layout Tests", () => {
     await expect(page.getByRole("navigation", { name: "Docs" })).toBeVisible();
   });
 
+  test("the command palette goes to a page", async ({ page }) => {
+    await page.goto("/button");
+    await page.getByRole("main").getByRole("button").first().focus();
+    await page.keyboard.press("ControlOrMeta+k");
+    const palette = page.getByRole("dialog", { name: "Search docs" });
+    const search = palette.getByRole("combobox", {
+      name: "Search pages and commands",
+    });
+    await expect(search).toBeFocused();
+    await page.keyboard.type("inputs");
+    await expect(palette.getByRole("option")).toHaveCount(8);
+    await search.fill("slider");
+    await expect(palette.getByRole("option")).toHaveText(["Inputs: Slider"]);
+    await page.keyboard.press("Enter");
+    await expect(palette).toBeHidden();
+    await expect(page).toHaveURL(/\/slider$/);
+    await expect(page).toHaveTitle("Slider · Kosui");
+  });
+
+  test("the command palette opens from the header and sets the theme", async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ colorScheme: "light" });
+    const page = await context.newPage();
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.goto("/button");
+    const html = page.locator("html");
+    const opener = page.getByRole("button", { name: "Search docs" });
+    const palette = page.getByRole("dialog", { name: "Search docs" });
+    await opener.focus();
+    await page.keyboard.press("Enter");
+    await page.keyboard.type("theme");
+    await expect(palette.getByRole("option")).toHaveText([
+      "Theme: Light",
+      "Theme: Dark",
+      "Theme: System",
+    ]);
+    await expect(
+      palette.getByRole("option", { name: "Theme: System" }),
+    ).toHaveAttribute("aria-checked", "true");
+    await palette.getByRole("option", { name: "Theme: Dark" }).click();
+    await expect(palette).toBeHidden();
+    await expect(opener).toBeFocused();
+    await expect(html).toHaveClass(/dark/);
+    await expect(
+      page.getByRole("button", { name: "Theme: Dark" }),
+    ).toBeVisible();
+    await context.close();
+  });
+
   test("a skip link moves past the navigation", async ({
     page,
     browserName,

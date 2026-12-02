@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Shortcut, ShortcutHint } from "#lib/index.js";
+  import { events, Shortcut, ShortcutHint } from "#lib/index.js";
   import {
     Code,
     DocPage,
@@ -33,13 +33,14 @@
     pressed = Shortcut.fromEvent(event);
     if (shortcut.matches(event)) {
       event.preventDefault();
+      event.stopImmediatePropagation();
       presses++;
     }
   }
+
+  $effect(() => events.on("keydown", onkeydown));
   import { docs } from "./docs.js";
 </script>
-
-<svelte:window {onkeydown} />
 
 <DocPage {docs}>
   {#snippet playground()}
