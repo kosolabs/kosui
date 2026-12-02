@@ -39,24 +39,33 @@ test.describe("Docs Layout Tests", () => {
     await expect(nav.locator("[aria-current]")).toHaveCount(1);
   });
 
-  test("the theme follows the system and remembers a choice", async ({
+  test("the theme cycles through light, dark and system, and remembers a choice", async ({
     browser,
   }) => {
     const context = await browser.newContext({ colorScheme: "dark" });
     const page = await context.newPage();
     await page.goto("/button");
     const html = page.locator("html");
-    const toggle = page.getByRole("button", { name: "Dark theme" });
+    const toggle = page.getByRole("button", { name: /^Theme: / });
+    await expect(toggle).toHaveAccessibleName("Theme: System");
     await expect(html).toHaveClass(/dark/);
-    await expect(toggle).toHaveAttribute("aria-pressed", "true");
     await toggle.click();
+    await expect(toggle).toHaveAccessibleName("Theme: Light");
     await expect(html).not.toHaveClass(/dark/);
-    await expect(toggle).toHaveAttribute("aria-pressed", "false");
     await page.reload();
+    await expect(toggle).toHaveAccessibleName("Theme: Light");
     await expect(html).not.toHaveClass(/dark/);
-    await expect(
-      page.getByRole("button", { name: "Dark theme" }),
-    ).toHaveAttribute("aria-pressed", "false");
+    await toggle.click();
+    await expect(toggle).toHaveAccessibleName("Theme: Dark");
+    await expect(html).toHaveClass(/dark/);
+    await toggle.click();
+    await expect(toggle).toHaveAccessibleName("Theme: System");
+    await expect(html).toHaveClass(/dark/);
+    await page.emulateMedia({ colorScheme: "light" });
+    await expect(html).not.toHaveClass(/dark/);
+    await page.reload();
+    await expect(toggle).toHaveAccessibleName("Theme: System");
+    await expect(html).not.toHaveClass(/dark/);
     await context.close();
   });
 
