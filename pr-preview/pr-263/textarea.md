@@ -100,7 +100,7 @@ With `rows={1}`, a textarea is exactly as tall as an Input or Button of the same
 | `value` | `string` |  | Bindable. The textarea's text. |
 | `variant` | `"outlined" \| "filled" \| "plain"` | `"outlined"` | An outline, a fill with a bottom line, or no container for textareas that sit in their own surface. |
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The color of the focus outline. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | Text size and padding. One row is the shared row height: 28, 36, 44, 52 or 60 pixels. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | Padding, and text size from `lg` up. One row is the shared row height: 28, 36, 44, 52 or 60 pixels. Text is 16 pixels up to `md`, so iOS doesn't zoom in on focus. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"xs"` | Corner rounding. |
 | `el` | `HTMLTextAreaElement` |  | Bindable. The `<textarea>`. |
 | `class` | `ClassValue` |  | Classes for the textarea. Your classes override the textarea's. |
