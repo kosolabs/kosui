@@ -51,7 +51,7 @@ A `Shortcut` is a key combination. It matches keyboard events and shows itself t
 
 ```svelte
 <script lang="ts">
-  import { Button, Shortcut, ShortcutHint } from "kosui";
+  import { Button, events, Shortcut, ShortcutHint } from "kosui";
 
   const MODIFIERS = ["Alt", "Control", "Meta", "Shift"];
 
@@ -59,16 +59,19 @@ A `Shortcut` is a key combination. It matches keyboard events and shows itself t
   let recording = $state(false);
 
   function onkeydown(event: KeyboardEvent) {
-    if (!recording || MODIFIERS.includes(event.key)) return;
+    if (MODIFIERS.includes(event.key)) return;
     event.preventDefault();
+    event.stopImmediatePropagation();
     if (event.key !== "Escape") {
       shortcut = Shortcut.fromEvent(event);
     }
     recording = false;
   }
-</script>
 
-<svelte:window {onkeydown} />
+  $effect(() => {
+    if (recording) return events.on("keydown", onkeydown);
+  });
+</script>
 
 <div class="flex w-full max-w-sm items-center gap-3">
   <span class="flex-1 text-sm">Search shortcut</span>
