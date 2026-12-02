@@ -136,7 +136,7 @@ export const VOCABULARY = [
     prop: "size",
     values: SIZES.join(", "),
     components:
-      "Avatar, Button, Checkbox, Chip, Circular Progress, Fab, Input, Nav Item, Radio Group, Slider, Switch, Tabs, Textarea, Toggle Group",
+      "Avatar, Button, Checkbox, Chip, Circular Progress, Disclosure, Fab, Input, Nav Item, Radio Group, Slider, Switch, Tabs, Textarea, Toggle Group",
   },
   {
     prop: "underline",
