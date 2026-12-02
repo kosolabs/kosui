@@ -4,9 +4,10 @@
   import { page } from "$app/state";
   import { Button, Drawer, NavGroup, NavItem } from "#lib/index.js";
   import { KosuiLogo } from "#ui";
-  import { Menu, Moon, Sun } from "@lucide/svelte";
+  import { Menu, Monitor, Moon, Sun } from "@lucide/svelte";
   import type { Snippet } from "svelte";
   import { on } from "svelte/events";
+  import { MediaQuery } from "svelte/reactivity";
   import "../app.css";
   import GithubMark from "./github-mark.svelte";
   import { SUMMARY } from "./docs.js";
@@ -14,39 +15,47 @@
 
   const { children }: { children: Snippet } = $props();
 
+  type Theme = "light" | "dark" | "system";
+
   const THEME_KEY = "theme";
+  const THEME_ICONS = { light: Sun, dark: Moon, system: Monitor };
+  const THEME_LABELS = { light: "Light", dark: "Dark", system: "System" };
   const home = resolve("/");
 
-  let dark = $state(document.documentElement.classList.contains("dark"));
+  const systemDark = new MediaQuery("(prefers-color-scheme: dark)");
+  let theme = $state(storedTheme());
   let navOpen = $state(false);
 
   const current = $derived(findPage(page.url.pathname));
+  const dark = $derived(
+    theme === "system" ? systemDark.current : theme === "dark",
+  );
 
-  function storedTheme() {
+  function storedTheme(): Theme {
     try {
-      return localStorage.getItem(THEME_KEY);
+      const stored = localStorage.getItem(THEME_KEY);
+      return stored === "light" || stored === "dark" ? stored : "system";
     } catch {
-      return null;
+      return "system";
     }
   }
 
-  function toggleTheme() {
-    dark = !dark;
-    document.documentElement.classList.toggle("dark", dark);
+  function cycleTheme() {
+    const order: Theme[] = systemDark.current
+      ? ["system", "light", "dark"]
+      : ["system", "dark", "light"];
+    theme = order[(order.indexOf(theme) + 1) % order.length];
     try {
-      localStorage.setItem(THEME_KEY, dark ? "dark" : "light");
+      if (theme === "system") localStorage.removeItem(THEME_KEY);
+      else localStorage.setItem(THEME_KEY, theme);
     } catch {
       return;
     }
   }
 
-  $effect(() =>
-    on(matchMedia("(prefers-color-scheme: dark)"), "change", (event) => {
-      if (storedTheme()) return;
-      dark = event.matches;
-      document.documentElement.classList.toggle("dark", dark);
-    }),
-  );
+  $effect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+  });
 
   $effect(() =>
     on(matchMedia("(min-width: 48rem)"), "change", (event) => {
@@ -128,12 +137,11 @@
         <GithubMark class="size-5" />
       </Button>
       <Button
-        icon={dark ? Sun : Moon}
+        icon={THEME_ICONS[theme]}
         variant="plain"
         color="plain"
-        tooltip="Dark theme"
-        aria-pressed={dark}
-        onclick={toggleTheme}
+        tooltip="Theme: {THEME_LABELS[theme]}"
+        onclick={cycleTheme}
       />
     </div>
   </header>
