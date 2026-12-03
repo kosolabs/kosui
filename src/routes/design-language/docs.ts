@@ -124,19 +124,19 @@ export const VOCABULARY = [
     prop: "color",
     values: COLORS.join(", "),
     components:
-      "Alert, Avatar, Badge, Breadcrumbs, Button, Checkbox, Chip, Circular Progress, Fab, Input, Link, Menu Item, Radio Group, Skeleton, Slider, Surface, Switch, Tabs, Textarea, Toggle Group",
+      "Alert, Avatar, Badge, Breadcrumbs, Button, Checkbox, Chip, Circular Progress, Fab, Input, Link, Menu Item, Pagination, Radio Group, Skeleton, Slider, Surface, Switch, Tabs, Textarea, Toggle Group",
   },
   {
     prop: "shape",
     values: SHAPES.join(", "),
     components:
-      "Alert, Avatar, Button, Checkbox, Chip, Dialog, Drawer, Fab, Input, Menu, Modal, Nav Item, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group",
+      "Alert, Avatar, Button, Checkbox, Chip, Dialog, Drawer, Fab, Input, Menu, Modal, Nav Item, Pagination, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group",
   },
   {
     prop: "size",
     values: SIZES.join(", "),
     components:
-      "Avatar, Button, Checkbox, Chip, Circular Progress, Disclosure, Fab, Input, Nav Item, Radio Group, Slider, Switch, Tabs, Textarea, Toggle Group",
+      "Avatar, Button, Checkbox, Chip, Circular Progress, Disclosure, Fab, Input, Nav Item, Pagination, Radio Group, Slider, Switch, Tabs, Textarea, Toggle Group",
   },
   {
     prop: "underline",
