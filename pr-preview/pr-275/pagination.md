@@ -2,7 +2,7 @@
 
 > Move between the pages of a long list.
 
-Pagination splits a long list into pages, with previous and next and a button for each page. With many pages, it shows the first, the last and those around the current one, and an ellipsis for the rest.
+Pagination splits a long list into pages, with previous and next and a button for each page. With many pages, it shows the first, the last and the current page, and an ellipsis for the rest, so it fits on a phone.
 
 ## Examples
 
