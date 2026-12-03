@@ -166,6 +166,19 @@ test.describe("Popover Component Tests", () => {
     expect(await clicks(page)).toBeGreaterThan(0);
   });
 
+  test("a click in the anchor's toolbar closes it and reaches the page", async ({
+    page,
+  }) => {
+    await trigger(page).evaluate((el) =>
+      el.parentElement!.setAttribute("role", "toolbar"),
+    );
+    await trigger(page).click();
+    await countClicks(page);
+    await page.getByText(/and no archived tasks/).click();
+    await expect(panel(page)).toBeHidden();
+    expect(await clicks(page)).toBeGreaterThan(0);
+  });
+
   test("clicks inside a popover reach the rest of the page", async ({
     page,
   }) => {
