@@ -41,7 +41,9 @@
   };
 
   // As on iOS, macOS and Android, a tap outside a popover only dismisses it:
-  // the rest of that tap doesn't reach what's underneath.
+  // the rest of that tap doesn't reach what's underneath. Taps in the toolbar
+  // the popover opened from are the exception, as UIKit passes them through,
+  // so one tap on another of its buttons both dismisses and presses it.
   function swallowRestOfTap() {
     const swallow = (event: Event) => {
       event.preventDefault();
@@ -91,15 +93,22 @@
   }
 
   function handleClickOutside(event: PointerEvent) {
+    const target = event.target;
     if (
       popoverEl &&
-      event.target instanceof Node &&
-      !popoverEl.contains(event.target) &&
-      (!anchorEl || !anchorEl.contains(event.target))
+      target instanceof Node &&
+      !popoverEl.contains(target) &&
+      (!anchorEl || !anchorEl.contains(target))
     ) {
       open = false;
-      if (restProps.role !== "tooltip") swallowRestOfTap();
+      if (restProps.role !== "tooltip" && !inAnchorToolbar(target)) {
+        swallowRestOfTap();
+      }
     }
+  }
+
+  function inAnchorToolbar(target: Node) {
+    return !!anchorEl?.closest('[role="toolbar"]')?.contains(target);
   }
 
   function onbeforetoggle(event: ToggleEventWithTarget<HTMLDivElement>) {
