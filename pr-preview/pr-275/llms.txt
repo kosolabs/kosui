@@ -1,0 +1,78 @@
+# Kosui
+
+> Accessible Svelte 5 components, styled with Material 3 and Tailwind CSS. Import components from `kosui`. Every component spreads extra attributes onto the element it renders and shares the props `variant`, `color`, `shape` and `size`.
+
+## Getting started
+
+Kosui needs Svelte 5 and Tailwind CSS 4.
+
+```sh
+pnpm add kosui
+```
+
+Import Kosui's theme after Tailwind in your app's CSS. It adds the Material 3 colors as utilities like `bg-m3-primary`, a default palette, and tells Tailwind to scan Kosui's components.
+
+```css
+@import "tailwindcss";
+@import "kosui/theme.css";
+```
+
+```svelte
+<script lang="ts">
+  import { Button } from "kosui";
+</script>
+
+<Button variant="filled">Save</Button>
+```
+
+Override the `--md-sys-color-*` variables to use your own palette, and add the `dark` class to `<html>` for the dark one.
+
+The full documentation in one file is at https://kosui.kosolabs.com/llms-full.txt.
+
+## Guides
+- [Design Language](https://kosui.kosolabs.com/design-language.md): The principles and shared props behind every component.
+
+## Actions
+- [Button](https://kosui.kosolabs.com/button.md): Take an action, like saving or deleting.
+- [Fab](https://kosui.kosolabs.com/fab.md): The main action on a screen, floating above it.
+- [Toggle Group](https://kosui.kosolabs.com/toggles.md): Pick one of a few options from connected buttons.
+- [Chip](https://kosui.kosolabs.com/chips.md): Tags, filters and recipients that can be removed.
+
+## Inputs
+- [Input](https://kosui.kosolabs.com/input.md): A single line of text, like a name or a search.
+- [Textarea](https://kosui.kosolabs.com/textarea.md): Longer text, like a comment or a message.
+- [Select](https://kosui.kosolabs.com/select.md): One option from a list, like a priority.
+- [Autocomplete](https://kosui.kosolabs.com/autocomplete.md): Suggestions that appear while typing.
+- [Slider](https://kosui.kosolabs.com/slider.md): A number from a range, picked by dragging.
+- [Checkbox](https://kosui.kosolabs.com/checkbox.md): Choose any number of options, or agree to something.
+- [Radio Group](https://kosui.kosolabs.com/radio-group.md): Pick one option from a short list.
+- [Switch](https://kosui.kosolabs.com/switch.md): A setting that turns on or off right away.
+
+## Feedback
+- [Alert](https://kosui.kosolabs.com/alert.md): A short, important message.
+- [Badge](https://kosui.kosolabs.com/badge.md): A count or status on the corner of an element.
+- [Progress](https://kosui.kosolabs.com/progress-indicators.md): Show that something is loading, and how far along.
+- [Skeleton](https://kosui.kosolabs.com/skeleton.md): A placeholder in the shape of loading content.
+
+## Overlays
+- [Tooltip](https://kosui.kosolabs.com/tooltips.md): A short label on hover or focus.
+- [Popover](https://kosui.kosolabs.com/popover.md): Content floating next to the element that opened it.
+- [Menu](https://kosui.kosolabs.com/menus.md): A list of actions or choices from a button.
+- [Modal](https://kosui.kosolabs.com/modal.md): A task in front of the page that blocks the rest.
+- [Dialog](https://kosui.kosolabs.com/dialogs.md): Alerts, confirmations and prompts.
+- [Drawer](https://kosui.kosolabs.com/drawer.md): Navigation or a panel that slides in from the edge.
+- [Command Palette](https://kosui.kosolabs.com/command.md): Search every action and run one from the keyboard.
+
+## Navigation
+- [Link](https://kosui.kosolabs.com/links.md): Go to another page or place on the page.
+- [Nav Item](https://kosui.kosolabs.com/nav-item.md): Links in a sidebar or drawer, with the current page.
+- [Breadcrumbs](https://kosui.kosolabs.com/breadcrumbs.md): Where a page sits in a hierarchy.
+- [Pagination](https://kosui.kosolabs.com/pagination.md): Move between the pages of a long list.
+- [Tabs](https://kosui.kosolabs.com/tabs.md): Switch between views of related content.
+
+## Content
+- [Avatar](https://kosui.kosolabs.com/avatar.md): A person's picture, initials or icon.
+- [Disclosure](https://kosui.kosolabs.com/disclosure.md): Content that opens under a summary, like an accordion.
+- [Markdown](https://kosui.kosolabs.com/markdown.md): Markdown that people write, rendered safely.
+- [Shortcut](https://kosui.kosolabs.com/shortcuts.md): Keyboard shortcuts that work on every platform.
+- [Surface](https://kosui.kosolabs.com/surface.md): A container that speaks the design language.
