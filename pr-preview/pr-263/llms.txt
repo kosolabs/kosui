@@ -67,6 +67,7 @@ The full documentation in one file is at https://kosui.kosolabs.com/llms-full.tx
 - [Link](https://kosui.kosolabs.com/links.md): Go to another page or place on the page.
 - [Nav Item](https://kosui.kosolabs.com/nav-item.md): Links in a sidebar or drawer, with the current page.
 - [Breadcrumbs](https://kosui.kosolabs.com/breadcrumbs.md): Where a page sits in a hierarchy.
+- [Pagination](https://kosui.kosolabs.com/pagination.md): Move between the pages of a long list.
 - [Tabs](https://kosui.kosolabs.com/tabs.md): Switch between views of related content.
 
 ## Content
