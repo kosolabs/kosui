@@ -7,6 +7,7 @@ import {
   CircleDot,
   CircleUserRound,
   Command,
+  Ellipsis,
   PanelLeft,
   Navigation,
   Keyboard,
@@ -227,6 +228,12 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/breadcrumbs"),
         description: "Where a page sits in a hierarchy.",
         icon: ChevronRight,
+      },
+      {
+        name: "Pagination",
+        href: resolve("/pagination"),
+        description: "Move between the pages of a long list.",
+        icon: Ellipsis,
       },
       {
         name: "Tabs",

@@ -34,6 +34,7 @@ export * from "./markdown/index.js";
 export * from "./menu/index.js";
 export * from "./modal/index.js";
 export * from "./nav/index.js";
+export * from "./pagination/index.js";
 export * from "./popover/index.js";
 export * from "./progress/index.js";
 export * from "./radio/index.js";
