@@ -1,5 +1,25 @@
 # kosui
 
+## [0.8.0](https://github.com/kosolabs/kosui/compare/v0.7.1...v0.8.0) (2026-12-03)
+
+
+### Features
+
+* Add Checkbox ([#261](https://github.com/kosolabs/kosui/issues/261)) ([a2c619e](https://github.com/kosolabs/kosui/commit/a2c619ec010e9e1aad1103c51df9f7a2c292ba89))
+* Add Disclosure ([#270](https://github.com/kosolabs/kosui/issues/270)) ([d265c19](https://github.com/kosolabs/kosui/commit/d265c192e93f362aaf34dc5df9d744d9a3a168d9))
+* Add LinearProgress ([#274](https://github.com/kosolabs/kosui/issues/274)) ([c78f0c7](https://github.com/kosolabs/kosui/commit/c78f0c74083115000b2a38dcca1a0032e46a9405))
+* Add Pagination ([#275](https://github.com/kosolabs/kosui/issues/275)) ([974cb09](https://github.com/kosolabs/kosui/commit/974cb09f757b5504d4437794e2d06ce80217b4d3))
+* Add Radio Group ([#264](https://github.com/kosolabs/kosui/issues/264)) ([25108b7](https://github.com/kosolabs/kosui/commit/25108b7f0c2f3fd3d71236c3ab02174357de242d))
+* Add Tabs ([#266](https://github.com/kosolabs/kosui/issues/266)) ([402de47](https://github.com/kosolabs/kosui/commit/402de476d3d1350ef75b5531a923f5531caae444))
+* Docs site has a command palette ([#273](https://github.com/kosolabs/kosui/issues/273)) ([3781e37](https://github.com/kosolabs/kosui/commit/3781e37015a532e8f555bb171996bfa6322940e3))
+* Docs theme button cycles light, dark and system ([#272](https://github.com/kosolabs/kosui/issues/272)) ([0937f2d](https://github.com/kosolabs/kosui/commit/0937f2dfe1141ce84142742bd2374d42f994c7aa))
+
+
+### Bug Fixes
+
+* Field text is 16px at every size ([#271](https://github.com/kosolabs/kosui/issues/271)) ([6f4d836](https://github.com/kosolabs/kosui/commit/6f4d8367e5c1e5b1a515970fafe718ee243450f9))
+* Playground settings are selects on narrow screens ([#267](https://github.com/kosolabs/kosui/issues/267)) ([651772e](https://github.com/kosolabs/kosui/commit/651772e016f8b1f9be4d8a5caedc0361f0f48134))
+
 ## [0.7.1](https://github.com/kosolabs/kosui/compare/v0.7.0...v0.7.1) (2026-12-01)
 
 
