@@ -20,6 +20,7 @@ import {
   MessageSquare,
   MessageSquareWarning,
   MousePointerClick,
+  Move,
   PanelTop,
   PanelsTopLeft,
   Plus,
@@ -64,6 +65,13 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/fab"),
         description: "The main action on a screen, floating above it.",
         icon: Plus,
+      },
+      {
+        name: "Floating Toolbar",
+        href: resolve("/floating-toolbar"),
+        description:
+          "Tools that float above the page and can be dragged aside.",
+        icon: Move,
       },
       {
         name: "Toggle Group",

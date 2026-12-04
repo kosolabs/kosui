@@ -130,7 +130,7 @@ export const VOCABULARY = [
     prop: "shape",
     values: SHAPES.join(", "),
     components:
-      "Alert, Avatar, Button, Checkbox, Chip, Dialog, Drawer, Fab, Input, Menu, Modal, Nav Item, Pagination, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group",
+      "Alert, Avatar, Button, Checkbox, Chip, Dialog, Drawer, Fab, Floating Toolbar, Input, Menu, Modal, Nav Item, Pagination, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group",
   },
   {
     prop: "size",
