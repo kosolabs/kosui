@@ -1,0 +1,54 @@
+import{n as e}from"./XKyaHtl9.js";import{E as t,F as n,G as r,J as i,K as a,Q as o,St as s,U as c,V as l,bt as u,ct as d,dt as f,f as p,ft as m,ht as h,it as g,k as _,lt as v,mt as y,n as b,ot as x,p as S,q as C,r as w,rt as T,s as E,st as D,t as O,w as ee,xt as k,yt as A}from"./DE1w6tlj.js";import{l as j,n as M,t as N,x as P}from"./CRQpPrUW.js";import{t as F}from"./DEFAW93O.js";import{n as I}from"./CPVBTvBZ.js";import{t as L}from"./B7iVeAbt.js";import{n as te}from"./BY_CyA74.js";import{n as R,t as z}from"./BOnposW7.js";import{t as ne}from"./CU_8gMcJ.js";var B={name:`command`,size:24,node:[[`path`,{d:`M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3`}]]};B.node;var re=new Set([`$$slots`,`$$events`,`$$legacy`]);function ie(e,t){let n=b(t,re);I(e,w(()=>n,{get icon(){return B}}))}var V={name:`file-plus`,size:24,node:[[`path`,{d:`M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z`}],[`path`,{d:`M14 2v5a1 1 0 0 0 1 1h5`}],[`path`,{d:`M9 15h6`}],[`path`,{d:`M12 18v-6`}]]};V.node;var H=new Set([`$$slots`,`$$events`,`$$legacy`]);function U(e,t){let n=b(t,H);I(e,w(()=>n,{get icon(){return V}}))}var W={name:`keyboard`,size:24,node:[[`path`,{d:`M10 8h.01`}],[`path`,{d:`M12 12h.01`}],[`path`,{d:`M14 8h.01`}],[`path`,{d:`M16 12h.01`}],[`path`,{d:`M18 8h.01`}],[`path`,{d:`M6 8h.01`}],[`path`,{d:`M7 16h10`}],[`path`,{d:`M8 12h.01`}],[`rect`,{width:`20`,height:`16`,x:`2`,y:`4`,rx:`2`}]]};W.node;var G=new Set([`$$slots`,`$$events`,`$$legacy`]);function K(e,t){let n=b(t,G);I(e,w(()=>n,{get icon(){return W}}))}var q={name:`link`,size:24,node:[[`path`,{d:`M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71`}],[`path`,{d:`M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71`}]]};q.node;var J=new Set([`$$slots`,`$$events`,`$$legacy`]);function ae(e,t){let n=b(t,J);I(e,w(()=>n,{get icon(){return q}}))}var Y={name:`search`,size:24,node:[[`path`,{d:`m21 21-4.34-4.34`}],[`circle`,{cx:`11`,cy:`11`,r:`8`}]]};Y.node;var oe=new Set([`$$slots`,`$$events`,`$$legacy`]);function X(e,t){let n=b(t,oe);I(e,w(()=>n,{get icon(){return Y}}))}function se(e){return e.target instanceof HTMLElement&&(e.target.isContentEditable||e.target.matches(`input, textarea, select`))}var ce=c(`<span class="text-m3-on-surface-variant"> </span>`),Z=c(`<div role="option" tabindex="-1" class="flex min-h-9 cursor-pointer items-center gap-3 rounded-sm px-3 text-sm aria-selected:bg-m3-on-surface/10"><!> <span class="grow"><!> </span> <!> <!></div>`),le=c(`<div class="flex items-center gap-2 border-b border-m3-outline-variant px-4"><!> <input role="combobox" aria-autocomplete="list" aria-expanded="true" autocomplete="off" class="h-12 w-full bg-transparent outline-none placeholder:text-m3-on-surface-variant"/></div> <div role="listbox" class="grow overflow-y-auto p-2"></div> <p role="status" class="absolute inset-x-0 top-1/2 text-center text-sm text-m3-on-surface-variant empty:hidden"> </p>`,1);function Q(e,a){let c=r();u(a,!0);let b=O(a,`open`,15,!1),C=O(a,`query`,15,``),w=O(a,`label`,3,`Command palette`),k=O(a,`placeholder`,3,`Search commands`),M=m(0),I=y(()=>a.registry.actions.filter(e=>e.enabled()&&(P(e.id,C())||e.category&&P(e.category,C())||P(e.name,C())||P(e.description,C())))),L=y(()=>Math.min(o(M),o(I).length-1));function R(e){b(!1),e.callback()}function z(e){let t=o(I).length;if(j.ARROW_DOWN.matches(e))f(M,(o(L)+1)%t);else if(j.ARROW_UP.matches(e))f(M,(o(L)-1+t)%t);else if(j.ENTER.matches(e)&&o(L)!==-1)R(o(I)[o(L)]);else return;e.preventDefault()}function B(e){let t=j.fromEvent(e);if(se(e)&&!t.ctrl&&!t.meta&&!t.alt)return;let n=a.registry.getByShortcut(t);n?.enabled()&&(n.callback(),e.preventDefault(),e.stopImmediatePropagation())}g(()=>N.on(`keydown`,B)),g(()=>{o(L)!==-1&&document.getElementById(`${c}-${o(L)}`)?.scrollIntoView({block:`nearest`})}),ne(e,{get"aria-label"(){return w()},class:`flex h-[min(60vh,32rem)] w-[min(calc(100%-1em),36rem)] flex-col p-0`,onoutroend:()=>{C(``),f(M,0)},get open(){return b()},set open(e){b(e)},children:(e,r)=>{var a=le(),u=D(a),m=x(u);X(m,{size:16,class:`shrink-0 text-m3-on-surface-variant`});var g=v(m,2);p(g),h(g,!0),s(u);var b=v(u,2);t(b,23,()=>o(I),e=>e.id,(e,t,r)=>{var a=Z(),u=x(a);ee(u,()=>o(t).icon,(e,t)=>{t(e,{size:16,class:`shrink-0 text-m3-on-surface-variant`})});var p=v(u,2),m=x(p),h=e=>{var r=ce(),i=d(r);T(()=>n(i,`${o(t).category??``}:`)),l(e,r)};_(m,e=>{o(t).category&&e(h)});var g=v(m);s(p);var b=v(p,2),C=e=>{te(e,{size:16,class:`shrink-0 text-m3-primary`})},w=y(()=>o(t).selected?.());_(b,e=>{o(w)&&e(C)});var E=v(b,2),D=e=>{F(e,{get shortcut(){return o(t).shortcut}})};_(E,e=>{o(t).shortcut&&e(D)}),s(a),T(e=>{S(a,`id`,`${c}-${o(r)??``}`),S(a,`aria-selected`,o(r)===o(L)),S(a,`aria-checked`,e),S(a,`title`,o(t).description),n(g,` ${o(t).name??``}`)},[()=>o(t).selected?.()]),i(`mousedown`,a,e=>e.preventDefault()),i(`pointermove`,a,()=>f(M,o(r),!0)),i(`click`,a,()=>R(o(t))),l(e,a)}),s(b);var O=v(b,2),A=d(O,!0);T(()=>{S(g,`aria-label`,k()),S(g,`aria-controls`,`${c}-listbox`),S(g,`aria-activedescendant`,o(L)===-1?void 0:`${c}-${o(L)}`),S(g,`placeholder`,k()),S(b,`id`,`${c}-listbox`),S(b,`aria-label`,w()),n(A,o(I).length===0?`No matching commands`:``)}),i(`input`,g,()=>f(M,0)),i(`keydown`,g,z),E(g,C),l(e,a)},$$slots:{default:!0}}),A()}C([`input`,`keydown`,`mousedown`,`pointermove`,`click`]);var ue=c(`<div class="flex flex-col items-center gap-3"><div class="flex flex-wrap justify-center gap-3"><!> <!></div> <p class="text-sm" aria-live="polite"> </p></div> <!>`,1);function de(e,t){u(t,!0);let r=new R,i=m(!1),c=m(!1),p=m(`No command run yet`);g(()=>r.register(new z({id:`new-file`,category:`File`,name:`New file`,icon:U,callback:()=>f(p,`Created a file`)}),new z({id:`find`,category:`Edit`,name:`Find`,icon:X,callback:()=>f(p,`Finding`)}))),g(()=>{if(o(c))return r.register(new z({id:`archive`,category:`File`,name:`Archive`,icon:L,callback:()=>f(p,`Archived`)}))});var h=ue(),_=D(h),y=x(_),b=x(y);M(b,{variant:`tonal`,onclick:()=>f(i,!0),children:(e,t)=>{k();var n=a(`Commands`);l(e,n)},$$slots:{default:!0}});var S=v(b,2);M(S,{variant:`plain`,onclick:()=>f(c,!o(c)),children:(e,t)=>{k();var r=a();T(()=>n(r,`${o(c)?`Hide`:`Show`} archive`)),l(e,r)},$$slots:{default:!0}}),s(y);var C=v(y,2),w=d(C,!0);s(_),Q(v(_,2),{get registry(){return r},get open(){return o(i)},set open(e){f(i,e,!0)}}),T(()=>n(w,o(p))),l(e,h),A()}var fe=`<script lang="ts">
+  import { Action, Button, CommandPalette, Registry } from "#lib/index.js";
+  import { Archive, FilePlus, Search } from "@lucide/svelte";
+
+  const registry = new Registry();
+  let open = $state(false);
+  let showArchive = $state(false);
+  let log = $state("No command run yet");
+
+  $effect(() =>
+    registry.register(
+      new Action({
+        id: "new-file",
+        category: "File",
+        name: "New file",
+        icon: FilePlus,
+        callback: () => (log = "Created a file"),
+      }),
+      new Action({
+        id: "find",
+        category: "Edit",
+        name: "Find",
+        icon: Search,
+        callback: () => (log = "Finding"),
+      }),
+    ),
+  );
+
+  $effect(() => {
+    if (!showArchive) return;
+    return registry.register(
+      new Action({
+        id: "archive",
+        category: "File",
+        name: "Archive",
+        icon: Archive,
+        callback: () => (log = "Archived"),
+      }),
+    );
+  });
+<\/script>
+
+<div class="flex flex-col items-center gap-3">
+  <div class="flex flex-wrap justify-center gap-3">
+    <Button variant="tonal" onclick={() => (open = true)}>Commands</Button>
+    <Button variant="plain" onclick={() => (showArchive = !showArchive)}>
+      {showArchive ? "Hide" : "Show"} archive
+    </Button>
+  </div>
+  <p class="text-sm" aria-live="polite">{log}</p>
+</div>
+
+<CommandPalette bind:open {registry} />
+`,pe=e({docs:()=>$}),$={intro:"A command palette searches every action in the app and runs one from the keyboard. Register `Action`s in a `Registry`, and `CommandPalette` lists them and runs their keyboard shortcuts.",examples:[{title:`Registering actions`,description:"`register` returns a function that unregisters, so return it from an `$effect` to offer an action only while a component or condition is active. Create one `Registry` for the app and share it through context.",source:fe,component:de}],accessibility:["The palette is a modal dialog named by `label`. Its search field is a `combobox` that controls a `listbox` of actions, and the first match is highlighted.",`Down and Up Arrow move the highlight and wrap, Enter or a click runs it, and Escape closes the palette and returns focus to where it was.`,"Actions with a `selected` state show a check mark and set `aria-checked`. Disabled actions are left out.","Shortcuts without Ctrl, Alt or Command don't run while someone is typing in a text field, so a shortcut like `?` doesn't interrupt typing."],api:[{name:`CommandPalette`,rows:[{name:`registry`,type:`Registry`,description:`The actions to list. Their shortcuts run whenever the palette is mounted.`},{name:`open`,type:`boolean`,default:`false`,description:`Bindable. Whether the palette is showing.`},{name:`query`,type:`string`,default:`""`,description:`Bindable. The search text, cleared when the palette closes.`},{name:`label`,type:`string`,default:`"Command palette"`,description:`The dialog's accessible name.`},{name:`placeholder`,type:`string`,default:`"Search commands"`,description:`The search field's placeholder and name.`}]},{name:`Action`,rows:[{name:`id`,type:`string`,description:`Unique id.`},{name:`callback`,type:`() => void`,description:`Runs the action, after the palette closes.`},{name:`name`,type:`string`,default:`id`,description:`The label in the palette and menus.`},{name:`category`,type:`string`,description:`Shown before the name, matched by search, and used to group MenuActions.`},{name:`description`,type:`string`,default:`name`,description:`Matched by search and shown as a tooltip.`},{name:`icon`,type:`LucideIcon`,default:`CircleSlash`,description:`Shown before the name.`},{name:`shortcut`,type:`Shortcut`,description:`A key combination that runs the action.`},{name:`enabled`,type:`() => boolean`,description:`When false, the action is hidden and its shortcut off.`},{name:`selected`,type:`() => boolean`,description:`Makes the action checkable, with a check when true.`}]},{name:`Registry`,rows:[{name:`register`,type:`(...actions: Action[]) => () => void`,description:`Adds actions and returns a function that removes them. Ids and shortcuts must be unique.`},{name:`unregister`,type:`(...actions: Action[]) => void`,description:`Removes actions.`},{name:`call`,type:`(id: string) => void`,description:`Runs an action by id.`},{name:`actions`,type:`Action[]`,description:`Every registered action, newest first.`}]}]};export{ae as a,X as i,pe as n,K as o,Q as r,ie as s,$ as t};
