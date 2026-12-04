@@ -1,5 +1,14 @@
 # kosui
 
+## [0.9.0](https://github.com/kosolabs/kosui/compare/v0.8.0...v0.9.0) (2026-12-04)
+
+
+### Features
+
+* Add Floating Toolbar ([#277](https://github.com/kosolabs/kosui/issues/277)) ([e8427cf](https://github.com/kosolabs/kosui/commit/e8427cf266fff92b9a52ebfc1d6fbd92bbdfcd3f))
+* Floating Toolbar can be vertical, or turn at the sides ([#279](https://github.com/kosolabs/kosui/issues/279)) ([325d68a](https://github.com/kosolabs/kosui/commit/325d68a7722a8a59cffd0d1b580dee78bb921dac))
+* Toggle Group can be vertical ([#278](https://github.com/kosolabs/kosui/issues/278)) ([d94c989](https://github.com/kosolabs/kosui/commit/d94c989f91494aceb2aadf22f0197c74d703cb94))
+
 ## [0.8.0](https://github.com/kosolabs/kosui/compare/v0.7.1...v0.8.0) (2026-12-03)
 
 
