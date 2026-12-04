@@ -3,7 +3,9 @@
     Button,
     FLOATING_TOOLBAR_SNAPS,
     FloatingToolbar,
+    ORIENTATIONS,
     SHAPES,
+    type Orientation,
     type Shape,
   } from "#lib/index.js";
   import {
@@ -18,6 +20,7 @@
 
   let place = $state({ x: 0.5, y: 1 });
   let shape: Shape = $state("full");
+  let orientation: Orientation | "auto" = $state("horizontal");
   let shown = $state(true);
   let snapping: keyof typeof SNAPS = $state("default");
 
@@ -57,6 +60,7 @@
           <FloatingToolbar
             bind:place
             {shape}
+            {orientation}
             snaps={SNAPS[snapping]}
             aria-label="Edit"
           >
@@ -77,6 +81,11 @@
           options={Object.keys(SNAPS) as (keyof typeof SNAPS)[]}
           label="Snaps"
         />
+        <ToggleButtonSetting
+          bind:value={orientation}
+          options={[...ORIENTATIONS, "auto"]}
+          label="Orientation"
+        />
         <SwitchSetting label="Shown" bind:value={shown} />
       {/snippet}
       {#snippet code()}
@@ -86,8 +95,8 @@
             ? ["Button", "FLOATING_TOOLBAR_SNAPS"]
             : ["Button"]}
           bindables={{ place: { x: 0.5, y: 1 } }}
-          defaults={{ shape: "full" }}
-          values={{ shape, "aria-label": "Edit" }}
+          defaults={{ shape: "full", orientation: "horizontal" }}
+          values={{ shape, orientation, "aria-label": "Edit" }}
           expressions={{ snaps: SNAPS_CODE[snapping] }}
           imports={[`import { Redo2, Trash2, Undo2 } from "@lucide/svelte";`]}
           children={[
