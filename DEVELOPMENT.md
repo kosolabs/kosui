@@ -68,6 +68,12 @@ To run a specific test file:
 pnpm exec playwright test e2e/button.test.ts
 ```
 
+Locally, each worker loads the docs site once and moves between tests with client-side navigation, which takes about a third of the time and CPU of loading every test from scratch. State outside the page, like the docs layout, carries over from one test to the next. CI loads every test from scratch. To do the same, for example when a test fails locally but not in CI:
+
+```bash
+E2E_ISOLATE=1 pnpm test:e2e
+```
+
 ---
 
 ## Releasing
