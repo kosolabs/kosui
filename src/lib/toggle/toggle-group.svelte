@@ -1,5 +1,10 @@
 <script module lang="ts">
-  import type { ColorProp, ShapeProp, SizeProp } from "#lib/base.js";
+  import type {
+    ColorProp,
+    OrientationProp,
+    ShapeProp,
+    SizeProp,
+  } from "#lib/base.js";
   import { setToggleContext } from "#lib/toggle/toggle-context.js";
   import { cn, type ClassName } from "#lib/utils.js";
   import type { Snippet } from "svelte";
@@ -15,6 +20,7 @@
     ColorProp &
     SizeProp &
     ShapeProp &
+    OrientationProp &
     Omit<HTMLAttributes<HTMLDivElement>, "children" | "class">;
 </script>
 
@@ -29,6 +35,7 @@
     color = "primary",
     size = "sm",
     shape = "full",
+    orientation = "horizontal",
     ...restProps
   }: ToggleGroupProps<T> = $props();
 
@@ -50,6 +57,9 @@
     get shape() {
       return shape;
     },
+    get orientation() {
+      return orientation;
+    },
     select(selected) {
       value = selected as T;
       onChange?.(selected as T);
@@ -60,7 +70,8 @@
 <div
   bind:this={el}
   role="radiogroup"
-  class={cn("flex", className)}
+  aria-orientation={orientation}
+  class={cn("flex", orientation === "vertical" && "flex-col", className)}
   {...restProps}
 >
   {@render children()}

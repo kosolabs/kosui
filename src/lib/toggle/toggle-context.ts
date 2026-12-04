@@ -1,4 +1,4 @@
-import type { Color, Shape, Size } from "#lib/base.js";
+import type { Color, Orientation, Shape, Size } from "#lib/base.js";
 import { createContext } from "svelte";
 
 export type ToggleContext<T = unknown> = {
@@ -7,6 +7,7 @@ export type ToggleContext<T = unknown> = {
   readonly color: Color;
   readonly size: Size;
   readonly shape: Shape;
+  readonly orientation: Orientation;
   select(value: T): void;
 };
 

@@ -30,6 +30,10 @@ export const SIZES = ["xs", "sm", "md", "lg", "xl"] as const;
 export type Size = (typeof SIZES)[number];
 export type SizeProp = { size?: Size };
 
+export const ORIENTATIONS = ["horizontal", "vertical"] as const;
+export type Orientation = (typeof ORIENTATIONS)[number];
+export type OrientationProp = { orientation?: Orientation };
+
 export const UNDERLINES = ["always", "hover", "none"] as const;
 export type Underline = (typeof UNDERLINES)[number];
 export type UnderlineProp = { underline?: Underline };

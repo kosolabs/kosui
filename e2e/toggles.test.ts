@@ -71,6 +71,41 @@ test.describe("Toggle Group Component Tests", () => {
     }
   });
 
+  test("vertical stacks equal-width buttons, rounded at the ends", async ({
+    page,
+  }) => {
+    await choose(page, "Orientation", "vertical");
+    await expect(view(page)).toHaveAttribute("aria-orientation", "vertical");
+    const layout = () =>
+      view(page).evaluate((group) =>
+        [...group.children].map((button) => {
+          const rect = button.getBoundingClientRect();
+          const style = getComputedStyle(button);
+          return {
+            x: Math.round(rect.x),
+            width: Math.round(rect.width),
+            top: parseFloat(style.borderTopLeftRadius) > 0,
+            bottom: parseFloat(style.borderBottomLeftRadius) > 0,
+          };
+        }),
+      );
+    await expect
+      .poll(layout)
+      .toEqual([
+        expect.objectContaining({ top: true, bottom: false }),
+        expect.objectContaining({ top: false, bottom: false }),
+        expect.objectContaining({ top: false, bottom: true }),
+      ]);
+    const buttons = await layout();
+    expect(new Set(buttons.map(({ x, width }) => `${x} ${width}`)).size).toBe(
+      1,
+    );
+
+    await option(page, "Week").focus();
+    await page.keyboard.press("ArrowDown");
+    await expect(option(page, "Month")).toBeChecked();
+  });
+
   test("the chosen button looks different in every color", async ({ page }) => {
     for (const color of [
       "primary",
