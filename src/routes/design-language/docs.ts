@@ -1,5 +1,6 @@
 import {
   COLORS,
+  ORIENTATIONS,
   SHAPES,
   SIZES,
   VARIANTS,
@@ -137,6 +138,11 @@ export const VOCABULARY = [
     values: SIZES.join(", "),
     components:
       "Avatar, Button, Checkbox, Chip, Circular Progress, Disclosure, Fab, Input, Nav Item, Pagination, Radio Group, Slider, Switch, Tabs, Textarea, Toggle Group",
+  },
+  {
+    prop: "orientation",
+    values: ORIENTATIONS.join(", "),
+    components: "Toggle Group",
   },
   {
     prop: "underline",

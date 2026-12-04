@@ -1,11 +1,13 @@
 <script lang="ts">
   import {
     COLORS,
+    ORIENTATIONS,
     SHAPES,
     SIZES,
     ToggleButton,
     ToggleGroup,
     type Color,
+    type Orientation,
     type Shape,
     type Size,
   } from "#lib/index.js";
@@ -14,6 +16,7 @@
   let color: Color = $state("primary");
   let size: Size = $state("sm");
   let shape: Shape = $state("full");
+  let orientation: Orientation = $state("horizontal");
   let view = $state("week");
   import { docs } from "./docs.js";
 </script>
@@ -28,6 +31,7 @@
             {color}
             {size}
             {shape}
+            {orientation}
             aria-label="View"
           >
             <ToggleButton value="day">Day</ToggleButton>
@@ -53,6 +57,11 @@
           options={[...SHAPES]}
           label="Shape"
         />
+        <ToggleButtonSetting
+          bind:value={orientation}
+          options={[...ORIENTATIONS]}
+          label="Orientation"
+        />
       {/snippet}
       {#snippet code()}
         <Code
@@ -63,9 +72,10 @@
             color: "primary",
             size: "sm",
             shape: "full",
+            orientation: "horizontal",
             "aria-label": "",
           }}
-          values={{ color, size, shape, "aria-label": "View" }}
+          values={{ color, size, shape, orientation, "aria-label": "View" }}
           children={`<ToggleButton value="day">Day</ToggleButton>
       <ToggleButton value="week">Week</ToggleButton>
       <ToggleButton value="month">Month</ToggleButton>`}

@@ -87,6 +87,13 @@ export const docs: ComponentDocs = {
           description: "Corner rounding at the group's two ends.",
         },
         {
+          name: "orientation",
+          type: `"horizontal" | "vertical"`,
+          default: `"horizontal"`,
+          description:
+            "Whether the buttons sit in a row or a column. In a column, each is as wide as the widest.",
+        },
+        {
           name: "el",
           type: "HTMLDivElement",
           description: "Bindable. The group's `<div>`.",

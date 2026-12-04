@@ -1,5 +1,5 @@
 <script module lang="ts">
-  import type { Color, Shape, Size } from "#lib/base.js";
+  import type { Color, Orientation, Shape, Size } from "#lib/base.js";
   import { mergeProps } from "#lib/merge-props.js";
   import { getToggleContext } from "#lib/toggle/toggle-context.js";
   import { cn, type ClassName } from "#lib/utils.js";
@@ -24,14 +24,30 @@
     xl: "h-15 gap-3 px-7 text-xl",
   };
 
-  const SHAPES: Record<Shape, string> = {
-    none: "",
-    xs: "first:rounded-l-sm last:rounded-r-sm",
-    sm: "first:rounded-l-lg last:rounded-r-lg",
-    md: "first:rounded-l-xl last:rounded-r-xl",
-    lg: "first:rounded-l-2xl last:rounded-r-2xl",
-    xl: "first:rounded-l-[1.75rem] last:rounded-r-[1.75rem]",
-    full: "first:rounded-l-full last:rounded-r-full",
+  const BORDERS: Record<Orientation, string> = {
+    horizontal: "border-y border-l last:border-r",
+    vertical: "border-x border-t last:border-b",
+  };
+
+  const SHAPES: Record<Orientation, Record<Shape, string>> = {
+    horizontal: {
+      none: "",
+      xs: "first:rounded-l-sm last:rounded-r-sm",
+      sm: "first:rounded-l-lg last:rounded-r-lg",
+      md: "first:rounded-l-xl last:rounded-r-xl",
+      lg: "first:rounded-l-2xl last:rounded-r-2xl",
+      xl: "first:rounded-l-[1.75rem] last:rounded-r-[1.75rem]",
+      full: "first:rounded-l-full last:rounded-r-full",
+    },
+    vertical: {
+      none: "",
+      xs: "first:rounded-t-sm last:rounded-b-sm",
+      sm: "first:rounded-t-lg last:rounded-b-lg",
+      md: "first:rounded-t-xl last:rounded-b-xl",
+      lg: "first:rounded-t-2xl last:rounded-b-2xl",
+      xl: "first:rounded-t-[1.75rem] last:rounded-b-[1.75rem]",
+      full: "first:rounded-t-full last:rounded-b-full",
+    },
   };
 
   const COLORS: Record<Color, string> = {
@@ -73,9 +89,10 @@
 
 <label
   class={cn(
-    "relative inline-flex cursor-pointer items-center justify-center border-y border-l select-none last:border-r has-disabled:cursor-not-allowed has-disabled:opacity-38",
+    "relative inline-flex cursor-pointer items-center justify-center select-none has-disabled:cursor-not-allowed has-disabled:opacity-38",
+    BORDERS[ctx.orientation],
     SIZES[ctx.size],
-    SHAPES[ctx.shape],
+    SHAPES[ctx.orientation][ctx.shape],
     COLORS[ctx.color],
     className,
   )}
