@@ -35,6 +35,7 @@ The full documentation in one file is at https://kosui.kosolabs.com/llms-full.tx
 ## Actions
 - [Button](https://kosui.kosolabs.com/button.md): Take an action, like saving or deleting.
 - [Fab](https://kosui.kosolabs.com/fab.md): The main action on a screen, floating above it.
+- [Floating Toolbar](https://kosui.kosolabs.com/floating-toolbar.md): Tools that float above the page and can be dragged aside.
 - [Toggle Group](https://kosui.kosolabs.com/toggles.md): Pick one of a few options from connected buttons.
 - [Chip](https://kosui.kosolabs.com/chips.md): Tags, filters and recipients that can be removed.
 

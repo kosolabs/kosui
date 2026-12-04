@@ -16,7 +16,7 @@ These principles are listed in order of priority. When they conflict, the higher
 
 **Convention over Invention** — If a component is standard across major platforms and frameworks — iOS, Android, Windows, macOS, and the web — it belongs in the library. Its behavior should be unsurprising: implement it the way those platforms do, not the way we imagine it might work.
 
-**Shared Vocabulary** — A concept has one name across the library. `variant`, `color`, `shape`, `size`, and `underline` take the same values and mean the same thing on every component that uses them, so a prop learned once works everywhere. A `size` is a row height (`xs` 28px, `sm` 36px, `md` 44px, `lg` 52px, `xl` 60px): components at the same size line up in a row, each choosing its own default. A `shape` is a corner radius on Material 3's scale (`none`, `xs` 4px, `sm` 8px, `md` 12px, `lg` 16px, `xl` 28px, `full`), and each component defaults to the shape Material 3 gives it. Components adopt a shared prop wherever its concept applies, and never reuse a shared name for something else.
+**Shared Vocabulary** — A concept has one name across the library. `variant`, `color`, `shape`, `size`, `orientation` and `underline` take the same values and mean the same thing on every component that uses them, so a prop learned once works everywhere. A `size` is a row height (`xs` 28px, `sm` 36px, `md` 44px, `lg` 52px, `xl` 60px): components at the same size line up in a row, each choosing its own default. A `shape` is a corner radius on Material 3's scale (`none`, `xs` 4px, `sm` 8px, `md` 12px, `lg` 16px, `xl` 28px, `full`), and each component defaults to the shape Material 3 gives it. Components adopt a shared prop wherever its concept applies, and never reuse a shared name for something else.
 
 **Transparent Props** — Components behave like the element they render. Every component spreads `...restProps` onto that element, attachments included, and provides an `el` binding. Props like `class` accept whatever the native element accepts.
 
@@ -88,6 +88,7 @@ A size is the height of a row. Controls like Button and Fab fill the row, and sm
 | --- | --- | --- |
 | `variant` | elevated, filled, tonal, outlined, plain, text | Alert, Avatar, Badge, Button, Chip, Fab, Skeleton, Surface. Input and Textarea take outlined, filled and plain. |
 | `color` | primary, secondary, tertiary, error, plain, inherit | Alert, Avatar, Badge, Breadcrumbs, Button, Checkbox, Chip, Circular Progress, Fab, Input, Link, Menu Item, Pagination, Radio Group, Skeleton, Slider, Surface, Switch, Tabs, Textarea, Toggle Group |
-| `shape` | none, xs, sm, md, lg, xl, full | Alert, Avatar, Button, Checkbox, Chip, Dialog, Drawer, Fab, Input, Menu, Modal, Nav Item, Pagination, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group |
+| `shape` | none, xs, sm, md, lg, xl, full | Alert, Avatar, Button, Checkbox, Chip, Dialog, Drawer, Fab, Floating Toolbar, Input, Menu, Modal, Nav Item, Pagination, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group |
 | `size` | xs, sm, md, lg, xl | Avatar, Button, Checkbox, Chip, Circular Progress, Disclosure, Fab, Input, Nav Item, Pagination, Radio Group, Slider, Switch, Tabs, Textarea, Toggle Group |
+| `orientation` | horizontal, vertical | Floating Toolbar, Toggle Group. Floating Toolbar also takes auto. |
 | `underline` | always, hover, none | Link |

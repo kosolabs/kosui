@@ -158,6 +158,7 @@ With a `name`, the group submits its value with a form, like radio buttons.
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The color of the edges, the chosen button and focus. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 28, 36, 44, 52 or 60 pixels, the same as a Button of that size. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding at the group's two ends. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Whether the buttons sit in a row or a column. In a column, each is as wide as the widest. |
 | `el` | `HTMLDivElement` |  | Bindable. The group's `<div>`. |
 | `class` | `ClassValue` |  | Classes for the group. |
 
