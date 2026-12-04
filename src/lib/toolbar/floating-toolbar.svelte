@@ -1,7 +1,7 @@
 <script module lang="ts">
-  import { baseClasses, type ShapeProp } from "#lib/base.js";
+  import { baseClasses, type Orientation, type ShapeProp } from "#lib/base.js";
   import { cn, type ClassName, type ElementRef } from "#lib/utils.js";
-  import { GripVertical } from "@lucide/svelte";
+  import { GripHorizontal, GripVertical } from "@lucide/svelte";
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
   import {
@@ -14,11 +14,12 @@
   export type FloatingToolbarProps = {
     place?: FloatingToolbarPlace;
     snaps?: readonly FloatingToolbarPlace[];
-    children: Snippet;
+    orientation?: Orientation | "auto";
+    children: Snippet<[Orientation]>;
   } & ShapeProp &
     ElementRef &
     ClassName &
-    HTMLAttributes<HTMLDivElement>;
+    Omit<HTMLAttributes<HTMLDivElement>, "children">;
 
   type GripEvent<E extends Event> = E & {
     currentTarget: EventTarget & HTMLButtonElement;
@@ -50,6 +51,7 @@
     place = $bindable({ x: 0.5, y: 1 }),
     snaps = FLOATING_TOOLBAR_SNAPS,
     shape = "full",
+    orientation = "horizontal",
     el = $bindable(),
     class: className,
     children,
@@ -58,6 +60,13 @@
 
   let drag: Drag | undefined = $state();
   let shown = $derived(drag?.place ?? place);
+  let resolved: Orientation = $derived(
+    orientation === "auto" ? orientationAt(place) : orientation,
+  );
+
+  function orientationAt(place: FloatingToolbarPlace): Orientation {
+    return Math.abs(place.x - 0.5) > 0.25 ? "vertical" : "horizontal";
+  }
 
   function onpointerdown(event: GripEvent<PointerEvent>) {
     if (drag || event.button !== 0 || !el) return;
@@ -85,7 +94,11 @@
 
   function onpointerup(event: PointerEvent) {
     if (event.pointerId !== drag?.pointerId) return;
-    place = snap(drag.place, snaps, drag.room);
+    const viewport = document.documentElement;
+    place = snap(drag.place, snaps, {
+      x: viewport.clientWidth,
+      y: viewport.clientHeight,
+    });
     drag = undefined;
   }
 
@@ -105,9 +118,11 @@
 <div
   bind:this={el}
   role="toolbar"
+  aria-orientation={resolved}
   class={cn(
     "fixed z-10 flex items-center gap-1 bg-m3-surface-container p-1 shadow-md shadow-m3-shadow/20",
     baseClasses({ shape }),
+    resolved === "vertical" && "flex-col",
     !drag &&
       "transition-[left,top,translate] duration-200 ease-out motion-reduce:transition-none",
     className,
@@ -132,7 +147,11 @@
     {onpointercancel}
     {onkeydown}
   >
-    <GripVertical size={20} />
+    {#if resolved === "vertical"}
+      <GripHorizontal size={20} />
+    {:else}
+      <GripVertical size={20} />
+    {/if}
   </button>
-  {@render children()}
+  {@render children(resolved)}
 </div>

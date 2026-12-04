@@ -20,16 +20,17 @@ export const FLOATING_TOOLBAR_SNAPS: readonly FloatingToolbarPlace[] = [
 const FREE_STEP = 0.1;
 
 /**
- * The snap nearest a place, in pixels of the room the window leaves, so a
- * wide window doesn't stretch the distances across. Without snaps, the place.
+ * The snap nearest a place, across the viewport in pixels. It ignores the
+ * toolbar's size, which changes when `auto` turns it on landing. Without
+ * snaps, the place.
  */
 export function snap(
   place: FloatingToolbarPlace,
   snaps: readonly FloatingToolbarPlace[],
-  room: { x: number; y: number },
+  viewport: { x: number; y: number },
 ): FloatingToolbarPlace {
   const distance = (to: FloatingToolbarPlace) =>
-    Math.hypot((to.x - place.x) * room.x, (to.y - place.y) * room.y);
+    Math.hypot((to.x - place.x) * viewport.x, (to.y - place.y) * viewport.y);
   const nearest = snaps.reduce<FloatingToolbarPlace | undefined>(
     (best, to) => (!best || distance(to) < distance(best) ? to : best),
     undefined,

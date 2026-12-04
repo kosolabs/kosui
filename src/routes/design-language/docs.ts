@@ -142,7 +142,8 @@ export const VOCABULARY = [
   {
     prop: "orientation",
     values: ORIENTATIONS.join(", "),
-    components: "Toggle Group",
+    components:
+      "Floating Toolbar, Toggle Group. Floating Toolbar also takes auto.",
   },
   {
     prop: "underline",

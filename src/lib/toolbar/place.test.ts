@@ -26,7 +26,7 @@ describe("snap", () => {
     });
   });
 
-  it("measures in pixels, so a wide room favors the nearer side", () => {
+  it("measures in pixels, so a wide viewport favors the nearer side", () => {
     const wide = { x: 1000, y: 100 };
     expect(snap({ x: 0.3, y: 0.3 }, FLOATING_TOOLBAR_SNAPS, wide)).toEqual({
       x: 0.5,

@@ -100,6 +100,39 @@ test.describe("Floating Toolbar Component Tests", () => {
       .getByRole("radiogroup", { name: setting })
       .getByRole("radio", { name: option, exact: true })
       .click();
+  const isColumn = (toolbar: Locator) =>
+    toolbar.evaluate((el) => {
+      const { width, height } = el.getBoundingClientRect();
+      return height > width;
+    });
+
+  test("vertical stacks the controls in a column", async ({ page }) => {
+    const edit = toolbar(page);
+    await choose(page, "Orientation", "vertical");
+    await expect(edit).toHaveAttribute("aria-orientation", "vertical");
+    await expect.poll(() => isColumn(edit)).toBe(true);
+    await expectAt(edit, { bottom: 16 });
+  });
+
+  test("auto is a column on the sides and a row in the middle", async ({
+    page,
+  }) => {
+    const edit = toolbar(page);
+    await choose(page, "Orientation", "auto");
+    await expect(edit).toHaveAttribute("aria-orientation", "horizontal");
+    await grip(edit).focus();
+    await page.keyboard.press("ArrowLeft");
+    await expect(edit).toHaveAttribute("aria-orientation", "vertical");
+    await expect.poll(() => isColumn(edit)).toBe(true);
+    await expectAt(edit, { left: 16, bottom: 16 });
+    await expect(grip(edit)).toBeFocused();
+    await page.keyboard.press("ArrowUp");
+    await expect(edit).toHaveAttribute("aria-orientation", "vertical");
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("ArrowRight");
+    await expect(edit).toHaveAttribute("aria-orientation", "horizontal");
+    await expectAt(edit, { top: 16 });
+  });
 
   test("snaps only to the snaps it's given", async ({ page }) => {
     const edit = toolbar(page);
@@ -118,6 +151,19 @@ test.describe("Floating Toolbar Component Tests", () => {
     await expect(status(page)).not.toHaveText("Place: x 0.5, y 1");
   });
 
+  test("a column dropped at the top goes to the nearer side, not the far bottom", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1180, height: 820 });
+    await page.getByRole("switch", { name: "Show the palette" }).check();
+    const palette = toolbar(page, "Palette");
+    await expect(palette).toHaveAttribute("aria-orientation", "vertical");
+    const { left, top, right } = await gaps(palette);
+    const middle = (left + (1180 - right)) / 2;
+    await dragBy(page, grip(palette), 590 - middle, 16 - top);
+    await expect(page.getByText(/^Kept place: x [01], y 0\.5$/)).toBeVisible();
+  });
+
   test("the example keeps its place across a reload, below the header", async ({
     page,
   }) => {
@@ -126,6 +172,10 @@ test.describe("Floating Toolbar Component Tests", () => {
     await show(page).check();
     const palette = toolbar(page, "Palette");
     await expectAt(palette, { right: 16 });
+    await expect(palette).toHaveAttribute("aria-orientation", "vertical");
+    await expect(
+      palette.getByRole("radiogroup", { name: "Tool" }),
+    ).toHaveAttribute("aria-orientation", "vertical");
     const { left, top } = await gaps(palette);
     await dragBy(page, grip(palette), 100 - left, 100 - top);
     await expectAt(palette, { left: 16 });

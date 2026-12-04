@@ -4,8 +4,10 @@
     FLOATING_TOOLBAR_SNAPS,
     FloatingToolbar,
     Switch,
+    ToggleButton,
+    ToggleGroup,
   } from "#lib/index.js";
-  import { Eraser, Highlighter, Pen } from "@lucide/svelte";
+  import { Eraser, Highlighter, Pen, Undo2 } from "@lucide/svelte";
 
   const KEY = "kosui-example.palette";
   const BELOW_THE_HEADER = FLOATING_TOOLBAR_SNAPS.filter(({ y }) => y > 0);
@@ -14,6 +16,7 @@
     JSON.parse(localStorage.getItem(KEY) ?? "null") ?? { x: 1, y: 0.5 },
   );
   let shown = $state(false);
+  let tool = $state("pen");
 
   function keep(to: { x: number; y: number }) {
     place = to;
@@ -34,11 +37,23 @@
 {#if shown}
   <FloatingToolbar
     aria-label="Palette"
+    orientation="auto"
     snaps={BELOW_THE_HEADER}
     bind:place={() => place, keep}
   >
-    <Button variant="plain" icon={Pen} tooltip="Pen" />
-    <Button variant="plain" icon={Highlighter} tooltip="Highlighter" />
-    <Button variant="plain" icon={Eraser} tooltip="Eraser" />
+    {#snippet children(orientation)}
+      <ToggleGroup bind:value={tool} {orientation} aria-label="Tool">
+        <ToggleButton value="pen" aria-label="Pen">
+          <Pen size={18} />
+        </ToggleButton>
+        <ToggleButton value="highlighter" aria-label="Highlighter">
+          <Highlighter size={18} />
+        </ToggleButton>
+        <ToggleButton value="eraser" aria-label="Eraser">
+          <Eraser size={18} />
+        </ToggleButton>
+      </ToggleGroup>
+      <Button variant="plain" icon={Undo2} tooltip="Undo" />
+    {/snippet}
   </FloatingToolbar>
 {/if}
