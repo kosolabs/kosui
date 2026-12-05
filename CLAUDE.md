@@ -8,6 +8,10 @@ Record the conventions you learn while working on Kosui in this file. Write each
 
 Run the whole e2e suite, `pnpm test:e2e`, before pushing, not only the tests for the files you changed. The docs layout and global keyboard handling reach every page, so a change in one place can break tests for another component.
 
+## E2E Tests
+
+Import `test` and `expect` from `e2e/fixtures.ts`, not `@playwright/test`, so tests share a loaded page locally. Change global state, like `<html>` attributes or document listeners, only through `page.evaluate`: the fixture then gives the next test a fresh page. `locator.evaluate` is for the elements under test.
+
 ## Keyboard Listeners
 
 Listen for document-wide keys with `events.on` from `#lib`, not `<svelte:window>` or `<svelte:document>`. `events` runs the newest listener first, so a page or an open dialog can claim a key with `stopImmediatePropagation()` before the docs site's own shortcuts, like the command palette's ⌘K, see it.

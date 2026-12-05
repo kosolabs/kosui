@@ -41,6 +41,8 @@ jobs:
         uses: ./.github/actions/setup-pnpm
       - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
       - run: pnpm test:e2e --project=${{ matrix.browser }}
+        env:
+          E2E_ISOLATE: 1
 
   e2e:
     if: always()
