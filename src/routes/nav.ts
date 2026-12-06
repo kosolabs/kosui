@@ -30,6 +30,7 @@ import {
   SquareChevronDown,
   Square,
   SquareMenu,
+  Table2,
   TextCursorInput,
   TextQuote,
   Tag,
@@ -277,6 +278,12 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/shortcuts"),
         description: "Keyboard shortcuts that work on every platform.",
         icon: Keyboard,
+      },
+      {
+        name: "Table",
+        href: resolve("/table"),
+        description: "Rows and columns of data.",
+        icon: Table2,
       },
       {
         name: "Surface",
