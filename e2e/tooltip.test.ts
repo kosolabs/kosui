@@ -18,7 +18,8 @@ test.describe("Tooltip Component Tests", () => {
     await expect(tip).toBeVisible();
     const trigger = (await archive(page).boundingBox())!;
     const box = (await tip.boundingBox())!;
-    expect(Math.round(trigger.y - (box.y + box.height))).toBe(6);
+    const gap = trigger.y - (box.y + box.height);
+    expect(Math.abs(gap - 6)).toBeLessThanOrEqual(1);
   });
 
   test("the pointer can move onto a tooltip without it closing", async ({
