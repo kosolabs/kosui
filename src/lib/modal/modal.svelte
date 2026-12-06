@@ -2,6 +2,7 @@
   import { events } from "#lib/index.js";
   import { baseClasses, type ShapeProp } from "#lib/base.js";
   import { mergeProps } from "#lib/merge-props.js";
+  import { getToasts, hasToasts } from "#lib/toast/toasts.svelte.js";
   import { cn, type ClassName } from "#lib/utils.js";
   import type { Snippet } from "svelte";
   import type { HTMLDialogAttributes } from "svelte/elements";
@@ -61,6 +62,8 @@
     ...restProps
   }: ModalProps = $props();
 
+  const toasts = hasToasts() ? getToasts() : undefined;
+
   function isolateKeys(event: KeyboardEvent) {
     event.stopImmediatePropagation();
   }
@@ -102,9 +105,11 @@
     const layer: Layer = { el, opener: focusedElement() };
     layers.push(layer);
     if (!el.open) el.showModal();
+    const removeFromToasts = toasts?.addModal(el);
     events.on("keydown", isolateKeys);
 
     return () => {
+      removeFromToasts?.();
       events.remove("keydown", isolateKeys);
       closeLayer(layer);
     };

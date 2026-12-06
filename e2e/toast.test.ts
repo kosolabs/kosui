@@ -81,6 +81,52 @@ test.describe("Toast Component Tests", () => {
     await expect(dismiss).toHaveCount(0);
   });
 
+  test("Tab reaches the toast from the control that showed it, and focus returns when it closes", async ({
+    page,
+  }) => {
+    await archive(page).focus();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await expect(
+      region(page).getByRole("button", { name: "Undo" }),
+    ).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(result(page)).toHaveText("Undone");
+    await expect(archive(page)).toBeFocused();
+
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Escape");
+    await expect(region(page).getByRole("button")).toHaveCount(0);
+    await expect(archive(page)).toBeFocused();
+  });
+
+  test("a toast shown from a dialog appears in it, and its action works", async ({
+    page,
+  }) => {
+    const status = page.locator("p[aria-live]", { hasText: /invited/i });
+    await page.getByRole("button", { name: "Invite people" }).click();
+    const dialog = page.getByRole("dialog", { name: "Invite people" });
+    await dialog
+      .getByRole("textbox", { name: "Email" })
+      .fill("sam@example.com");
+    await dialog.getByRole("button", { name: "Invite", exact: true }).click();
+    await expect(status).toHaveText("Invited sam@example.com");
+    const inDialog = dialog.getByRole("region", { name: "Notifications" });
+    await expect(inDialog.getByRole("status")).toHaveText(
+      "Invited sam@example.com",
+    );
+    await inDialog.getByRole("button", { name: "Undo" }).click();
+    await expect(status).toHaveText("No one invited yet");
+    await expect(dialog).toBeVisible();
+
+    await dialog.getByRole("button", { name: "Done" }).click();
+    await expect(dialog).toBeHidden();
+    await archive(page).click();
+    await region(page).getByRole("button", { name: "Undo" }).click();
+    await expect(result(page)).toHaveText("Undone");
+  });
+
   test("the undo example puts the file back where it was", async ({ page }) => {
     const files = page.getByRole("list", { name: "Files" });
     await files.getByRole("button", { name: "Delete Roadmap.pdf" }).click();
