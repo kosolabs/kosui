@@ -49,7 +49,7 @@ Name a textarea with a `<label>`. Native limits like `required` and `maxlength` 
 
 ### Comment box
 
-With `rows={1}`, a textarea is exactly as tall as an Input or Button of the same size, so it lines up in a row. The `field-sizing-content` class grows it with its text in browsers that support it.
+With `rows={1}`, a textarea is exactly as tall as an Input or Button of the same size, so it lines up in a row. The `field-sizing-content` class grows it with its text, up to a `max-h-*`.
 
 ```svelte
 <script lang="ts">
