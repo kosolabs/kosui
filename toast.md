@@ -48,10 +48,60 @@ A toast is a brief message at the bottom of the screen about something that just
 </List>
 ```
 
+### In a dialog
+
+A toast shown while a Dialog, Drawer or other Modal is open appears inside it, so its action can still be reached: a modal makes the rest of the page inert.
+
+```svelte
+<script lang="ts">
+  import { Button, Dialog, getToasts, Input } from "kosui";
+
+  const toasts = getToasts();
+  let open = $state(false);
+  let invited: string[] = $state([]);
+
+  async function invite(
+    event: SubmitEvent & { currentTarget: HTMLFormElement },
+  ) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const person = String(new FormData(form).get("email"));
+    form.reset();
+    invited = [...invited, person];
+    const undone = await toasts.show({
+      message: `Invited ${person}`,
+      action: "Undo",
+    });
+    if (undone) invited = invited.filter((other) => other !== person);
+  }
+</script>
+
+<div class="flex flex-col items-center gap-3">
+  <Button variant="tonal" onclick={() => (open = true)}>Invite people</Button>
+  <p class="text-sm" aria-live="polite">
+    {invited.length ? `Invited ${invited.join(", ")}` : "No one invited yet"}
+  </p>
+</div>
+
+<Dialog bind:open title="Invite people">
+  <form class="flex items-end gap-2" onsubmit={invite}>
+    <label class="flex grow flex-col gap-1">
+      Email
+      <Input type="email" name="email" required />
+    </label>
+    <Button type="submit" variant="tonal">Invite</Button>
+  </form>
+  {#snippet actions()}
+    <Button variant="filled" onclick={() => (open = false)}>Done</Button>
+  {/snippet}
+</Dialog>
+```
+
 ## Accessibility
 
 - The message is announced by a `role="status"` live region that's always on the page, so screen readers read it when it changes without moving focus. The action and dismiss buttons aren't part of the announcement.
 - Toasts appear in a region named "Notifications", so screen reader users can find one to act on it.
+- In the tab order, a toast comes right after whatever had focus when it appeared, so Tab reaches its action from there. When a toast that has focus goes away, focus goes back to where it came from.
 - The timer pauses while the pointer is over the toast or focus is inside it, so people have time to read it and reach its action. Escape dismisses it while it has focus.
 - Toasts show one at a time; more wait their turn.
 - Don't put anything only in a toast that people need later. Anything with an action should also be possible some other way, since a toast can time out before someone reaches it.
