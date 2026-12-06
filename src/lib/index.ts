@@ -47,6 +47,7 @@ export * from "./switch/index.js";
 export * from "./table/index.js";
 export * from "./tabs/index.js";
 export * from "./textarea/index.js";
+export * from "./toast/index.js";
 export * from "./toggle/index.js";
 export * from "./toolbar/index.js";
 export * from "./tooltip/index.js";

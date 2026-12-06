@@ -21,6 +21,7 @@ import {
   MessageCircleQuestionMark,
   MessageSquare,
   MessageSquareWarning,
+  MessageSquareText,
   MousePointerClick,
   Move,
   PanelTop,
@@ -152,6 +153,12 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/alert"),
         description: "A short, important message.",
         icon: MessageSquareWarning,
+      },
+      {
+        name: "Toast",
+        href: resolve("/toast"),
+        description: "A brief message about something that just happened.",
+        icon: MessageSquareText,
       },
       {
         name: "Badge",
