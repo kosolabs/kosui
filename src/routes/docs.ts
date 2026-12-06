@@ -60,7 +60,7 @@ export function setupMarkdown(): string {
     "Import Kosui's theme after Tailwind in your app's CSS. It adds the Material 3 colors as utilities like `bg-m3-primary`, a default palette, and tells Tailwind to scan Kosui's components.",
     "```css\n" + SETUP.css + "\n```",
     "```svelte\n" + SETUP.usage + "\n```",
-    "Override the `--md-sys-color-*` variables to use your own palette, and add the `dark` class to `<html>` for the dark one.",
+    `Override the \`--md-sys-color-*\` variables to use your own palette, and add the \`dark\` class to \`<html>\` for the dark one. The theme generator at ${SITE}/theme-generator makes both palettes from one color.`,
   ].join("\n\n");
 }
 

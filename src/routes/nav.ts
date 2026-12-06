@@ -11,6 +11,7 @@ import {
   Ellipsis,
   PanelLeft,
   Navigation,
+  Palette,
   PanelBottom,
   Keyboard,
   Layers,
@@ -337,6 +338,12 @@ export const GUIDES: NavItem[] = [
     href: resolve("/design-language"),
     description: "The principles and shared props behind every component.",
     icon: BookOpen,
+  },
+  {
+    name: "Theme Generator",
+    href: resolve("/theme-generator"),
+    description: "Make a light and dark theme from one color.",
+    icon: Palette,
   },
 ];
 

@@ -29,7 +29,7 @@ Then use the components:
 <Button variant="filled">Save</Button>
 ```
 
-To use your own colors, override the `--md-sys-color-*` variables, for example with a palette from the [Material Theme Builder](https://material-foundation.github.io/material-theme-builder/). Add the `dark` class to `<html>` for the dark palette.
+To use your own colors, override the `--md-sys-color-*` variables. The [theme generator](https://kosui.kosolabs.com/theme-generator) makes them from one color, for light and dark. Add the `dark` class to `<html>` for the dark palette.
 
 ## Design Philosophy
 

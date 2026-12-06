@@ -18,6 +18,7 @@
   let points = $state(5);
   let notify = $state(true);
   let created = $state(false);
+  const id = $props.id();
 </script>
 
 <Surface
@@ -51,8 +52,8 @@
     {/each}
   </div>
   <div class="flex flex-col gap-1 text-sm">
-    <span id="priority-label">Priority</span>
-    <ToggleGroup bind:value={priority} aria-labelledby="priority-label">
+    <span id="{id}-priority">Priority</span>
+    <ToggleGroup bind:value={priority} aria-labelledby="{id}-priority">
       <ToggleButton value="low">Low</ToggleButton>
       <ToggleButton value="medium">Medium</ToggleButton>
       <ToggleButton value="high">High</ToggleButton>
