@@ -6,7 +6,6 @@
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
   "automerge": true,
-  "automergeType": "branch",
   "platformAutomerge": true,
   "packageRules": [
     {
