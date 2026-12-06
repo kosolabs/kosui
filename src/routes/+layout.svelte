@@ -12,6 +12,7 @@
     Registry,
     Shortcut,
     ShortcutHint,
+    TopAppBar,
   } from "#lib/index.js";
   import { KosuiLogo } from "#ui";
   import {
@@ -167,26 +168,28 @@
   Skip to content
 </a>
 
-<div class="flex h-dvh flex-col">
-  <header class="flex items-center gap-2 border-b px-4 py-2">
-    <Button
-      icon={Menu}
-      variant="plain"
-      color="plain"
-      class="md:hidden"
-      aria-label="Navigation"
-      aria-haspopup="dialog"
-      aria-expanded={navOpen}
-      onclick={() => (navOpen = true)}
-    />
+<div class="flex h-dvh flex-col [timeline-scope:--main]">
+  <TopAppBar class="[animation-timeline:--main]">
+    {#snippet leading()}
+      <Button
+        icon={Menu}
+        variant="plain"
+        color="plain"
+        class="md:hidden"
+        aria-label="Navigation"
+        aria-haspopup="dialog"
+        aria-expanded={navOpen}
+        onclick={() => (navOpen = true)}
+      />
+    {/snippet}
     <a
       href={home}
-      class="flex items-center gap-2 rounded-md text-2xl font-light focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-m3-secondary"
+      class="flex w-fit items-center gap-2 rounded-md text-2xl font-light focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-m3-secondary"
     >
       <KosuiLogo />
       Kosui
     </a>
-    <div class="ml-auto flex items-center gap-1">
+    {#snippet trailing()}
       <Button
         icon={Search}
         variant="plain"
@@ -218,8 +221,8 @@
         tooltip="Theme: {currentTheme.label}"
         onclick={() => theme.cycle()}
       />
-    </div>
-  </header>
+    {/snippet}
+  </TopAppBar>
 
   <div class="flex min-h-0 flex-1">
     <aside class="hidden w-60 shrink-0 overflow-y-auto border-r p-3 md:block">
@@ -228,7 +231,7 @@
 
     <main
       id="main"
-      class="flex flex-1 flex-col gap-4 overflow-y-auto p-6 md:p-8"
+      class="flex flex-1 flex-col gap-4 overflow-y-auto p-6 [scroll-timeline:--main] md:p-8"
     >
       {#if current}
         <h1 class="text-4xl font-light">{current.name}</h1>
