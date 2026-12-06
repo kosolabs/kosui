@@ -10,6 +10,7 @@ import {
   Ellipsis,
   PanelLeft,
   Navigation,
+  PanelBottom,
   Keyboard,
   Layers,
   Link,
@@ -227,6 +228,13 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/links"),
         description: "Go to another page or place on the page.",
         icon: Link,
+      },
+      {
+        name: "Navigation Bar",
+        href: resolve("/navigation-bar"),
+        description:
+          "An app's top destinations, along the bottom or down the side.",
+        icon: PanelBottom,
       },
       {
         name: "Nav Item",
