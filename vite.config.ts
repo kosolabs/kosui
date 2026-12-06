@@ -41,6 +41,10 @@ export default defineConfig({
           environment: "jsdom",
           include: ["src/**/*.{test,spec}.{js,ts}"],
           exclude: ["src/**/*.svelte.{test,spec}.{js,ts}"],
+          server: {
+            // Its ES modules import without file extensions, which only a bundler resolves
+            deps: { inline: ["@material/material-color-utilities"] },
+          },
           execArgv: [
             "--localstorage-file",
             path.resolve(os.tmpdir(), `vitest-${process.pid}.localstorage`),

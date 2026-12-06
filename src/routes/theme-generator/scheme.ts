@@ -1,8 +1,9 @@
 import {
   argbFromHex,
+  DynamicScheme,
   Hct,
   MaterialDynamicColors,
-  SchemeTonalSpot,
+  Variant,
   type DynamicColor,
 } from "@material/material-color-utilities";
 
@@ -31,11 +32,12 @@ function rgb(argb: number): string {
 }
 
 export function scheme(source: string, dark: boolean, roles: string[]): Scheme {
-  const tonalSpot = new SchemeTonalSpot(
-    Hct.fromInt(argbFromHex(source)),
-    dark,
-    0,
-  );
+  const tonalSpot = new DynamicScheme({
+    sourceColorHct: Hct.fromInt(argbFromHex(source)),
+    variant: Variant.TONAL_SPOT,
+    isDark: dark,
+    contrastLevel: 0,
+  });
   return Object.fromEntries(
     roles.map((role) => [
       `--md-sys-color-${role}`,
