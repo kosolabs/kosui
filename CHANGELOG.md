@@ -1,5 +1,22 @@
 # kosui
 
+## [0.10.0](https://github.com/kosolabs/kosui/compare/v0.9.0...v0.10.0) (2026-12-06)
+
+
+### Features
+
+* Add List ([#285](https://github.com/kosolabs/kosui/issues/285)) ([5bed6e1](https://github.com/kosolabs/kosui/commit/5bed6e1cbd0b716668d45c83d66ff5cf68bf081d))
+* Add Navigation Bar, which is a rail when vertical ([#287](https://github.com/kosolabs/kosui/issues/287)) ([2abca4c](https://github.com/kosolabs/kosui/commit/2abca4c28d5caae4c0071b947252b9972637ae40))
+* Add Table ([#284](https://github.com/kosolabs/kosui/issues/284)) ([220dbb1](https://github.com/kosolabs/kosui/commit/220dbb1c490ac5eec1f439a41215c88a6b2f8f24))
+* Add Toast ([#288](https://github.com/kosolabs/kosui/issues/288)) ([53f3a34](https://github.com/kosolabs/kosui/commit/53f3a34d50f21a04d4d18c338dffd9e4433db99b))
+* Add Top App Bar ([#286](https://github.com/kosolabs/kosui/issues/286)) ([de00dac](https://github.com/kosolabs/kosui/commit/de00dac52d82e22ee76eac2d2bae542b4b82740d))
+
+
+### Bug Fixes
+
+* Default theme matches Material's current color rules ([#292](https://github.com/kosolabs/kosui/issues/292)) ([6c676e4](https://github.com/kosolabs/kosui/commit/6c676e44883d054148128292eea98e65095ab7da))
+* Toasts work over modals, and Tab reaches them from where you were ([#295](https://github.com/kosolabs/kosui/issues/295)) ([f114a5d](https://github.com/kosolabs/kosui/commit/f114a5d0342065e4ef171f48b9071abbb62bf0c4))
+
 ## [0.9.0](https://github.com/kosolabs/kosui/compare/v0.8.0...v0.9.0) (2026-12-04)
 
 
