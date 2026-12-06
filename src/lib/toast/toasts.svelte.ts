@@ -1,4 +1,4 @@
-import { createContext } from "svelte";
+import { createContext, untrack } from "svelte";
 
 export type ToastOptions = {
   message: string;
@@ -13,6 +13,8 @@ export type ToastRequest = ToastOptions & {
 export class Toasts {
   current: ToastRequest | undefined = $state.raw();
   open = $state(false);
+  /** Open modal dialogs, newest last. A modal makes the rest of the page inert. */
+  modals: HTMLDialogElement[] = $state.raw([]);
   #active: ToastRequest | undefined;
   #queue: ToastRequest[] = [];
 
@@ -21,6 +23,12 @@ export class Toasts {
       this.#queue.push({ ...options, resolve });
       if (!this.#active) this.#next();
     });
+  }
+
+  /** Shows toasts inside `dialog` until the returned function is called. */
+  addModal(dialog: HTMLDialogElement): () => void {
+    this.modals = [...untrack(() => this.modals), dialog];
+    return () => (this.modals = this.modals.filter((open) => open !== dialog));
   }
 
   settle(acted: boolean) {
@@ -35,4 +43,4 @@ export class Toasts {
   }
 }
 
-export const [getToasts, setToasts] = createContext<Toasts>();
+export const [getToasts, setToasts, hasToasts] = createContext<Toasts>();

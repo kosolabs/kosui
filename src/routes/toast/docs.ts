@@ -1,6 +1,8 @@
 import type { ComponentDocs } from "#ui";
 import UndoExample from "./examples/undo.svelte";
 import undoSource from "./examples/undo.svelte?raw";
+import InADialogExample from "./examples/in-a-dialog.svelte";
+import inADialogSource from "./examples/in-a-dialog.svelte?raw";
 
 export const docs: ComponentDocs = {
   intro:
@@ -13,10 +15,18 @@ export const docs: ComponentDocs = {
       source: undoSource,
       component: UndoExample,
     },
+    {
+      title: "In a dialog",
+      description:
+        "A toast shown while a Dialog, Drawer or other Modal is open appears inside it, so its action can still be reached: a modal makes the rest of the page inert.",
+      source: inADialogSource,
+      component: InADialogExample,
+    },
   ],
   accessibility: [
     "The message is announced by a `role=\"status\"` live region that's always on the page, so screen readers read it when it changes without moving focus. The action and dismiss buttons aren't part of the announcement.",
     'Toasts appear in a region named "Notifications", so screen reader users can find one to act on it.',
+    "In the tab order, a toast comes right after whatever had focus when it appeared, so Tab reaches its action from there. When a toast that has focus goes away, focus goes back to where it came from.",
     "The timer pauses while the pointer is over the toast or focus is inside it, so people have time to read it and reach its action. Escape dismisses it while it has focus.",
     "Toasts show one at a time; more wait their turn.",
     "Don't put anything only in a toast that people need later. Anything with an action should also be possible some other way, since a toast can time out before someone reaches it.",
