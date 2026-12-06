@@ -50,6 +50,7 @@ export * from "./textarea/index.js";
 export * from "./toggle/index.js";
 export * from "./toolbar/index.js";
 export * from "./tooltip/index.js";
+export * from "./top-app-bar/index.js";
 
 export * from "./base.js";
 export * from "./merge-props.js";

@@ -23,6 +23,7 @@ import {
   MousePointerClick,
   Move,
   PanelTop,
+  PanelTopDashed,
   PanelsTopLeft,
   Plus,
   RectangleEllipsis,
@@ -232,6 +233,12 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/nav-item"),
         description: "Links in a sidebar or drawer, with the current page.",
         icon: Navigation,
+      },
+      {
+        name: "Top App Bar",
+        href: resolve("/top-app-bar"),
+        description: "A screen's title, navigation and actions, at the top.",
+        icon: PanelTopDashed,
       },
       {
         name: "Breadcrumbs",
