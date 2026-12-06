@@ -14,6 +14,7 @@ import {
   Layers,
   Link,
   ListCollapse,
+  List,
   ListFilter,
   Loader,
   MessageCircleQuestionMark,
@@ -266,6 +267,12 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/disclosure"),
         description: "Content that opens under a summary, like an accordion.",
         icon: ListCollapse,
+      },
+      {
+        name: "List",
+        href: resolve("/list"),
+        description: "Rows of related items, like files or people.",
+        icon: List,
       },
       {
         name: "Markdown",
