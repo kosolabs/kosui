@@ -113,7 +113,7 @@ test.describe("Docs Layout Tests", () => {
     });
     await expect(search).toBeFocused();
     await page.keyboard.type("inputs");
-    await expect(palette.getByRole("option")).toHaveCount(8);
+    await expect(palette.getByRole("option")).toHaveCount(9);
     await search.fill("slider");
     await expect(palette.getByRole("option")).toHaveText(["Inputs: Slider"]);
     await page.keyboard.press("Enter");

@@ -2,6 +2,7 @@ import { resolve } from "$app/paths";
 import {
   AppWindow,
   Bell,
+  CalendarDays,
   BookOpen,
   ChevronRight,
   CircleDot,
@@ -118,6 +119,12 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/autocomplete"),
         description: "Suggestions that appear while typing.",
         icon: ListFilter,
+      },
+      {
+        name: "Date Picker",
+        href: resolve("/date-picker"),
+        description: "A date or a time, typed or picked from a calendar.",
+        icon: CalendarDays,
       },
       {
         name: "Slider",
