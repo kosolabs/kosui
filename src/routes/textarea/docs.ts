@@ -18,7 +18,7 @@ export const docs: ComponentDocs = {
     {
       title: "Comment box",
       description:
-        "With `rows={1}`, a textarea is exactly as tall as an Input or Button of the same size, so it lines up in a row. The `field-sizing-content` class grows it with its text in browsers that support it.",
+        "With `rows={1}`, a textarea is exactly as tall as an Input or Button of the same size, so it lines up in a row. The `field-sizing-content` class grows it with its text, up to a `max-h-*`.",
       source: commentSource,
       component: CommentExample,
     },
