@@ -1,21 +1,38 @@
+import { createContext } from "svelte";
 import { MediaQuery } from "svelte/reactivity";
+import { KOSUI_SOURCE } from "./theme-generator/scheme.js";
 
 export type ThemeName = "light" | "dark" | "system";
 
 const KEY = "theme";
+const SOURCE_KEY = "theme-source";
 
-function stored(): ThemeName {
+function stored(key: string): string | null {
   try {
-    const value = localStorage.getItem(KEY);
-    return value === "light" || value === "dark" ? value : "system";
+    return localStorage.getItem(key);
   } catch {
-    return "system";
+    return null;
   }
+}
+
+function store(key: string, value: string | null) {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch {
+    return;
+  }
+}
+
+function storedName(): ThemeName {
+  const value = stored(KEY);
+  return value === "light" || value === "dark" ? value : "system";
 }
 
 export class Theme {
   #systemDark = new MediaQuery("(prefers-color-scheme: dark)");
-  #name: ThemeName = $state(stored());
+  #name: ThemeName = $state(storedName());
+  #source = $state(stored(SOURCE_KEY) ?? KOSUI_SOURCE);
 
   get name(): ThemeName {
     return this.#name;
@@ -27,14 +44,19 @@ export class Theme {
       : this.#name === "dark";
   }
 
+  /** The color the site's palette is generated from. */
+  get source(): string {
+    return this.#source;
+  }
+
+  set source(value: string) {
+    this.#source = value;
+    store(SOURCE_KEY, value === KOSUI_SOURCE ? null : value);
+  }
+
   set(name: ThemeName) {
     this.#name = name;
-    try {
-      if (name === "system") localStorage.removeItem(KEY);
-      else localStorage.setItem(KEY, name);
-    } catch {
-      return;
-    }
+    store(KEY, name === "system" ? null : name);
   }
 
   cycle() {
@@ -44,3 +66,5 @@ export class Theme {
     this.set(order[(order.indexOf(this.#name) + 1) % order.length]);
   }
 }
+
+export const [getTheme, setTheme] = createContext<Theme>();

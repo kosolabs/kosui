@@ -157,14 +157,10 @@
       <li class="flex flex-col gap-3">
         <h3 class="text-lg">4. Make it yours</h3>
         <p class="text-m3-on-surface-variant">
-          Override the <code>--md-sys-color-*</code> variables with a palette
-          from the
-          <Link
-            href="https://material-foundation.github.io/material-theme-builder/"
-          >
-            Material Theme Builder</Link
-          >. Add the <code>dark</code> class to <code>&lt;html&gt;</code> for the
-          dark palette.
+          Override the <code>--md-sys-color-*</code> variables. The
+          <Link href={resolve("/theme-generator")}>theme generator</Link> makes them
+          from one color, for light and dark. Add the <code>dark</code> class to
+          <code>&lt;html&gt;</code> for the dark palette.
         </p>
         {@render code(SETUP.theme)}
       </li>

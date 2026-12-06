@@ -27,11 +27,17 @@
   } from "@lucide/svelte";
   import type { Snippet } from "svelte";
   import { on } from "svelte/events";
+  import themeCss from "#lib/theme.css?raw";
   import "../app.css";
   import GithubMark from "./github-mark.svelte";
   import { SUMMARY } from "./docs.js";
   import { CATEGORIES, findPage, GUIDES, type NavItem as Page } from "./nav.js";
-  import { Theme, type ThemeName } from "./theme.svelte.js";
+  import {
+    KOSUI_SOURCE,
+    rolesIn,
+    themeCssFor,
+  } from "./theme-generator/scheme.js";
+  import { setTheme, Theme, type ThemeName } from "./theme.svelte.js";
 
   const { children }: { children: Snippet } = $props();
 
@@ -52,7 +58,7 @@
   const SECTIONS = [{ name: "Guides", items: GUIDE_PAGES }, ...CATEGORIES];
   const PALETTE_SHORTCUT = new Shortcut({ key: "k", mod: true });
 
-  const theme = new Theme();
+  const theme = setTheme(new Theme());
   const registry = new Registry();
   let navOpen = $state(false);
   let paletteOpen = $state(false);
@@ -108,6 +114,18 @@
 
   $effect(() => {
     document.documentElement.classList.toggle("dark", theme.dark);
+  });
+
+  $effect(() => {
+    if (theme.source === KOSUI_SOURCE) return;
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(themeCssFor(theme.source, rolesIn(themeCss)));
+    document.adoptedStyleSheets.push(sheet);
+    return () => {
+      document.adoptedStyleSheets = document.adoptedStyleSheets.filter(
+        (adopted) => adopted !== sheet,
+      );
+    };
   });
 
   $effect(() =>

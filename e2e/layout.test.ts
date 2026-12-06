@@ -136,6 +136,7 @@ test.describe("Docs Layout Tests", () => {
     await page.keyboard.press("Enter");
     await page.keyboard.type("theme");
     await expect(palette.getByRole("option")).toHaveText([
+      "Guides: Theme Generator",
       "Theme: Light",
       "Theme: Dark",
       "Theme: System",
