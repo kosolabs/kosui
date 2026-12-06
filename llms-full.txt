@@ -25,7 +25,7 @@ Import Kosui's theme after Tailwind in your app's CSS. It adds the Material 3 co
 <Button variant="filled">Save</Button>
 ```
 
-Override the `--md-sys-color-*` variables to use your own palette, and add the `dark` class to `<html>` for the dark one.
+Override the `--md-sys-color-*` variables to use your own palette, and add the `dark` class to `<html>` for the dark one. The theme generator at https://kosui.kosolabs.com/theme-generator makes both palettes from one color.
 
 ## Design Language
 
@@ -118,8 +118,8 @@ A size is the height of a row. Controls like Button and Fab fill the row, and sm
 | `variant` | elevated, filled, tonal, outlined, plain, text | Alert, Avatar, Badge, Button, Chip, Fab, Skeleton, Surface. Input and Textarea take outlined, filled and plain. |
 | `color` | primary, secondary, tertiary, error, plain, inherit | Alert, Avatar, Badge, Breadcrumbs, Button, Checkbox, Chip, Circular Progress, Fab, Input, Link, Menu Item, Pagination, Radio Group, Skeleton, Slider, Surface, Switch, Tabs, Textarea, Toggle Group |
 | `shape` | none, xs, sm, md, lg, xl, full | Alert, Avatar, Button, Checkbox, Chip, Dialog, Drawer, Fab, Floating Toolbar, Input, Menu, Modal, Nav Item, Pagination, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group |
-| `size` | xs, sm, md, lg, xl | Avatar, Button, Checkbox, Chip, Circular Progress, Disclosure, Fab, Input, Nav Item, Pagination, Radio Group, Slider, Switch, Tabs, Textarea, Toggle Group |
-| `orientation` | horizontal, vertical | Floating Toolbar, Toggle Group. Floating Toolbar also takes auto. |
+| `size` | xs, sm, md, lg, xl | Avatar, Button, Checkbox, Chip, Circular Progress, Disclosure, Fab, Input, Nav Item, Pagination, Radio Group, Slider, Switch, Table, Tabs, Textarea, Toggle Group |
+| `orientation` | horizontal, vertical | Floating Toolbar, Navigation Bar, Toggle Group. Floating Toolbar also takes auto. |
 | `underline` | always, hover, none | Link |
 
 ## Button
@@ -1259,6 +1259,127 @@ Options can come from a server. The list opens when results arrive, and Enter su
 
 Autocomplete takes every Input prop, like `variant`, `size`, `shape` and `placeholder`, and passes other attributes and event handlers to the `<input>`.
 
+## Date Picker
+
+> A date or a time, typed or picked from a calendar.
+
+For a date or a time, use an [Input](https://kosui.kosolabs.com/input.md) with `type="date"`, `type="time"` or `type="datetime-local"`. Every browser draws its own picker for these: a calendar on the desktop and the system's wheels or calendar on phones, in the person's language and with their first day of the week. People can type the date too. The field itself has Input's variants, sizes and validation, so it lines up with the rest of a form.
+
+### Examples
+
+#### Form field
+
+The value is a string, like `"2026-12-06"` for a date, `"09:30"` for a time and `"2026-12-06T09:30"` for both, or `""` when empty. `min`, `max` and `required` take the same format and are checked like any native validation. To show a date, split the string into a local `Date` and format it with `toLocaleDateString`; `new Date("2026-12-06")` reads it as midnight in UTC, which is the day before in the Americas.
+
+```svelte
+<script lang="ts">
+  import { Button, Input } from "kosui";
+
+  const id = $props.id();
+  const today = new Date().toLocaleDateString("en-CA");
+  let date = $state("");
+  let booked = $state("Nothing booked yet.");
+
+  function format(value: string) {
+    const [year, month, day] = value.split("-").map(Number);
+    return new Date(year, month - 1, day).toLocaleDateString(undefined, {
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+    });
+  }
+</script>
+
+<form
+  class="flex w-full max-w-sm flex-col gap-1"
+  onsubmit={(event) => {
+    event.preventDefault();
+    booked = `Booked for ${format(date)}.`;
+  }}
+>
+  <label for="{id}-date" class="text-sm font-medium">Delivery date</label>
+  <Input
+    id="{id}-date"
+    type="date"
+    min={today}
+    required
+    aria-describedby="{id}-hint"
+    bind:value={date}
+  />
+  <p id="{id}-hint" class="text-xs text-m3-on-surface-variant">
+    Today or later.
+  </p>
+  <Button type="submit" variant="filled" class="mt-2 self-start">Book</Button>
+  <p class="text-sm" aria-live="polite">{booked}</p>
+</form>
+```
+
+#### Date range
+
+For a range, use two inputs and set the second one's `min` from the first, so people can't pick a check-out before the check-in.
+
+```svelte
+<script lang="ts">
+  import { Input } from "kosui";
+
+  const id = $props.id();
+  const DAY = 24 * 60 * 60 * 1000;
+  let checkIn = $state("");
+  let checkOut = $state("");
+
+  function nextDay(value: string) {
+    const [year, month, day] = value.split("-").map(Number);
+    return new Date(year, month - 1, day + 1).toLocaleDateString("en-CA");
+  }
+
+  const nights = $derived(
+    checkIn && checkOut
+      ? Math.round((Date.parse(checkOut) - Date.parse(checkIn)) / DAY)
+      : 0,
+  );
+</script>
+
+<div class="flex w-full max-w-sm flex-col gap-3">
+  <div class="grid grid-cols-2 gap-3">
+    <div class="flex flex-col gap-1">
+      <label for="{id}-in" class="text-sm font-medium">Check-in</label>
+      <Input id="{id}-in" type="date" bind:value={checkIn} />
+    </div>
+    <div class="flex flex-col gap-1">
+      <label for="{id}-out" class="text-sm font-medium">Check-out</label>
+      <Input
+        id="{id}-out"
+        type="date"
+        min={checkIn ? nextDay(checkIn) : undefined}
+        bind:value={checkOut}
+      />
+    </div>
+  </div>
+  <p class="text-sm" aria-live="polite">
+    {nights > 0
+      ? `${nights} ${nights === 1 ? "night" : "nights"}`
+      : "Choose your dates."}
+  </p>
+</div>
+```
+
+### Accessibility
+
+- A date input is a native `<input>`, so screen readers announce it and each part of the date, and the arrow keys change the part with focus. Name it with a `<label>` or `aria-label`.
+- The calendar is the browser's own, so it follows the person's language, calendar and accessibility settings.
+- Native validation, like `required` and `min`, shows in the error color once someone has edited the field or tried to submit. Say what's allowed in text too, like "Today or later", and connect it with `aria-describedby`.
+
+### API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `type` | `"date" \| "time" \| "datetime-local"` |  | What the input holds: a date, a time of day, or both. |
+| `value` | `string` |  | Bindable. `"YYYY-MM-DD"` for a date, `"HH:MM"` for a time, `"YYYY-MM-DDTHH:MM"` for both, or `""` when empty. |
+| `min, max` | `string` |  | The earliest and latest values allowed, in the same format as `value`. |
+| `step` | `number` |  | For times, the step in seconds, like `900` for quarter hours. For dates, in days. |
+
+These are Input's props for dates and times. Every other Input prop works too, like `variant`, `size` and `required`; see [Input](https://kosui.kosolabs.com/input.md).
+
 ## Slider
 
 > A number from a range, picked by dragging.
@@ -1786,6 +1907,85 @@ For news that shouldn't interrupt, like a confirmation, use `role="status"`: scr
 | `children` | `Snippet` |  | The message. |
 
 Every other attribute, event handler and attachment passes through to the alert's `<div>`.
+
+## Toast
+
+> A brief message about something that just happened.
+
+A toast is a brief message at the bottom of the screen about something that just happened, like "Message archived". It's Material 3's snackbar. It can offer one action, like Undo, and goes away on its own. It doesn't take focus or block the page, so people can keep working. Put `<ToastProvider>` around your app once, in the root `+layout.svelte`, and call `getToasts().show()` from anywhere inside it.
+
+### Examples
+
+#### Undo
+
+`show` returns a promise that resolves with `true` if someone chose the action, and `false` if the toast timed out or was dismissed. Do the work right away and undo it if asked, rather than waiting for the toast to go.
+
+```svelte
+<script lang="ts">
+  import { Button, getToasts, List, ListItem } from "kosui";
+  import { Trash2 } from "@lucide/svelte";
+
+  const toasts = getToasts();
+  let files = $state(["Budget.xlsx", "Roadmap.pdf", "Team photo.jpg"]);
+
+  async function remove(file: string) {
+    const index = files.indexOf(file);
+    files = files.filter((other) => other !== file);
+    const undone = await toasts.show({
+      message: `Deleted ${file}`,
+      action: "Undo",
+    });
+    if (undone) files = files.toSpliced(index, 0, file);
+  }
+</script>
+
+<List aria-label="Files" class="w-full max-w-sm">
+  {#each files as file (file)}
+    <ListItem>
+      {file}
+      {#snippet trailing()}
+        <Button
+          variant="plain"
+          icon={Trash2}
+          aria-label="Delete {file}"
+          onclick={() => remove(file)}
+        />
+      {/snippet}
+    </ListItem>
+  {:else}
+    <li class="px-4 py-2 text-sm text-m3-on-surface-variant">No files.</li>
+  {/each}
+</List>
+```
+
+### Accessibility
+
+- The message is announced by a `role="status"` live region that's always on the page, so screen readers read it when it changes without moving focus. The action and dismiss buttons aren't part of the announcement.
+- Toasts appear in a region named "Notifications", so screen reader users can find one to act on it.
+- The timer pauses while the pointer is over the toast or focus is inside it, so people have time to read it and reach its action. Escape dismisses it while it has focus.
+- Toasts show one at a time; more wait their turn.
+- Don't put anything only in a toast that people need later. Anything with an action should also be possible some other way, since a toast can time out before someone reaches it.
+- With reduced motion, toasts appear and disappear without sliding.
+
+### API
+
+#### ToastProvider
+
+Shows the toasts for everything inside it. Put it around your app once.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `Snippet` |  | Your app. |
+
+#### getToasts().show(options)
+
+Shows a toast, after any already showing or waiting. Returns `Promise<boolean>`: `true` if someone chose the action.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `message` | `string` |  | What happened, in a short sentence. |
+| `action` | `string` |  | The label of a button, like "Undo" or "Retry". |
+| `duration` | `number` | `5000` | How long the toast shows, in milliseconds, not counting while the pointer or focus is on it. `Infinity` keeps it until it's dismissed. |
 
 ## Badge
 
@@ -3073,6 +3273,113 @@ Say when a link opens a new tab, with an icon for sighted people and hidden text
 
 Every other `<a>` attribute, like `target`, `rel` or `download`, and every event handler and attachment passes through to the element.
 
+## Navigation Bar
+
+> An app's top destinations, along the bottom or down the side.
+
+A navigation bar switches between an app's top destinations, three to five of them, each with an icon and a short label. It's Material 3's navigation bar along the bottom of small screens, and its navigation rail down the side of larger ones: set `orientation` to `"vertical"` for a rail. The current destination's icon sits in a filled indicator. For more destinations, or ones in groups, use a [Drawer](https://kosui.kosolabs.com/drawer.md) with [Nav Items](https://kosui.kosolabs.com/nav-item.md).
+
+### Examples
+
+#### Responsive
+
+Switch between a bar and a rail with the screen's width, here with Svelte's `MediaQuery`. The bar goes below the content and the rail beside it. A rail can hold an action above its destinations, like a compose button. Make this window narrower to see the bar.
+
+```svelte
+<script lang="ts">
+  import { Button, NavBar, NavBarItem } from "kosui";
+  import { Calendar, House, Inbox, Pencil, Settings } from "@lucide/svelte";
+  import { MediaQuery } from "svelte/reactivity";
+
+  const DESTINATIONS = [
+    { name: "Home", icon: House },
+    { name: "Inbox", icon: Inbox },
+    { name: "Calendar", icon: Calendar },
+    { name: "Settings", icon: Settings },
+  ];
+
+  const wide = new MediaQuery("(min-width: 48rem)");
+  let current = $state("Inbox");
+</script>
+
+<div
+  class={[
+    "flex h-104 w-full max-w-xl overflow-hidden rounded-md border",
+    wide.current ? "flex-row" : "flex-col-reverse",
+  ]}
+>
+  <NavBar
+    orientation={wide.current ? "vertical" : "horizontal"}
+    aria-label="Mail"
+  >
+    {#if wide.current}
+      <Button
+        variant="tonal"
+        size="lg"
+        shape="lg"
+        icon={Pencil}
+        aria-label="Compose"
+        class="mb-4"
+      />
+    {/if}
+    {#each DESTINATIONS as destination (destination.name)}
+      <NavBarItem
+        href="#{destination.name.toLowerCase()}"
+        icon={destination.icon}
+        current={current === destination.name}
+        onclick={(event) => {
+          event.preventDefault();
+          current = destination.name;
+        }}
+      >
+        {destination.name}
+      </NavBarItem>
+    {/each}
+  </NavBar>
+  <p
+    class="flex grow items-center justify-center p-4 text-sm"
+    aria-live="polite"
+  >
+    {current}
+  </p>
+</div>
+```
+
+### Accessibility
+
+- NavBar renders a `<nav>`, a navigation landmark. Name it with `aria-label`, like "Main".
+- Each `NavBarItem` is a link. The current one gets `aria-current="page"`, which screen readers announce, as well as the filled indicator.
+- The label names the link and the icon is decorative, so keep labels short rather than hiding them.
+- A badge's text is part of the link's name, read before the label. For a count, add visually hidden words with a snippet, like `3<span class="sr-only"> unread</span>`.
+- The bar along the bottom pads itself above the home indicator on phones that have one.
+
+### API
+
+#### NavBar
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `Snippet` |  | The bar's `NavBarItem`s. A rail can hold other content above them, like a button. |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | A bar whose destinations share its width, or a rail that stacks them. |
+| `el` | `HTMLElement` |  | Bindable. The `<nav>`. |
+| `class` | `ClassValue` |  | Classes for the `<nav>`. Your classes override the bar's. |
+
+Every other attribute, event handler and attachment passes through to the `<nav>`.
+
+#### NavBarItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `href` | `string` |  | Where the item links. |
+| `icon` | `LucideIcon` |  | The destination's icon, above its label. |
+| `children` | `Snippet` |  | The label, a word or two. |
+| `current` | `boolean` | `false` | Whether the item is the current page. In SvelteKit, compare href with page.url.pathname. |
+| `badge` | `string \| Snippet` |  | A [Badge](https://kosui.kosolabs.com/badge.md) on the icon, like a count. |
+| `el` | `HTMLElement` |  | Bindable. The `<a>`. |
+| `class` | `ClassValue` |  | Classes for the `<a>`. Your classes override the item's. |
+
+Every other attribute, event handler and attachment passes through to the `<a>`.
+
 ## Nav Item
 
 > Links in a sidebar or drawer, with the current page.
@@ -3188,6 +3495,119 @@ Other attributes pass through to the `<a>`.
 | `label` | `string` |  | The group's label. |
 | `el` | `HTMLElement` |  | Bindable. The group's `<div>`. |
 | `children` | `Snippet` |  | The group's nav items. |
+
+## Top App Bar
+
+> A screen's title, navigation and actions, at the top.
+
+A top app bar heads a screen with its title, a navigation button before it, like back or a menu, and actions after it. It's Material 3's small top app bar: it sits on the page's surface and rises to a container color as content scrolls under it, so people can tell where the page starts. It sticks to the top of the element that scrolls, and needs no JavaScript to notice the scroll.
+
+### Examples
+
+#### Actions in a menu
+
+Keep two or three actions in the bar and put the rest in a [Menu](https://kosui.kosolabs.com/menus.md). A long title truncates with `truncate` on the heading, so the actions stay put.
+
+```svelte
+<script lang="ts">
+  import { Button, Menu, MenuItem, TopAppBar } from "kosui";
+  import { ArrowLeft, EllipsisVertical, SquarePen } from "@lucide/svelte";
+
+  let last = $state("No action yet");
+</script>
+
+<div class="flex w-full max-w-sm flex-col items-center gap-3">
+  <div class="w-full rounded-md border">
+    <TopAppBar>
+      {#snippet leading()}
+        <Button
+          href="#top-app-bar"
+          variant="plain"
+          icon={ArrowLeft}
+          aria-label="All pieces"
+        />
+      {/snippet}
+      <h1 class="truncate">Variations on a Theme by Paganini</h1>
+      {#snippet trailing()}
+        <Button
+          variant="plain"
+          icon={SquarePen}
+          aria-label="Edit"
+          onclick={() => (last = "Editing")}
+        />
+        <Menu placement="bottom-end">
+          {#snippet trigger(props)}
+            <Button
+              {...props}
+              variant="plain"
+              icon={EllipsisVertical}
+              aria-label="More actions"
+            />
+          {/snippet}
+          <MenuItem onSelect={() => (last = "Shared")}>Share</MenuItem>
+          <MenuItem onSelect={() => (last = "Printed")}>Print</MenuItem>
+        </Menu>
+      {/snippet}
+    </TopAppBar>
+    <p class="p-4 text-sm">
+      Sergei Rachmaninoff wrote 24 variations on the last of Niccolò Paganini's
+      24 Caprices for solo violin. The eighteenth turns the theme upside down
+      and slows it into a melody that has outlived the rest of the piece.
+    </p>
+  </div>
+  <p class="text-sm" aria-live="polite">{last}</p>
+</div>
+```
+
+#### Beside the scroller
+
+The bar watches the nearest element that scrolls around it. When the bar sits beside the scroller instead, like above an app's scrolling `<main>`, name the scroller's timeline with `scroll-timeline`, share the name from a common ancestor with `timeline-scope`, and point the bar at it with `animation-timeline`.
+
+```svelte
+<script lang="ts">
+  import { Button, TopAppBar } from "kosui";
+  import { Menu } from "@lucide/svelte";
+</script>
+
+<div
+  class="flex h-64 w-full max-w-sm flex-col overflow-hidden rounded-md border [timeline-scope:--content]"
+>
+  <TopAppBar class="[animation-timeline:--content]">
+    {#snippet leading()}
+      <Button variant="plain" icon={Menu} aria-label="Navigation" />
+    {/snippet}
+    Projects
+  </TopAppBar>
+  <div class="overflow-y-auto [scroll-timeline:--content]">
+    <ul class="flex flex-col gap-3 p-4 text-sm">
+      {#each { length: 10 }, index (index)}
+        <li class="rounded-md bg-m3-surface-container-high p-3">
+          Project {index + 1}
+        </li>
+      {/each}
+    </ul>
+  </div>
+</div>
+```
+
+### Accessibility
+
+- TopAppBar renders a `<header>`. Directly in `<body>`, it's the page's `banner` landmark.
+- Put the title in a heading, usually the page's `<h1>`, so screen readers can find it.
+- Icon buttons in the bar need names, with `aria-label` or `tooltip`.
+- The color change follows the scroll position, not time, so it doesn't animate on its own.
+
+### API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `Snippet` |  | The title, usually a heading. |
+| `leading` | `Snippet` |  | Content before the title, usually a back or navigation button. |
+| `trailing` | `Snippet` |  | Content after the title, like action buttons. |
+| `el` | `HTMLElement` |  | Bindable. The `<header>`. |
+| `class` | `ClassValue` |  | Classes for the `<header>`. Your classes override the bar's, like `[animation-timeline:--content]` to follow a named scroller. |
+
+Every other attribute, event handler and attachment passes through to the `<header>`.
 
 ## Breadcrumbs
 
@@ -3613,6 +4033,179 @@ Bind `open` to open or close disclosures from code, like with buttons that expan
 
 Every other attribute, event handler and attachment passes through to the `<details>`, including `name` and `class`.
 
+## List
+
+> Rows of related items, like files or people.
+
+A list shows rows of related items, like files, people or settings. It's Material 3's list: each `ListItem` has a headline, optional supporting text under it, and content before and after, like an icon, an [Avatar](https://kosui.kosolabs.com/avatar.md), a button or a [Switch](https://kosui.kosolabs.com/switch.md). A row with an `href` is a link.
+
+### Examples
+
+#### Links with actions
+
+With `href`, the headline, supporting text and leading content are one link. Trailing content stays outside the link, so it can hold buttons; name each after its row, like "Delete Clair de lune". Draw lines between rows with `divide-y` on the list.
+
+```svelte
+<script lang="ts">
+  import { Button, List, ListItem } from "kosui";
+  import { Pencil, Trash2 } from "@lucide/svelte";
+
+  let pieces = $state([
+    { id: "1", title: "Clair de lune", composer: "Claude Debussy" },
+    { id: "2", title: "Gymnopédie No. 1", composer: "Erik Satie" },
+    { id: "3", title: "Spiegel im Spiegel", composer: "Arvo Pärt" },
+  ]);
+
+  function remove(id: string) {
+    pieces = pieces.filter((piece) => piece.id !== id);
+  }
+</script>
+
+<List
+  aria-label="Pieces"
+  class="w-full max-w-md divide-y overflow-hidden rounded-md border py-0"
+>
+  {#each pieces as piece (piece.id)}
+    <ListItem href="#piece-{piece.id}" supporting={piece.composer}>
+      {piece.title}
+      {#snippet trailing()}
+        <Button
+          variant="plain"
+          icon={Pencil}
+          aria-label="Rename {piece.title}"
+        />
+        <Button
+          variant="plain"
+          icon={Trash2}
+          aria-label="Delete {piece.title}"
+          onclick={() => remove(piece.id)}
+        />
+      {/snippet}
+    </ListItem>
+  {:else}
+    <li class="p-4 text-sm text-m3-on-surface-variant">No pieces left.</li>
+  {/each}
+</List>
+```
+
+#### People
+
+Leading content sits before the text, like an avatar. Trailing content can be text too, like a role.
+
+```svelte
+<script lang="ts">
+  import { Avatar, List, ListItem } from "kosui";
+
+  const PEOPLE = [
+    { name: "Ada Lovelace", email: "ada@example.com", role: "Owner" },
+    { name: "Grace Hopper", email: "grace@example.com", role: "Editor" },
+    { name: "Alan Turing", email: "alan@example.com", role: "Viewer" },
+  ];
+
+  const initials = (name: string) =>
+    name
+      .split(" ")
+      .map((word) => word[0])
+      .join("");
+</script>
+
+<List aria-label="Members" class="w-full max-w-sm">
+  {#each PEOPLE as person (person.email)}
+    <ListItem supporting={person.email}>
+      {#snippet leading()}
+        <Avatar size="md">{initials(person.name)}</Avatar>
+      {/snippet}
+      {person.name}
+      {#snippet trailing()}{person.role}{/snippet}
+    </ListItem>
+  {/each}
+</List>
+```
+
+#### Settings
+
+A control in a row needs a name. Here each switch is named by its row's headline with `aria-labelledby`.
+
+```svelte
+<script lang="ts">
+  import { List, ListItem, Switch } from "kosui";
+  import { Bell, Moon, Wifi } from "@lucide/svelte";
+
+  const id = $props.id();
+  let settings = $state([
+    {
+      key: "wifi",
+      name: "Wi-Fi",
+      detail: "Home network",
+      icon: Wifi,
+      on: true,
+    },
+    {
+      key: "notifications",
+      name: "Notifications",
+      detail: "Sounds and banners",
+      icon: Bell,
+      on: false,
+    },
+    {
+      key: "dark",
+      name: "Dark theme",
+      detail: "After sunset",
+      icon: Moon,
+      on: false,
+    },
+  ]);
+</script>
+
+<List aria-label="Settings" class="w-full max-w-sm divide-y">
+  {#each settings as setting (setting.key)}
+    <ListItem supporting={setting.detail}>
+      {#snippet leading()}<setting.icon />{/snippet}
+      <span id="{id}-{setting.key}">{setting.name}</span>
+      {#snippet trailing()}
+        <Switch
+          bind:checked={setting.on}
+          aria-labelledby="{id}-{setting.key}"
+        />
+      {/snippet}
+    </ListItem>
+  {/each}
+</List>
+```
+
+### Accessibility
+
+- List renders a native `<ul>` with `role="list"`, which Safari otherwise drops from a list without bullets. Screen readers announce how many items it has. Name it with `aria-label` when there's more than one list on the page.
+- Each `ListItem` is an `<li>`. With `href`, its headline, supporting text and leading content are one `<a>`, so the link's name is the headline and supporting text.
+- Trailing content isn't part of the link, so buttons and switches there are reached with Tab after it, and never nested inside it.
+- Icons in leading content are decorative; the headline names the row.
+
+### API
+
+#### List
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `Snippet` |  | The list's `ListItem`s. |
+| `el` | `HTMLElement` |  | Bindable. The `<ul>`. |
+| `class` | `ClassValue` |  | Classes for the list, like `divide-y` for lines between rows. Your classes override the list's. |
+
+Every other attribute, event handler and attachment passes through to the `<ul>`.
+
+#### ListItem
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `Snippet` |  | The headline. |
+| `supporting` | `string \| Snippet` |  | Text under the headline, like a date or an email. |
+| `leading` | `Snippet` |  | Content before the text, like an icon or an avatar. |
+| `trailing` | `Snippet` |  | Content after the text, like a count, a button or a switch. It isn't part of the link. |
+| `href` | `string` |  | Makes the headline, supporting text and leading content a link. |
+| `el` | `HTMLElement` |  | Bindable. The `<li>`. |
+| `class` | `ClassValue` |  | Classes for the `<li>`. Your classes override the item's. |
+
+Every other attribute, event handler and attachment passes through to the `<li>`.
+
 ## Markdown
 
 > Markdown that people write, rendered safely.
@@ -3849,6 +4442,212 @@ For shortcuts that work anywhere in the app, register them as actions with the [
 | `el` | `HTMLElement` |  | Bindable. The outer <kbd>. |
 
 Other attributes are passed to the outer `<kbd>`. Keys inherit the font size, so set `class="text-base"` to make them larger.
+
+## Table
+
+> Rows and columns of data.
+
+A Table is a native `<table>` with Material's data table look: an outline, a line between rows, and a highlight on the row under the pointer. Write the rows yourself with `<thead>`, `<tbody>`, `<tr>`, `<th>` and `<td>`, so a table can hold anything a cell can.
+
+### Examples
+
+#### Numbers
+
+Line numbers up on the right with `text-end` and `tabular-nums` on their cells and headers; a cell's own classes win over the table's. A `<caption>` names the table. Make the first cell of each row a `<th scope="row">` so screen readers read it with every cell in the row.
+
+```svelte
+<script lang="ts">
+  import { Table } from "kosui";
+
+  const INVOICE = [
+    { item: "Design review", hours: 6, rate: 120 },
+    { item: "Implementation", hours: 32.5, rate: 110 },
+    { item: "Testing", hours: 12, rate: 95 },
+  ];
+
+  const money = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  });
+  const total = INVOICE.reduce((sum, line) => sum + line.hours * line.rate, 0);
+</script>
+
+<Table>
+  <caption>Invoice 1042</caption>
+  <thead>
+    <tr>
+      <th scope="col">Item</th>
+      <th scope="col" class="text-end">Hours</th>
+      <th scope="col" class="text-end">Amount</th>
+    </tr>
+  </thead>
+  <tbody>
+    {#each INVOICE as line (line.item)}
+      <tr>
+        <th scope="row" class="font-normal">{line.item}</th>
+        <td class="text-end tabular-nums">{line.hours}</td>
+        <td class="text-end tabular-nums">
+          {money.format(line.hours * line.rate)}
+        </td>
+      </tr>
+    {/each}
+  </tbody>
+  <tfoot>
+    <tr>
+      <th scope="row" colspan="2">Total</th>
+      <td class="text-end font-medium tabular-nums">{money.format(total)}</td>
+    </tr>
+  </tfoot>
+</Table>
+```
+
+#### Sorting
+
+Table doesn't sort; your app does, so it can sort however its data needs. Put a button in each header that sorts, and set `aria-sort` on the header of the sorted column, so screen readers announce the order.
+
+```svelte
+<script lang="ts">
+  import { Table } from "kosui";
+  import { ArrowDown, ArrowUp } from "@lucide/svelte";
+
+  type Column = "name" | "population";
+
+  const CITIES = [
+    { name: "Lagos", population: 15_388_000 },
+    { name: "Osaka", population: 19_013_000 },
+    { name: "Lima", population: 11_204_000 },
+    { name: "Cairo", population: 22_183_000 },
+  ];
+  const COLUMNS: { key: Column; label: string; numeric?: boolean }[] = [
+    { key: "name", label: "City" },
+    { key: "population", label: "Population", numeric: true },
+  ];
+
+  let sort = $state({ by: "name" as Column, ascending: true });
+
+  const sorted = $derived(
+    CITIES.toSorted((a, b) => {
+      const order =
+        sort.by === "name"
+          ? a.name.localeCompare(b.name)
+          : a.population - b.population;
+      return sort.ascending ? order : -order;
+    }),
+  );
+
+  function sortBy(by: Column) {
+    sort = { by, ascending: sort.by === by ? !sort.ascending : true };
+  }
+</script>
+
+<Table>
+  <caption>Largest cities</caption>
+  <thead>
+    <tr>
+      {#each COLUMNS as column (column.key)}
+        {@const Arrow = sort.ascending ? ArrowUp : ArrowDown}
+        <th
+          scope="col"
+          aria-sort={sort.by === column.key
+            ? sort.ascending
+              ? "ascending"
+              : "descending"
+            : undefined}
+          class={column.numeric ? "text-end" : undefined}
+        >
+          <button
+            type="button"
+            class="inline-flex items-center gap-1 rounded-sm focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-m3-secondary"
+            onclick={() => sortBy(column.key)}
+          >
+            {column.label}
+            <Arrow
+              size={16}
+              class={sort.by === column.key ? undefined : "invisible"}
+            />
+          </button>
+        </th>
+      {/each}
+    </tr>
+  </thead>
+  <tbody>
+    {#each sorted as city (city.name)}
+      <tr>
+        <td>{city.name}</td>
+        <td class="text-end tabular-nums">
+          {city.population.toLocaleString("en-US")}
+        </td>
+      </tr>
+    {/each}
+  </tbody>
+</Table>
+```
+
+#### Wide tables
+
+A table is as wide as its content. For one that may not fit, wrap it in an element with `overflow-x-auto`. Give the wrapper `role="region"`, a name and `tabindex="0"`, so people can scroll it with the keyboard.
+
+```svelte
+<script lang="ts">
+  import { Table } from "kosui";
+
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+  const TEAMS = [
+    { name: "Design", visits: [412, 380, 455, 501, 476, 530] },
+    { name: "Engineering", visits: [1290, 1344, 1402, 1388, 1475, 1520] },
+    { name: "Support", visits: [860, 902, 877, 940, 1012, 990] },
+  ];
+</script>
+
+<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+<div
+  role="region"
+  aria-label="Visits by month"
+  tabindex="0"
+  class="max-w-full overflow-x-auto rounded-sm focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-m3-secondary"
+>
+  <Table size="md" class="whitespace-nowrap">
+    <thead>
+      <tr>
+        <th scope="col">Team</th>
+        {#each MONTHS as month (month)}
+          <th scope="col" class="text-end">{month} visits</th>
+        {/each}
+      </tr>
+    </thead>
+    <tbody>
+      {#each TEAMS as team (team.name)}
+        <tr>
+          <th scope="row" class="font-normal">{team.name}</th>
+          {#each team.visits as visits, index (index)}
+            <td class="text-end tabular-nums">
+              {visits.toLocaleString("en-US")}
+            </td>
+          {/each}
+        </tr>
+      {/each}
+    </tbody>
+  </Table>
+</div>
+```
+
+### Accessibility
+
+- Table renders a native `<table>`, so screen readers announce its rows and columns and let people move between cells.
+- Name a table with a `<caption>`, or with `aria-label` when a visible heading is enough.
+- Use `<th>` for headers, with `scope="col"` or `scope="row"`, so each cell is read with its headers.
+- Don't use a table for layout; it tells screen readers the content is data.
+
+### API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `Snippet` |  | The table's content: a `<caption>`, `<thead>`, `<tbody>` and `<tfoot>` with their rows. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The height of a row: 28, 36, 44, 52 or 60 pixels. Rows grow to fit what's in them. |
+| `el` | `HTMLElement` |  | Bindable. The `<table>`. |
+| `class` | `ClassValue` |  | Classes for the table. Your classes override the table's. |
+
+Every other attribute, event handler and attachment passes through to the `<table>`.
 
 ## Surface
 
