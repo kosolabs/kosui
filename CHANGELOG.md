@@ -1,5 +1,12 @@
 # kosui
 
+## [0.11.0](https://github.com/kosolabs/kosui/compare/v0.10.1...v0.11.0) (2026-12-08)
+
+
+### Features
+
+* Reorder List rows by dragging a handle ([#305](https://github.com/kosolabs/kosui/issues/305)) ([b7ebc24](https://github.com/kosolabs/kosui/commit/b7ebc24d2e954eef2cb7758dc99e75287feaf130))
+
 ## [0.10.1](https://github.com/kosolabs/kosui/compare/v0.10.0...v0.10.1) (2026-12-08)
 
 
