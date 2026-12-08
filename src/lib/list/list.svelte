@@ -1,4 +1,5 @@
 <script module lang="ts">
+  import { mergeProps } from "#lib/merge-props.js";
   import { cn, type ClassName, type ElementRef } from "#lib/utils.js";
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
@@ -35,12 +36,14 @@
 <ul
   bind:this={el}
   role="list"
-  class={cn(
-    "flex flex-col py-2 text-m3-on-surface",
-    reorder.dragging && "select-none",
-    className,
-  )}
-  {...restProps}
+  class={cn("flex flex-col py-2 text-m3-on-surface", className)}
+  {...mergeProps(restProps, {
+    ondragenter: (event: DragEvent & { currentTarget: HTMLElement }) =>
+      reorder.over(event),
+    ondragover: (event: DragEvent & { currentTarget: HTMLElement }) =>
+      reorder.over(event),
+    ondrop: (event: DragEvent) => reorder.drop(event),
+  })}
 >
   {@render children()}
 </ul>

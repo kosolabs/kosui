@@ -140,13 +140,6 @@ test.describe("List Component Tests", () => {
       ]);
     });
 
-    test("the handle takes touches for itself, so a drag doesn't scroll", async ({
-      page,
-    }) => {
-      const list = await openColumns(page);
-      await expect(handle(list, "Name")).toHaveCSS("touch-action", "none");
-    });
-
     test("arrow keys move the focused row and announce where it went", async ({
       page,
     }) => {
