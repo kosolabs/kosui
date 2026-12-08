@@ -43,6 +43,12 @@ jobs:
       - run: pnpm test:e2e --project=${{ matrix.browser }}
         env:
           E2E_ISOLATE: 1
+      - name: Upload traces of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: traces-${{ matrix.browser }}-attempt-${{ github.run_attempt }}
+          path: test-results/
 
   e2e:
     if: always()
