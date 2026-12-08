@@ -42,8 +42,9 @@
               <Button {...props} variant="tonal">Options</Button>
             {/snippet}
             <MenuItem onSelect={() => (last = "Renamed")}>Rename</MenuItem>
-            <MenuItem onSelect={() => (last = "Duplicated")}>Duplicate</MenuItem
-            >
+            <MenuItem onSelect={() => (last = "Duplicated")}>
+              Duplicate
+            </MenuItem>
             <MenuDivider />
             <MenuItem
               checked={starred}
