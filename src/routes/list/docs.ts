@@ -1,14 +1,16 @@
 import type { ComponentDocs } from "#ui";
+import ColumnsExample from "./examples/columns.svelte";
 import LinksWithActionsExample from "./examples/links-with-actions.svelte";
 import PeopleExample from "./examples/people.svelte";
 import SettingsExample from "./examples/settings.svelte";
+import columnsSource from "./examples/columns.svelte?raw";
 import linksWithActionsSource from "./examples/links-with-actions.svelte?raw";
 import peopleSource from "./examples/people.svelte?raw";
 import settingsSource from "./examples/settings.svelte?raw";
 
 export const docs: ComponentDocs = {
   intro:
-    "A list shows rows of related items, like files, people or settings. It's Material 3's list: each `ListItem` has a headline, optional supporting text under it, and content before and after, like an icon, an [Avatar](/avatar), a button or a [Switch](/switch). A row with an `href` is a link.",
+    "A list shows rows of related items, like files, people or settings. It's Material 3's list: each `ListItem` has a headline, optional supporting text under it, and content before and after, like an icon, an [Avatar](/avatar), a button or a [Switch](/switch). A row with an `href` is a link, and a `reorderable` row can be dragged into a new place.",
   examples: [
     {
       title: "Links with actions",
@@ -31,12 +33,21 @@ export const docs: ComponentDocs = {
       source: settingsSource,
       component: SettingsExample,
     },
+    {
+      title: "Choosing and ordering",
+      description:
+        'A `reorderable` row has a handle at its end, or at its start with `handle="leading"` on the list. Drag it with a finger, a pen or a mouse, or focus it and press the up and down arrows. The list calls `onReorder` with the row\'s index before and after the move, and you move the item in your array. Render the rows with a keyed `{#each}`, so each row keeps its handle focused as it moves. Here only the shown columns can be moved, and the list sits in a [Popover](/popover), which stays open while you drag.',
+      source: columnsSource,
+      component: ColumnsExample,
+    },
   ],
   accessibility: [
     'List renders a native `<ul>` with `role="list"`, which Safari otherwise drops from a list without bullets. Screen readers announce how many items it has. Name it with `aria-label` when there\'s more than one list on the page.',
     "Each `ListItem` is an `<li>`. With `href`, its headline, supporting text and leading content are one `<a>`, so the link's name is the headline and supporting text.",
     "Trailing content isn't part of the link, so buttons and switches there are reached with Tab after it, and never nested inside it.",
     "Icons in leading content are decorative; the headline names the row.",
+    'A `reorderable` row\'s handle is a button named "Move" and the row\'s headline, like "Move Size". It comes first or last in the row\'s tab order, depending on the list\'s `handle`. The up and down arrows move the row one place, and the list announces where it went, like "Size moved to position 1 of 5".',
+    "Dragging the handle doesn't scroll the page or select text, so it works with touch and Apple Pencil as well as a mouse.",
   ],
   api: [
     {
@@ -48,6 +59,12 @@ export const docs: ComponentDocs = {
           description: "The list's `ListItem`s.",
         },
         {
+          name: "onReorder",
+          type: "(from: number, to: number) => void",
+          description:
+            "Called when a `reorderable` row is dragged or moved with the arrow keys. `from` and `to` are the row's index among the list's rows before and after the move: move the item with `items.splice(to, 0, ...items.splice(from, 1))`.",
+        },
+        {
           name: "el",
           type: "HTMLElement",
           description: "Bindable. The `<ul>`.",
@@ -57,6 +74,13 @@ export const docs: ComponentDocs = {
           type: "ClassValue",
           description:
             "Classes for the list, like `divide-y` for lines between rows. Your classes override the list's.",
+        },
+        {
+          name: "handle",
+          type: `"leading" | "trailing"`,
+          default: `"trailing"`,
+          description:
+            "Which end of a `reorderable` row its handle sits at: before the leading content, or after the trailing content. A leading handle sits outside a row's link, like trailing content.",
         },
       ],
       note: "Every other attribute, event handler and attachment passes through to the `<ul>`.",
@@ -90,6 +114,13 @@ export const docs: ComponentDocs = {
           type: "string",
           description:
             "Makes the headline, supporting text and leading content a link.",
+        },
+        {
+          name: "reorderable",
+          type: "boolean",
+          default: "false",
+          description:
+            "Adds a handle at the end of the row the list's `handle` picks, which moves the row by dragging or with the up and down arrows. The list's `onReorder` does the move.",
         },
         {
           name: "el",
