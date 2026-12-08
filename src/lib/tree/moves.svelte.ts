@@ -24,6 +24,8 @@ export type TreeMovesProps<T> = TreeAccessors<T> & {
   canDrop?: (move: TreeMove<T>) => boolean;
   /** The tree's rows, in order. */
   elements: () => HTMLElement[];
+  /** A row element's name, for announcements and the drag's text. */
+  label: (element: HTMLElement) => string;
   /** The level whose content starts at or before a client x. */
   levelAt: (x: number) => number;
   setExpanded: (keys: string[]) => void;
@@ -65,11 +67,11 @@ export class TreeMoves<T> {
     return !!drag?.lifted && !drag.copy && drag.row.key === row.key;
   }
 
-  start(event: DragEvent, row: TreeRow<T>, name: string) {
+  start(event: DragEvent, row: TreeRow<T>) {
     const transfer = event.dataTransfer;
     if (!transfer || !this.enabled) return;
     const { onCopy, getChildren } = this.#props();
-    transfer.setData("text/plain", name);
+    transfer.setData("text/plain", this.#name(row));
     transfer.effectAllowed = onCopy ? "copyMove" : "move";
     this.#drag = {
       row,
@@ -216,9 +218,9 @@ export class TreeMoves<T> {
   }
 
   #name(row: TreeRow<T>) {
-    const { rows, elements } = this.#props();
-    const index = rows.findIndex((r) => r.key === row.key);
-    return elements()[index]?.textContent?.trim() ?? "";
+    const { rows, elements, label } = this.#props();
+    const element = elements()[rows.findIndex((r) => r.key === row.key)];
+    return element ? label(element) : "";
   }
 }
 

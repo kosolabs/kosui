@@ -2,17 +2,17 @@
   import type { Size, SizeProp } from "#lib/base.js";
   import { mergeProps } from "#lib/merge-props.js";
   import { cn, type ClassName, type ElementRef } from "#lib/utils.js";
-  import { ChevronRight } from "@lucide/svelte";
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
-  import { TreeMoves, type OnTreeMove } from "./moves.svelte.js";
+  import type { OnTreeMove } from "./moves.svelte.js";
+  import type { TreeAccessors, TreeMove } from "./rows.js";
   import {
-    flatten,
-    navigate,
-    type TreeAccessors,
-    type TreeMove,
-    type TreeRow,
-  } from "./rows.js";
+    DROP_INTO,
+    DROP_LINE,
+    DROP_LINE_SIDES,
+    TreeState,
+  } from "./state.svelte.js";
+  import Toggle from "./toggle.svelte";
 
   export type TreeProps<T> = TreeAccessors<T> & {
     items: readonly T[];
@@ -58,20 +58,16 @@
     ...restProps
   }: TreeProps<T> = $props();
 
-  const rows = $derived(flatten(items, { getId, getChildren }, expanded));
-  let current: string | undefined = $state();
-  const tabbable = $derived(rows.find((row) => row.key === current) ?? rows[0]);
-
-  const moves = new TreeMoves(() => ({
+  const tree = new TreeState(() => ({
     items,
     getId,
     getChildren,
-    rows,
     expanded,
     onMove,
     onCopy,
     canDrop,
     elements: () => [...(el?.children ?? [])] as HTMLElement[],
+    label: (element) => element.textContent?.trim() ?? "",
     levelAt: (x) => {
       const rem = parseFloat(
         getComputedStyle(document.documentElement).fontSize,
@@ -80,44 +76,8 @@
       return Math.floor((x - start) / (INDENT_REM * rem)) + 1;
     },
     setExpanded: (keys) => (expanded = new Set(keys)),
-    focus,
   }));
-
-  function setExpanded(row: TreeRow<T>, open: boolean) {
-    const others = [...expanded].filter((key) => key !== row.key);
-    expanded = new Set(open ? [...others, row.key] : others);
-  }
-
-  function focus(key: string) {
-    const index = rows.findIndex((row) => row.key === key);
-    (el?.children[index] as HTMLElement | undefined)?.focus();
-  }
-
-  function dropsInto(index: number) {
-    const target = moves.target;
-    return !!target && "into" in target && target.into === index;
-  }
-
-  function dropLine(index: number) {
-    const target = moves.target;
-    if (!target || "into" in target) return undefined;
-    const start = indent(target.level);
-    if (target.gap === index) return { side: "before", start };
-    const last = index === rows.length - 1;
-    if (last && target.gap === rows.length) return { side: "after", start };
-  }
-
-  function onkeydown(event: KeyboardEvent, row: TreeRow<T>) {
-    if (moves.keydown(event, row)) return;
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
-      return;
-    }
-    const to = navigate(rows, row, event.key);
-    if (!to) return;
-    event.preventDefault();
-    if ("expand" in to) setExpanded(row, to.expand);
-    else focus(to.focus.key);
-  }
+  const moves = tree.moves;
 </script>
 
 <!-- Rows are flat, with aria-level, as a treegrid's table rows must be -->
@@ -133,54 +93,33 @@
     ondrop: (event: DragEvent) => moves.drop(event),
   })}
 >
-  {#each rows as row, index (row.key)}
-    {@const line = dropLine(index)}
+  {#each tree.rows as row, index (row.key)}
+    {@const line = tree.dropLine(index)}
     <li
       role="treeitem"
       aria-level={row.level}
       aria-setsize={row.siblings}
       aria-posinset={row.index + 1}
       aria-expanded={row.children.length ? row.expanded : undefined}
-      aria-selected={row.key === current}
-      tabindex={row === tabbable ? 0 : -1}
+      aria-selected={row.key === tree.current}
+      tabindex={row === tree.tabbable ? 0 : -1}
       draggable={moves.enabled ? "true" : undefined}
       class={cn(
         "relative flex shrink-0 cursor-default items-center gap-1 rounded-sm pe-3 hover:bg-m3-on-surface/8 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-m3-secondary aria-selected:bg-m3-secondary-container aria-selected:text-m3-on-secondary-container",
         SIZES[size],
         moves.isMoving(row) && "opacity-50",
-        dropsInto(index) && "outline-2 -outline-offset-2 outline-m3-primary",
-        line &&
-          "before:pointer-events-none before:absolute before:start-(--drop-start) before:end-0 before:h-0.5 before:rounded-full before:bg-m3-primary",
-        line?.side === "before" ? "before:-top-px" : "before:-bottom-px",
+        tree.dropsInto(index) && DROP_INTO,
+        line && [DROP_LINE, DROP_LINE_SIDES[line.side], "before:end-0"],
       )}
       style:padding-inline-start={indent(row.level)}
-      style:--drop-start={line?.start}
-      onfocus={() => (current = row.key)}
-      onkeydown={(event) => onkeydown(event, row)}
-      ondragstart={(event) =>
-        moves.start(event, row, event.currentTarget.textContent?.trim() ?? "")}
+      style:--drop-start={line && indent(line.level)}
+      onfocus={() => (tree.current = row.key)}
+      onkeydown={(event) => tree.keydown(event, row)}
+      onclick={(event) => tree.click(event, row)}
+      ondragstart={(event) => moves.start(event, row)}
       ondragend={() => moves.end()}
-      onclick={(event) => {
-        if ((event.target as Element).closest("[data-toggle]")) {
-          setExpanded(row, !row.expanded);
-        }
-      }}
     >
-      <span
-        data-toggle={row.children.length ? "" : undefined}
-        class={cn(
-          "flex size-6 shrink-0 items-center justify-center text-m3-on-surface-variant",
-          !row.children.length && "invisible",
-        )}
-      >
-        <ChevronRight
-          size={18}
-          class={cn(
-            "transition-transform motion-reduce:transition-none",
-            row.expanded && "rotate-90",
-          )}
-        />
-      </span>
+      <Toggle open={row.expanded} leaf={!row.children.length} />
       {@render itemSnippet(row.item)}
     </li>
   {/each}

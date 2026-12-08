@@ -20,6 +20,7 @@ import {
   List,
   ListFilter,
   ListTree,
+  FolderTree,
   Loader,
   MessageCircleQuestionMark,
   MessageSquare,
@@ -329,6 +330,12 @@ export const CATEGORIES: NavCategory[] = [
         description:
           "Items inside other items, like folders, opened and closed.",
         icon: ListTree,
+      },
+      {
+        name: "Tree Grid",
+        href: resolve("/tree-grid"),
+        description: "A tree with columns, whose rows open and close.",
+        icon: FolderTree,
       },
       {
         name: "Surface",
