@@ -4296,7 +4296,7 @@ A `reorderable` row has a handle at its end, or at its start with `handle="leadi
 - Trailing content isn't part of the link, so buttons and switches there are reached with Tab after it, and never nested inside it.
 - Icons in leading content are decorative; the headline names the row.
 - A `reorderable` row's handle is a button named "Move" and the row's headline, like "Move Size". It comes first or last in the row's tab order, depending on the list's `handle`. The up and down arrows move the row one place, and the list announces where it went, like "Size moved to position 1 of 5".
-- Dragging the handle doesn't scroll the page or select text, so it works with touch and Apple Pencil as well as a mouse.
+- Dragging uses the browser's own drag and drop, so it works with a mouse, a finger or Apple Pencil. On a touchscreen, press and hold the handle to pick the row up.
 
 ### API
 
@@ -4767,6 +4767,138 @@ A table is as wide as its content. For one that may not fit, wrap it in an eleme
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The height of a row: 28, 36, 44, 52 or 60 pixels. Rows grow to fit what's in them. |
 | `el` | `HTMLElement` |  | Bindable. The `<table>`. |
 | `class` | `ClassValue` |  | Classes for the table. Your classes override the table's. |
+
+Every other attribute, event handler and attachment passes through to the `<table>`.
+
+## Tree
+
+> Items inside other items, like folders, opened and closed.
+
+A tree shows items inside other items, like folders or tasks, and lets people open and close each one. Give it the top-level `items`, and `getId` and `getChildren` to find each item's id and children, and render each item with the `item` snippet. Rows with children have a chevron that opens and closes them.
+
+### Moving rows
+
+With `onMove`, rows can be dragged, or moved with Alt and the arrow keys. Drop a row on the middle of another to put it inside, or between two rows to put it there; how far left or right you drag picks the level. Hovering over a closed row opens it. The tree calls `onMove` with the item, where it was and where it goes, and you make the move in your data: `to.index` is where the item ends up among `to.parent`'s children, and a `parent` of `undefined` is the top level. Rows can't be dropped inside themselves or next to a sibling with the same id, and `canDrop` can refuse other moves, like putting files inside files in the playground.
+
+### Examples
+
+#### Items with more than one parent
+
+An item can appear in more than one place, like a task two milestones depend on. Each place is its own row, which opens and closes on its own. A row's key is the ids on its path joined with `/`, like `launch/docs`, and `bind:expanded` holds the keys of the open rows, so you can save them or open rows yourself. With `onCopy`, holding Alt (Option on a Mac) while you drop adds the item in a second place instead of moving it, and the tree calls `onCopy` instead of `onMove`. Rows can't be dropped anywhere that would make an item its own descendant.
+
+```svelte
+<script lang="ts">
+  import { Tree, type TreeMove } from "kosui";
+
+  type Task = { id: string; name: string; children: string[] };
+
+  const tasks: Record<string, Task> = $state({
+    beta: { id: "beta", name: "Beta", children: ["docs", "invites"] },
+    launch: { id: "launch", name: "Launch", children: ["docs", "post"] },
+    docs: { id: "docs", name: "Write the docs", children: ["api", "guide"] },
+    invites: { id: "invites", name: "Send invites", children: [] },
+    post: { id: "post", name: "Publish the blog post", children: [] },
+    api: { id: "api", name: "API reference", children: [] },
+    guide: { id: "guide", name: "Getting started guide", children: [] },
+  });
+  const milestones = $state(["beta", "launch"]);
+
+  let expanded: ReadonlySet<string> = $state(new Set(["beta", "launch"]));
+
+  const childrenOf = (task: Task | undefined) =>
+    task ? task.children : milestones;
+
+  function move({ item, from, to }: TreeMove<Task>) {
+    childrenOf(from.parent).splice(from.index, 1);
+    childrenOf(to.parent).splice(to.index, 0, item.id);
+  }
+
+  function copy({ item, to }: TreeMove<Task>) {
+    childrenOf(to.parent).splice(to.index, 0, item.id);
+  }
+</script>
+
+<div class="flex flex-col items-center gap-3">
+  <Tree
+    aria-label="Milestones"
+    class="w-full max-w-xs"
+    items={milestones.map((id) => tasks[id])}
+    getId={(task) => task.id}
+    getChildren={(task) => task.children.map((id) => tasks[id])}
+    bind:expanded
+    onMove={move}
+    onCopy={copy}
+  >
+    {#snippet item(task)}{task.name}{/snippet}
+  </Tree>
+  <p class="text-sm" aria-live="polite">
+    Expanded: {[...expanded].join(", ") || "None"}
+  </p>
+</div>
+```
+
+### Accessibility
+
+- Tree renders a `<ul role="tree">` of `<li role="treeitem">` rows. Each row has `aria-level`, `aria-setsize` and `aria-posinset`, so screen readers announce where it is, like "level 2, 1 of 2", and a row with children has `aria-expanded`. Name the tree with `aria-label`.
+- The tree is one stop in the tab order. The up and down arrows move between the rows you can see, and Home and End go to the first and last. The right arrow opens a closed row, then moves to its first child; the left arrow closes an open row, then moves to its parent. The row you click or move to is selected, as in a file browser, with `aria-selected`. Tab leaves the tree, and coming back returns to that row.
+- With `onMove`, Alt and the up and down arrows move the focused row past its neighbor, into a neighbor that's open, or out of its parent at either end. Alt and the right arrow moves it into the row above, and Alt and the left arrow moves it out of its parent. Focus stays on the row, and the tree announces where it went, like "app.html moved to position 1 of 2, level 2".
+- Dragging uses the browser's own drag and drop, so it works with a mouse, a finger or Apple Pencil. On a touchscreen, press and hold a row to pick it up.
+- A row is named by its text, so keep the `item` snippet to text and icons. For columns, or buttons and other controls in rows, use a [Tree Grid](https://kosui.kosolabs.com/tree-grid.md).
+
+### API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `T[]` |  | The top-level items. |
+| `getId` | `(item: T) => string` |  | An item's id, unique among its siblings. A row's key is the ids on its path joined with `/`. |
+| `getChildren` | `(item: T) => T[] \| undefined` |  | An item's children. A row with none has no chevron and can't open. |
+| `item` | `Snippet<[T]>` |  | Renders an item's row, after its chevron. |
+| `expanded` | `ReadonlySet<string>` | `new Set()` | Bindable. The keys of the open rows. A row opens only if its parent is open too. |
+| `onMove` | `(move: TreeMove<T>) => void` |  | Makes rows movable by dragging and with Alt and the arrow keys. Called with `{ item, from, to }`, where `from` and `to` are each `{ parent, index }`. Move the item from `from.parent`'s children to `to.index` in `to.parent`'s. |
+| `onCopy` | `(move: TreeMove<T>) => void` |  | Lets people hold Alt while they drop to add the item at `to` and keep it at `from`, for items with more than one parent. |
+| `canDrop` | `(move: TreeMove<T>) => boolean` |  | Return `false` to refuse a move or copy, like into an item that can't have children. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The height of a row: 28, 36, 44, 52 or 60 pixels. Rows grow to fit what's in them. |
+| `el` | `HTMLElement` |  | Bindable. The `<ul>`. |
+| `class` | `ClassValue` |  | Classes for the `<ul>`, like a width. Your classes override the tree's. |
+
+Every other attribute, event handler and attachment passes through to the `<ul>`.
+
+## Tree Grid
+
+> A tree with columns, whose rows open and close.
+
+A tree grid is a [Tree](https://kosui.kosolabs.com/tree.md) with columns: a table whose rows open and close, like tasks with owners and estimates. It takes the same `items`, `getId`, `getChildren`, `expanded`, `onMove`, `onCopy` and `canDrop` as Tree. The `item` snippet fills the first column, after the chevron, and `cells` adds each row's other `<td>`s. Use it instead of a Tree when rows need more than a name, or hold buttons and other controls.
+
+### Moving rows
+
+With `onMove`, drag a row by its first column, or move it with Alt and the arrow keys, as in a [Tree](/tree#moving-rows). Only the first column starts a drag, so the other cells can hold text people select and fields they type in.
+
+### Examples
+
+### Accessibility
+
+- TreeGrid renders a `<table role="treegrid">`. Its rows have `aria-level`, `aria-setsize` and `aria-posinset`, a row with children has `aria-expanded`, and its cells are grid cells. Name it with `aria-label` or a `<caption>`, and give it column headers with `head`.
+- The tree grid is one stop in the tab order, and its rows take the same keys as a [Tree](https://kosui.kosolabs.com/tree.md)'s: the up and down arrows, Home, End, the right arrow to open a row or go to its first child, and the left arrow to close it or go to its parent. The row you click or move to is selected, with `aria-selected`.
+- Tab moves from a row to the controls in its cells, which keep their own keys: the arrows in a text field move its cursor, not the selected row. Name each control after its row, like "Write the docs done".
+- With `onMove`, Alt and the arrows move the selected row, and the tree grid announces where it went, as a [Tree](https://kosui.kosolabs.com/tree.md) does.
+
+### API
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `T[]` |  | The top-level items. |
+| `getId` | `(item: T) => string` |  | An item's id, unique among its siblings. A row's key is the ids on its path joined with `/`. |
+| `getChildren` | `(item: T) => T[] \| undefined` |  | An item's children. |
+| `expanded` | `ReadonlySet<string>` | `new Set()` | Bindable. The keys of the open rows. |
+| `onMove` | `(move: TreeMove<T>) => void` |  | Makes rows movable, as in a [Tree](https://kosui.kosolabs.com/tree.md). |
+| `onCopy` | `(move: TreeMove<T>) => void` |  | Lets people hold Alt while they drop to add the item in a second place. |
+| `canDrop` | `(move: TreeMove<T>) => boolean` |  | Return `false` to refuse a move or copy. |
+| `head` | `Snippet` |  | The header row's `<th>`s, the first for the tree column. |
+| `item` | `Snippet<[T]>` |  | Fills a row's first cell, after its chevron. |
+| `cells` | `Snippet<[T]>` |  | A row's other `<td>`s. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | The height of a row: 28, 36, 44, 52 or 60 pixels. Rows grow to fit what's in them. |
+| `el` | `HTMLElement` |  | Bindable. The `<table>`. |
+| `class` | `ClassValue` |  | Classes for the `<table>`, like a width. Your classes override the tree grid's. |
 
 Every other attribute, event handler and attachment passes through to the `<table>`.
 

@@ -82,4 +82,6 @@ The full documentation in one file is at https://kosui.kosolabs.com/llms-full.tx
 - [Markdown](https://kosui.kosolabs.com/markdown.md): Markdown that people write, rendered safely.
 - [Shortcut](https://kosui.kosolabs.com/shortcuts.md): Keyboard shortcuts that work on every platform.
 - [Table](https://kosui.kosolabs.com/table.md): Rows and columns of data.
+- [Tree](https://kosui.kosolabs.com/tree.md): Items inside other items, like folders, opened and closed.
+- [Tree Grid](https://kosui.kosolabs.com/tree-grid.md): A tree with columns, whose rows open and close.
 - [Surface](https://kosui.kosolabs.com/surface.md): A container that speaks the design language.
