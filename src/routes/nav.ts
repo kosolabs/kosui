@@ -19,6 +19,7 @@ import {
   ListCollapse,
   List,
   ListFilter,
+  ListTree,
   Loader,
   MessageCircleQuestionMark,
   MessageSquare,
@@ -321,6 +322,13 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/table"),
         description: "Rows and columns of data.",
         icon: Table2,
+      },
+      {
+        name: "Tree",
+        href: resolve("/tree"),
+        description:
+          "Items inside other items, like folders, opened and closed.",
+        icon: ListTree,
       },
       {
         name: "Surface",
