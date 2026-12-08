@@ -1,5 +1,12 @@
 # kosui
 
+## [0.10.1](https://github.com/kosolabs/kosui/compare/v0.10.0...v0.10.1) (2026-12-08)
+
+
+### Continuous Integration
+
+* Publish the version release-please tagged ([#301](https://github.com/kosolabs/kosui/issues/301)) ([478fc90](https://github.com/kosolabs/kosui/commit/478fc9019e6731351af3aa200d1183b7d3b28240))
+
 ## [0.10.0](https://github.com/kosolabs/kosui/compare/v0.9.0...v0.10.0) (2026-12-06)
 
 
