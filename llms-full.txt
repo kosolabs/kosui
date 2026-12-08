@@ -270,9 +270,9 @@ With an `href`, Button renders a link. Use it for navigation that should stand o
   import { Button } from "kosui";
 </script>
 
-<Button href="https://svelte.dev/docs/svelte" variant="filled"
-  >Get started</Button
->
+<Button href="https://svelte.dev/docs/svelte" variant="filled">
+  Get started
+</Button>
 ```
 
 ### Accessibility
