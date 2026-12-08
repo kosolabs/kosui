@@ -76,9 +76,9 @@
         class={language(token.lang)}>{token.text}</code
       ></pre>
   {:else if token.type === "codespan"}
-    <code class="rounded-sm bg-m3-surface-container px-1 py-0.5 text-[0.875em]"
-      >{token.text}</code
-    >
+    <code class="rounded-sm bg-m3-surface-container px-1 py-0.5 text-[0.875em]">
+      {token.text}
+    </code>
   {:else if token.type === "del"}
     <del>{@render children()}</del>
   {:else if token.type === "em"}

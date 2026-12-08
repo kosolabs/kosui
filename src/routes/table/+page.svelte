@@ -31,10 +31,9 @@
           </thead>
           <tbody>
             {#each TASKS as task (task.name)}
-              <tr
-                ><td>{task.name}</td><td>{task.owner}</td><td>{task.status}</td
-                ></tr
-              >
+              <tr>
+                <td>{task.name}</td><td>{task.owner}</td><td>{task.status}</td>
+              </tr>
             {/each}
           </tbody>
         </Table>

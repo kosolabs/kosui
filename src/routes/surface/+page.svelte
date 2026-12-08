@@ -20,9 +20,9 @@
   {#snippet playground()}
     <Playground>
       {#snippet component()}
-        <Surface {variant} {color} {shape} class="p-4"
-          >Content on a surface</Surface
-        >
+        <Surface {variant} {color} {shape} class="p-4">
+          Content on a surface
+        </Surface>
       {/snippet}
       {#snippet controls()}
         <ToggleButtonSetting

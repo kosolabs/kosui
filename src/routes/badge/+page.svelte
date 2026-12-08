@@ -61,8 +61,10 @@
             <Button
               variant="tonal"
               icon={Inbox}
-              aria-label="Inbox, {content} unread">Inbox</Button
+              aria-label="Inbox, {content} unread"
             >
+              Inbox
+            </Button>
           {:else}
             <Avatar alt="Ada Lovelace, {content} new">AL</Avatar>
           {/if}

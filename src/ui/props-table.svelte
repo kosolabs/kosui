@@ -40,8 +40,9 @@
           </td>
           <td class="min-w-64 p-3">
             {#each segments(row.description) as segment, index (index)}
-              {#if segment.code}<code>{segment.text}</code
-                >{:else}{segment.text}{/if}
+              {#if segment.code}<code>
+                  {segment.text}
+                </code>{:else}{segment.text}{/if}
             {/each}
           </td>
         </tr>
