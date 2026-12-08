@@ -86,9 +86,9 @@ import{n as e}from"./BLXQ4ufn.js";import{$ as t,A as n,B as r,Et as i,F as a,K a
   import { Button } from "#lib/index.js";
 <\/script>
 
-<Button href="https://svelte.dev/docs/svelte" variant="filled"
-  >Get started</Button
->
+<Button href="https://svelte.dev/docs/svelte" variant="filled">
+  Get started
+</Button>
 `,re=new Set([`$$slots`,`$$events`,`$$legacy`,`el`]);function ie(e,t){u(t,!0);let n=b(t,`el`,15),r=g(t,re);C(e,y({variant:`filled`},()=>r,{get el(){return n()},set el(e){n(e)}})),S()}function ae(e){ie(e,{children:(e,t)=>{c();var n=l(`Save`);s(e,n)},$$slots:{default:!0}})}var oe=`<script lang="ts">
   import { Button, type ButtonProps } from "#lib/index.js";
 
