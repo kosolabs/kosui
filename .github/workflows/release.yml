@@ -66,6 +66,8 @@ jobs:
       - name: Checkout code repository
         if: steps.release.outputs.release_created
         uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ steps.release.outputs.tag_name }}
       - name: Setup pnpm and node
         if: steps.release.outputs.release_created
         uses: ./.github/actions/setup-pnpm
