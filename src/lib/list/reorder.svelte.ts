@@ -5,19 +5,21 @@ export type ListHandle = "leading" | "trailing";
 
 type ReorderProps = { onReorder?: OnReorder; handle: ListHandle };
 
+type Span = { top: number; bottom: number };
+
 type Drag = {
-  pointerId: number;
   rows: HTMLElement[];
-  rects: DOMRect[];
+  spans: Span[];
   from: number;
   to: number;
-  startY: number;
-  dy: number;
+  name: string;
 };
 
 export class Reorder {
   #props: () => ReorderProps;
   #drag: Drag | undefined = $state.raw();
+  #lifted = $state(false);
+  #lifting: ReturnType<typeof setTimeout> | undefined;
   announcement = $state.raw({ text: "" });
 
   constructor(props: () => ReorderProps) {
@@ -29,67 +31,77 @@ export class Reorder {
   }
 
   get dragging() {
-    return this.#drag !== undefined;
+    return this.#lifted;
   }
 
   isDragged(row: HTMLElement | undefined) {
-    return !!row && this.#drag?.rows[this.#drag.from] === row;
+    return this.#lifted && !!row && this.#drag?.rows[this.#drag.from] === row;
   }
 
   offset(row: HTMLElement | undefined): number | undefined {
     const drag = this.#drag;
-    if (!drag || !row) return undefined;
-    const { rows, rects, from, to, dy } = drag;
+    if (!this.#lifted || !drag || !row) return undefined;
+    const { rows, spans, from, to } = drag;
     const index = rows.indexOf(row);
-    if (index === from) return dy;
-    const height = rects[from].height;
+    if (index === from) {
+      return to > from
+        ? spans[to].bottom - spans[from].bottom
+        : spans[to].top - spans[from].top;
+    }
+    const height = spans[from].bottom - spans[from].top;
     if (from < index && index <= to) return -height;
     if (to <= index && index < from) return height;
     return 0;
   }
 
-  start(event: PointerEvent, row: HTMLElement) {
-    if (this.#drag || event.button !== 0) return;
-    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
-    const rows = siblings(row);
-    const from = rows.indexOf(row);
-    this.#drag = {
-      pointerId: event.pointerId,
-      rows,
-      rects: rows.map((row) => row.getBoundingClientRect()),
-      from,
-      to: from,
-      startY: event.clientY,
-      dy: 0,
-    };
-  }
-
-  move(event: PointerEvent) {
-    const drag = this.#drag;
-    if (event.pointerId !== drag?.pointerId) return;
-    const { rects, from, startY } = drag;
-    const dragged = rects[from];
-    const dy = Math.min(
-      Math.max(event.clientY - startY, rects[0].top - dragged.top),
-      rects.at(-1)!.bottom - dragged.bottom,
+  start(event: DragEvent, row: HTMLElement, name: string) {
+    const transfer = event.dataTransfer;
+    if (!transfer) return;
+    const rect = row.getBoundingClientRect();
+    transfer.setData("text/plain", name);
+    transfer.effectAllowed = "move";
+    transfer.setDragImage(
+      row,
+      event.clientX - rect.left,
+      event.clientY - rect.top,
     );
-    const middle = (rect: DOMRect) => rect.top + rect.height / 2;
-    const passedBelow = rects
-      .slice(from + 1)
-      .filter((rect) => dragged.bottom + dy > middle(rect)).length;
-    const passedAbove = rects
-      .slice(0, from)
-      .filter((rect) => dragged.top + dy < middle(rect)).length;
-    this.#drag = { ...drag, dy, to: from + passedBelow - passedAbove };
+    const rows = siblings(row);
+    const listTop = row.parentElement!.getBoundingClientRect().top;
+    const spans = rows.map((row) => {
+      const { top, bottom } = row.getBoundingClientRect();
+      return { top: top - listTop, bottom: bottom - listTop };
+    });
+    const from = rows.indexOf(row);
+    this.#drag = { rows, spans, from, to: from, name };
+    // The browser draws the drag image after this event, so restyling the
+    // row now would show up in the image.
+    this.#lifting = setTimeout(() => (this.#lifted = true));
   }
 
-  end(event: PointerEvent, name: string) {
+  over(event: DragEvent & { currentTarget: HTMLElement }) {
     const drag = this.#drag;
-    if (event.pointerId !== drag?.pointerId) return;
+    if (!drag || !event.dataTransfer) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+    const y = event.clientY - event.currentTarget.getBoundingClientRect().top;
+    const to = drag.spans.filter(
+      (span, index) => index !== drag.from && (span.top + span.bottom) / 2 < y,
+    ).length;
+    if (to !== drag.to) this.#drag = { ...drag, to };
+  }
+
+  drop(event: DragEvent) {
+    const drag = this.#drag;
+    if (!drag) return;
+    event.preventDefault();
+    this.end();
+    this.#reorder(drag.from, drag.to, drag.rows.length, drag.name);
+  }
+
+  end() {
+    clearTimeout(this.#lifting);
+    this.#lifted = false;
     this.#drag = undefined;
-    if (event.type === "pointerup") {
-      this.#reorder(drag.from, drag.to, drag.rows.length, name);
-    }
   }
 
   step(row: HTMLElement, by: number, name: string) {
