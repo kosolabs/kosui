@@ -26,7 +26,7 @@ export const docs: ComponentDocs = {
     "The tree is one stop in the tab order. The up and down arrows move between the rows you can see, and Home and End go to the first and last. The right arrow opens a closed row, then moves to its first child; the left arrow closes an open row, then moves to its parent. The row you click or move to is selected, as in a file browser, with `aria-selected`. Tab leaves the tree, and coming back returns to that row.",
     'With `onMove`, Alt and the up and down arrows move the focused row past its neighbor, into a neighbor that\'s open, or out of its parent at either end. Alt and the right arrow moves it into the row above, and Alt and the left arrow moves it out of its parent. Focus stays on the row, and the tree announces where it went, like "app.html moved to position 1 of 2, level 2".',
     "Dragging uses the browser's own drag and drop, so it works with a mouse, a finger or Apple Pencil. On a touchscreen, press and hold a row to pick it up.",
-    "A row is named by its text, so keep the `item` snippet to text and icons. For buttons or other controls in rows, use a table.",
+    "A row is named by its text, so keep the `item` snippet to text and icons. For columns, or buttons and other controls in rows, use a [Tree Grid](/tree-grid).",
   ],
   api: [
     {
