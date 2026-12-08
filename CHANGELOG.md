@@ -1,5 +1,15 @@
 # kosui
 
+## [0.12.0](https://github.com/kosolabs/kosui/compare/v0.11.0...v0.12.0) (2026-12-08)
+
+
+### Features
+
+* Add Tree ([#308](https://github.com/kosolabs/kosui/issues/308)) ([cff7484](https://github.com/kosolabs/kosui/commit/cff74841c1aa0126944896ec1fcef4d4a6346560))
+* Add TreeGrid ([#311](https://github.com/kosolabs/kosui/issues/311)) ([a386bca](https://github.com/kosolabs/kosui/commit/a386bcab006b7a54d79417563ecbd9b134267c7a))
+* Drag List rows with the browser's drag and drop ([#307](https://github.com/kosolabs/kosui/issues/307)) ([19711f9](https://github.com/kosolabs/kosui/commit/19711f926d4a8e3c50067f756c077a5821ae9ecc))
+* Move Tree rows by dragging or with Alt and the arrows ([#310](https://github.com/kosolabs/kosui/issues/310)) ([aca34c7](https://github.com/kosolabs/kosui/commit/aca34c7508b5723e55fe9ffff0374ed3150290dd))
+
 ## [0.11.0](https://github.com/kosolabs/kosui/compare/v0.10.1...v0.11.0) (2026-12-08)
 
 
