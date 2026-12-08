@@ -1,17 +1,22 @@
 <script module lang="ts">
   import { cn, type ClassName, type ElementRef } from "#lib/utils.js";
-  import type { Snippet } from "svelte";
+  import { GripVertical } from "@lucide/svelte";
+  import { tick, type Snippet } from "svelte";
   import type { HTMLLiAttributes } from "svelte/elements";
+  import { getReorder, hasReorder, type Reorder } from "./reorder.svelte.js";
 
   export type ListItemProps = {
     href?: string;
     supporting?: string | Snippet;
     leading?: Snippet;
     trailing?: Snippet;
+    reorderable?: boolean;
     children: Snippet;
   } & ElementRef &
     ClassName &
     Omit<HTMLLiAttributes, "class">;
+
+  const STEPS: Record<string, number> = { ArrowUp: -1, ArrowDown: 1 };
 </script>
 
 <script lang="ts">
@@ -20,26 +25,83 @@
     supporting,
     leading,
     trailing,
+    reorderable = false,
     el = $bindable(),
     class: className,
     children,
     ...restProps
   }: ListItemProps = $props();
+
+  const id = $props.id();
+  const reorder = hasReorder() ? getReorder() : undefined;
+  let handle: HTMLButtonElement | undefined = $state();
+  let headline: HTMLElement | undefined = $state();
+  let offset = $derived(reorder?.offset(el));
+  let dragged = $derived(reorder?.isDragged(el));
+  let side = $derived(reorderable ? reorder?.handle : undefined);
+
+  function name() {
+    return headline?.textContent?.trim() ?? "";
+  }
+
+  async function onkeydown(event: KeyboardEvent) {
+    const by = STEPS[event.key];
+    if (!by || !el) return;
+    event.preventDefault();
+    reorder?.step(el, by, name());
+    await tick();
+    handle?.focus();
+  }
 </script>
+
+{#snippet grip(reorder: Reorder)}
+  <button
+    bind:this={handle}
+    type="button"
+    id="{id}-handle"
+    aria-label="Move"
+    aria-labelledby="{id}-handle {id}-headline"
+    aria-keyshortcuts="ArrowUp ArrowDown"
+    class={cn(
+      "shrink-0 cursor-grab touch-none rounded-full p-2.5 text-m3-on-surface-variant select-none hover:bg-m3-on-surface/8 focus-visible:outline-3 focus-visible:outline-m3-secondary",
+      side === "leading" ? "ms-1.5" : "me-1.5",
+      dragged && "cursor-grabbing",
+    )}
+    onpointerdown={(event) => el && reorder.start(event, el)}
+    onpointermove={(event) => reorder.move(event)}
+    onpointerup={(event) => reorder.end(event, name())}
+    onpointercancel={(event) => reorder.end(event, name())}
+    {onkeydown}
+  >
+    <GripVertical size={24} />
+  </button>
+{/snippet}
 
 <li
   bind:this={el}
   class={cn(
     "flex min-h-14 items-center has-[>a:hover]:bg-m3-on-surface/8",
+    reorder?.dragging &&
+      !dragged &&
+      "transition-[translate] duration-200 ease-out motion-reduce:transition-none",
+    dragged &&
+      "relative z-10 bg-m3-surface-container-highest shadow-md shadow-m3-shadow/20",
     className,
   )}
+  style:translate={offset ? `0 ${offset}px` : undefined}
   {...restProps}
 >
+  {#if reorder && side === "leading"}
+    {@render grip(reorder)}
+  {/if}
   <!-- eslint-disable svelte/no-navigation-without-resolve -->
   <svelte:element
     this={href ? "a" : "div"}
     {href}
-    class="flex min-w-0 grow items-center gap-4 self-stretch px-4 py-2 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-m3-secondary"
+    class={cn(
+      "flex min-w-0 grow items-center gap-4 self-stretch px-4 py-2 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-m3-secondary",
+      reorder?.handle === "leading" && (side ? "ps-1.5" : "ps-14"),
+    )}
   >
     {#if leading}
       <span class="flex shrink-0 items-center text-m3-on-surface-variant">
@@ -47,7 +109,9 @@
       </span>
     {/if}
     <span class="flex min-w-0 grow flex-col">
-      <span class="text-base">{@render children()}</span>
+      <span bind:this={headline} id="{id}-headline" class="text-base">
+        {@render children()}
+      </span>
       {#if typeof supporting === "function"}
         <span class="text-sm text-m3-on-surface-variant">
           {@render supporting()}
@@ -64,5 +128,8 @@
     >
       {@render trailing()}
     </span>
+  {/if}
+  {#if reorder && side === "trailing"}
+    {@render grip(reorder)}
   {/if}
 </li>
