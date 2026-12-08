@@ -20,9 +20,11 @@ Listen for document-wide keys with `events.on` from `#lib`, not `<svelte:window>
 
 Drag with the browser's drag and drop (`draggable`, `dragover` and `drop`), not pointer events. It works with touch on iOS and Android, where pressing and holding picks the item up. Accept a drop on `dragenter` as well as `dragover`, and work out where it lands and whether Alt is held from the `drop` event itself: Playwright's WebKit sends `dragover` only when the pointer crosses into another element, and none after a key press. In tests, scroll the target into view before moving the mouse, and press Alt after the drag has started, since Firefox won't start a drag with Alt already held.
 
-## Platform Workarounds
+## Platform Features
 
-When you hand-roll something because a browser lacks a platform feature, add it to `WORKAROUNDS` in `src/workarounds.test.ts` with its [web-features](https://github.com/web-platform-dx/web-features) id. The test fails once the feature becomes Baseline, so we know to adopt it.
+Before you hand-roll something the platform might do, or say that a browser can't do something, look the feature up with `pnpm baseline <words>`, which searches [web-features](https://github.com/web-platform-dx/web-features). If it's Baseline, use it. Baseline means every core browser has the feature, not that it works well with touch, so still try it on a phone.
+
+When you do hand-roll something because a feature isn't Baseline, add it to `WORKAROUNDS` in `src/workarounds.test.ts` with its web-features id. The test fails once the feature becomes Baseline, so we know to adopt it.
 
 ## Dropdown Lists
 

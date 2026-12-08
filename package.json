@@ -20,7 +20,8 @@
     "lint": "prettier --check . && eslint .",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
-    "test": "pnpm run \"/^(build|check|lint|test:unit)$/\""
+    "test": "pnpm run \"/^(build|check|lint|test:unit)$/\"",
+    "baseline": "node scripts/baseline.js"
   },
   "engines": {
     "node": ">= 20"
