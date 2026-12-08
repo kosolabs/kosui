@@ -1,0 +1,33 @@
+<script lang="ts">
+  import { Tree } from "#lib/index.js";
+
+  type Task = { id: string; name: string; children: string[] };
+
+  const tasks: Record<string, Task> = {
+    beta: { id: "beta", name: "Beta", children: ["docs", "invites"] },
+    launch: { id: "launch", name: "Launch", children: ["docs", "post"] },
+    docs: { id: "docs", name: "Write the docs", children: ["api", "guide"] },
+    invites: { id: "invites", name: "Send invites", children: [] },
+    post: { id: "post", name: "Publish the blog post", children: [] },
+    api: { id: "api", name: "API reference", children: [] },
+    guide: { id: "guide", name: "Getting started guide", children: [] },
+  };
+
+  let expanded: ReadonlySet<string> = $state(new Set(["beta", "launch"]));
+</script>
+
+<div class="flex flex-col items-center gap-3">
+  <Tree
+    aria-label="Milestones"
+    class="w-full max-w-xs"
+    items={[tasks.beta, tasks.launch]}
+    getId={(task) => task.id}
+    getChildren={(task) => task.children.map((id) => tasks[id])}
+    bind:expanded
+  >
+    {#snippet item(task)}{task.name}{/snippet}
+  </Tree>
+  <p class="text-sm" aria-live="polite">
+    Expanded: {[...expanded].join(", ") || "None"}
+  </p>
+</div>

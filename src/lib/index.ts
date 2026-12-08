@@ -51,6 +51,7 @@ export * from "./toast/index.js";
 export * from "./toggle/index.js";
 export * from "./toolbar/index.js";
 export * from "./tooltip/index.js";
+export * from "./tree/index.js";
 export * from "./top-app-bar/index.js";
 
 export * from "./base.js";
