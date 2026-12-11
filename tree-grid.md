@@ -31,7 +31,7 @@ With `onMove`, drag a row by its first column, or move it with Alt and the arrow
 | `head` | `Snippet` |  | The header row's `<th>`s, the first for the tree column. |
 | `item` | `Snippet<[T]>` |  | Fills a row's first cell, after its chevron. |
 | `cells` | `Snippet<[T]>` |  | A row's other `<td>`s. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | The height of a row: 28, 36, 44, 52 or 60 pixels. Rows grow to fit what's in them. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | The height of a row: 32, 40, 48, 56 or 64 pixels. Rows grow to fit what's in them. |
 | `el` | `HTMLElement` |  | Bindable. The `<table>`. |
 | `class` | `ClassValue` |  | Classes for the `<table>`, like a width. Your classes override the tree grid's. |
 

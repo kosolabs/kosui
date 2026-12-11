@@ -198,7 +198,7 @@ A table is as wide as its content. For one that may not fit, wrap it in an eleme
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `children` | `Snippet` |  | The table's content: a `<caption>`, `<thead>`, `<tbody>` and `<tfoot>` with their rows. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The height of a row: 28, 36, 44, 52 or 60 pixels. Rows grow to fit what's in them. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The height of a row: 32, 40, 48, 56 or 64 pixels. Rows grow to fit what's in them. |
 | `el` | `HTMLElement` |  | Bindable. The `<table>`. |
 | `class` | `ClassValue` |  | Classes for the table. Your classes override the table's. |
 

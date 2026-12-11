@@ -85,7 +85,7 @@ An item can appear in more than one place, like a task two milestones depend on.
 | `onMove` | `(move: TreeMove<T>) => void` |  | Makes rows movable by dragging and with Alt and the arrow keys. Called with `{ item, from, to }`, where `from` and `to` are each `{ parent, index }`. Move the item from `from.parent`'s children to `to.index` in `to.parent`'s. |
 | `onCopy` | `(move: TreeMove<T>) => void` |  | Lets people hold Alt while they drop to add the item at `to` and keep it at `from`, for items with more than one parent. |
 | `canDrop` | `(move: TreeMove<T>) => boolean` |  | Return `false` to refuse a move or copy, like into an item that can't have children. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The height of a row: 28, 36, 44, 52 or 60 pixels. Rows grow to fit what's in them. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The height of a row: 32, 40, 48, 56 or 64 pixels. Rows grow to fit what's in them. |
 | `el` | `HTMLElement` |  | Bindable. The `<ul>`. |
 | `class` | `ClassValue` |  | Classes for the `<ul>`, like a width. Your classes override the tree's. |
 

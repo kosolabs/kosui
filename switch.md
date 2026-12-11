@@ -111,7 +111,7 @@ Switch is a checkbox underneath, so it submits its `name` and `value` with a for
 | --- | --- | --- | --- |
 | `checked` | `boolean` | `false` | Bindable. Whether the switch is on. |
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The color of the track when on. Plain uses your theme's neutral text color, and inherit the surrounding text color. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The track, 16×28, 24×40, 28×48, 32×52 or 36×60 pixels, sits inside the shared row of the same size. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The track, 16×28, 24×40, 28×48, 32×52 or 36×60 pixels, sits inside the shared row of the same size. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding, for the track and its thumb. |
 | `el` | `HTMLInputElement` |  | Bindable. The `<input>`. |
 | `class` | `ClassValue` |  | Classes for the switch. Your classes override the switch's. |

@@ -45,7 +45,7 @@ These principles are listed in order of priority. When they conflict, the higher
 
 **Convention over Invention** — If a component is standard across major platforms and frameworks — iOS, Android, Windows, macOS, and the web — it belongs in the library. Its behavior should be unsurprising: implement it the way those platforms do, not the way we imagine it might work.
 
-**Shared Vocabulary** — A concept has one name across the library. `variant`, `color`, `shape`, `size`, `orientation` and `underline` take the same values and mean the same thing on every component that uses them, so a prop learned once works everywhere. A `size` is a row height (`xs` 28px, `sm` 36px, `md` 44px, `lg` 52px, `xl` 60px): components at the same size line up in a row, each choosing its own default. A `shape` is a corner radius on Material 3's scale (`none`, `xs` 4px, `sm` 8px, `md` 12px, `lg` 16px, `xl` 28px, `full`), and each component defaults to the shape Material 3 gives it. Components adopt a shared prop wherever its concept applies, and never reuse a shared name for something else.
+**Shared Vocabulary** — A concept has one name across the library. `variant`, `color`, `shape`, `size`, `orientation` and `underline` take the same values and mean the same thing on every component that uses them, so a prop learned once works everywhere. A `size` is a row height (`xs` 32px, `sm` 40px, `md` 48px, `lg` 56px, `xl` 64px): components at the same size line up in a row, each defaulting to the height Material 3 gives it. A `shape` is a corner radius on Material 3's scale (`none`, `xs` 4px, `sm` 8px, `md` 12px, `lg` 16px, `xl` 28px, `full`), and each component defaults to the shape Material 3 gives it. Components adopt a shared prop wherever its concept applies, and never reuse a shared name for something else.
 
 **Transparent Props** — Components behave like the element they render. Every component spreads `...restProps` onto that element, attachments included, and provides an `el` binding. Props like `class` accept whatever the native element accepts.
 
@@ -105,11 +105,11 @@ A size is the height of a row. Controls like Button and Fab fill the row, and sm
 
 | Size | Use it for |
 | --- | --- |
-| `xs` | A 28-pixel row. |
-| `sm` | A 36-pixel row. |
-| `md` | A 44-pixel row. |
-| `lg` | A 52-pixel row. |
-| `xl` | A 60-pixel row. |
+| `xs` | A 32-pixel row. |
+| `sm` | A 40-pixel row. |
+| `md` | A 48-pixel row. |
+| `lg` | A 56-pixel row. |
+| `xl` | A 64-pixel row. |
 
 #### Where each prop appears
 
@@ -292,7 +292,7 @@ With an `href`, Button renders a link. Use it for navigation that should stand o
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding. |
 | `href` | `string` |  | Renders an `<a>` that navigates there, instead of a `<button>`. |
 | `icon` | `LucideIcon` |  | An icon shown before the label. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 28, 36, 44, 52 or 60 pixels, with text and icon to match. Buttons, inputs and other controls of the same size line up. Icon-only buttons are square. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 32, 40, 48, 56 or 64 pixels, with text and icon to match. Buttons, inputs and other controls of the same size line up. Icon-only buttons are square. |
 | `tooltip` | `string \| Snippet` |  | Shown on hover and keyboard focus. A string tooltip also names an icon-only button. |
 | `type` | `"button" \| "submit" \| "reset"` | `"button"` | Unlike HTML, defaults to `button`. Set `submit` to submit a form. Not used with `href`. |
 | `el` | `HTMLElement` |  | Bindable. The rendered `<button>`, or `<a>` with `href`. |
@@ -380,7 +380,7 @@ Make Fab the last child of a scrolling container. It floats in the bottom corner
 | --- | --- | --- | --- |
 | `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"elevated"` | How much attention the Fab draws. |
 | `clear` | `boolean` | `false` | Make room below the content, so at the end of a scroll the Fab sits below the last item instead of covering it. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The row height, on Button's scale: 28, 36, 44, 52 or 60 pixels. The default, 52, is two sizes above Button's. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The row height, on Button's scale: 32, 40, 48, 56 or 64 pixels. The default, 52, is two sizes above Button's. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"lg"` | Corner rounding. The default, 16 pixels, is Material 3's FAB shape. |
 
 Fab takes every other Button prop, including `color`, `href`, `icon` and `tooltip`, with the same defaults. Every attribute, event handler and attachment passes through to the rendered element.
@@ -640,7 +640,7 @@ With a `name`, the group submits its value with a form, like radio buttons.
 | `onChange` | `(value: T) => void` |  | Called when someone chooses a button. |
 | `name` | `string` |  | The name the value submits under in a form. Without it, the group has a generated name. |
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The color of the edges, the chosen button and focus. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 28, 36, 44, 52 or 60 pixels, the same as a Button of that size. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 32, 40, 48, 56 or 64 pixels, the same as a Button of that size. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding at the group's two ends. |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Whether the buttons sit in a row or a column. In a column, each is as wide as the widest. |
 | `el` | `HTMLDivElement` |  | Bindable. The group's `<div>`. |
@@ -737,7 +737,7 @@ Without `onClick` or `onDelete`, a chip is plain text and stays out of the tab o
 ### Accessibility
 
 - With `onClick`, the label is a native `<button>`; without it, the label is text.
-- The remove button is named "Remove" plus the chip's label, like "Remove ada@example.com", and is at least 24 pixels square from the `sm` size up.
+- The remove button is named "Remove" plus the chip's label, like "Remove ada@example.com", and is at least 24 pixels square.
 - Backspace or Delete on a focused chip calls `onDelete`.
 - Chip's buttons have `type="button"`, so they never submit a form.
 
@@ -751,7 +751,7 @@ Without `onClick` or `onDelete`, a chip is plain text and stays out of the tab o
 | `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"filled"` | How much attention the chip draws. |
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The theme color the chip uses. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"sm"` | Corner rounding. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | Text size and padding. The remove button grows with it, and is 24 pixels or larger from `sm` up. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"xs"` | The row height: 32, 40, 48, 56 or 64 pixels. The remove button grows with it. |
 | `el` | `HTMLElement` |  | Bindable. The chip's `<div>`. |
 | `class` | `ClassValue` |  | Classes for the chip. Your classes override the chip's. |
 | `children` | `Snippet` |  | The label. |
@@ -893,7 +893,7 @@ Without a visible label, name the input with `aria-label`. A placeholder isn't a
 | `value` | `string \| number` |  | Bindable. The input's value. |
 | `variant` | `"outlined" \| "filled" \| "plain"` | `"outlined"` | An outline, a fill with a bottom line, or no container for inputs that sit in their own surface. |
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The color of the focus outline. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 28, 36, 44, 52 or 60 pixels. Text is 16 pixels up to `md`, so iOS doesn't zoom in on focus. Inputs line up with buttons of the same size. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | The row height: 32, 40, 48, 56 or 64 pixels. Text is 16 pixels up to `md`, so iOS doesn't zoom in on focus. Inputs line up with buttons of the same size. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"xs"` | Corner rounding. |
 | `el` | `HTMLInputElement` |  | Bindable. The `<input>`. |
 | `class` | `ClassValue` |  | Classes for the input. Your classes override the input's. |
@@ -972,6 +972,7 @@ With `rows={1}`, a textarea is exactly as tall as an Input or Button of the same
   >
     <Textarea
       rows={1}
+      size="sm"
       aria-label="Comment"
       placeholder="Add a comment"
       class="field-sizing-content max-h-40 flex-1 resize-none"
@@ -1002,7 +1003,7 @@ With `rows={1}`, a textarea is exactly as tall as an Input or Button of the same
 | `value` | `string` |  | Bindable. The textarea's text. |
 | `variant` | `"outlined" \| "filled" \| "plain"` | `"outlined"` | An outline, a fill with a bottom line, or no container for textareas that sit in their own surface. |
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The color of the focus outline. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | Padding, and text size from `lg` up. One row is the shared row height: 28, 36, 44, 52 or 60 pixels. Text is 16 pixels up to `md`, so iOS doesn't zoom in on focus. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | Padding, and text size from `lg` up. One row is the shared row height: 32, 40, 48, 56 or 64 pixels. Text is 16 pixels up to `md`, so iOS doesn't zoom in on focus. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"xs"` | Corner rounding. |
 | `el` | `HTMLTextAreaElement` |  | Bindable. The `<textarea>`. |
 | `class` | `ClassValue` |  | Classes for the textarea. Your classes override the textarea's. |
@@ -1126,7 +1127,7 @@ Group options under headings with `<optgroup>`. A select can apply its choice ri
 | `children` | `Snippet` |  | The `<option>` and `<optgroup>` elements. |
 | `variant` | `"outlined" \| "filled" \| "plain"` | `"outlined"` | An outline, a fill with a bottom line, or no container for selects that sit in their own surface. |
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The color of the focus outline. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 28, 36, 44, 52 or 60 pixels. Text is 16 pixels up to `md`, so iOS doesn't zoom in on focus. Selects line up with inputs and buttons of the same size. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | The row height: 32, 40, 48, 56 or 64 pixels. Text is 16 pixels up to `md`, so iOS doesn't zoom in on focus. Selects line up with inputs and buttons of the same size. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"xs"` | Corner rounding. |
 | `el` | `HTMLSelectElement` |  | Bindable. The `<select>`. |
 | `class` | `ClassValue` |  | Classes for the select. Your classes override the select's. |
@@ -1826,7 +1827,7 @@ Switch is a checkbox underneath, so it submits its `name` and `value` with a for
 | --- | --- | --- | --- |
 | `checked` | `boolean` | `false` | Bindable. Whether the switch is on. |
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The color of the track when on. Plain uses your theme's neutral text color, and inherit the surrounding text color. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The track, 16×28, 24×40, 28×48, 32×52 or 36×60 pixels, sits inside the shared row of the same size. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The track, 16×28, 24×40, 28×48, 32×52 or 36×60 pixels, sits inside the shared row of the same size. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding, for the track and its thumb. |
 | `el` | `HTMLInputElement` |  | Bindable. The `<input>`. |
 | `class` | `ClassValue` |  | Classes for the switch. Your classes override the switch's. |
@@ -2263,7 +2264,7 @@ Mark the loading region with `aria-busy`, and swap the skeletons for the content
     class="flex w-72 items-center gap-3"
   >
     {#if loading}
-      <Skeleton shape="full" class="size-9 shrink-0" />
+      <Skeleton shape="full" class="size-10 shrink-0" />
       <div class="flex flex-1 flex-col gap-1 text-sm">
         <Skeleton class="w-2/3" />
         <Skeleton class="w-full" />
@@ -3531,7 +3532,7 @@ Children can hold more than a label. Push a count to the end with `ml-auto`, and
 | `href` | `string` |  | Where the item links. |
 | `current` | `boolean` | `false` | Whether the item is the current page. In SvelteKit, compare href with page.url.pathname. |
 | `icon` | `LucideIcon` |  | An icon before the label. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | The item's height, from the shared size scale. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The item's height, from the shared size scale. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | The corner radius of the indicator. |
 | `el` | `HTMLElement` |  | Bindable. The `<a>`. |
 | `children` | `Snippet` |  | The label, and anything after it. |
@@ -3715,7 +3716,7 @@ Every other attribute, event handler and attachment passes through to the `<nav>
 
 > Move between the pages of a long list.
 
-Pagination splits a long list into pages, with previous and next and a button for each page. With many pages, it shows the first, the last and the current page, and an ellipsis for the rest, so it fits on a phone.
+Pagination splits a long list into pages, with previous and next and a button for each page. With many pages, it shows the first, the last and the current page, and an ellipsis for the rest. On a phone it shows fewer pages near each end, so it fits on one line.
 
 ### Examples
 
@@ -3976,7 +3977,7 @@ When the person's name is right beside the avatar, leave out `alt` so screen rea
 | `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"tonal"` | The fallback's background style. |
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"secondary"` | The theme color the fallback uses. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height, on Button's scale: 28, 36, 44, 52 or 60 pixels. Fallback text scales with it. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height, on Button's scale: 32, 40, 48, 56 or 64 pixels. Fallback text scales with it. |
 | `el` | `HTMLElement` |  | Bindable. The avatar's `<div>`. |
 | `class` | `ClassValue` |  | Classes for the avatar. For a one-off size, use a height or size class like `size-16`. |
 | `children` | `Snippet` |  | The fallback, like initials or an icon. |
@@ -4764,7 +4765,7 @@ A table is as wide as its content. For one that may not fit, wrap it in an eleme
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `children` | `Snippet` |  | The table's content: a `<caption>`, `<thead>`, `<tbody>` and `<tfoot>` with their rows. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The height of a row: 28, 36, 44, 52 or 60 pixels. Rows grow to fit what's in them. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The height of a row: 32, 40, 48, 56 or 64 pixels. Rows grow to fit what's in them. |
 | `el` | `HTMLElement` |  | Bindable. The `<table>`. |
 | `class` | `ClassValue` |  | Classes for the table. Your classes override the table's. |
 
@@ -4857,7 +4858,7 @@ An item can appear in more than one place, like a task two milestones depend on.
 | `onMove` | `(move: TreeMove<T>) => void` |  | Makes rows movable by dragging and with Alt and the arrow keys. Called with `{ item, from, to }`, where `from` and `to` are each `{ parent, index }`. Move the item from `from.parent`'s children to `to.index` in `to.parent`'s. |
 | `onCopy` | `(move: TreeMove<T>) => void` |  | Lets people hold Alt while they drop to add the item at `to` and keep it at `from`, for items with more than one parent. |
 | `canDrop` | `(move: TreeMove<T>) => boolean` |  | Return `false` to refuse a move or copy, like into an item that can't have children. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The height of a row: 28, 36, 44, 52 or 60 pixels. Rows grow to fit what's in them. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The height of a row: 32, 40, 48, 56 or 64 pixels. Rows grow to fit what's in them. |
 | `el` | `HTMLElement` |  | Bindable. The `<ul>`. |
 | `class` | `ClassValue` |  | Classes for the `<ul>`, like a width. Your classes override the tree's. |
 
@@ -4896,7 +4897,7 @@ With `onMove`, drag a row by its first column, or move it with Alt and the arrow
 | `head` | `Snippet` |  | The header row's `<th>`s, the first for the tree column. |
 | `item` | `Snippet<[T]>` |  | Fills a row's first cell, after its chevron. |
 | `cells` | `Snippet<[T]>` |  | A row's other `<td>`s. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | The height of a row: 28, 36, 44, 52 or 60 pixels. Rows grow to fit what's in them. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | The height of a row: 32, 40, 48, 56 or 64 pixels. Rows grow to fit what's in them. |
 | `el` | `HTMLElement` |  | Bindable. The `<table>`. |
 | `class` | `ClassValue` |  | Classes for the `<table>`, like a width. Your classes override the tree grid's. |
 

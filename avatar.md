@@ -39,7 +39,7 @@ When the person's name is right beside the avatar, leave out `alt` so screen rea
 | `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"tonal"` | The fallback's background style. |
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"secondary"` | The theme color the fallback uses. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height, on Button's scale: 28, 36, 44, 52 or 60 pixels. Fallback text scales with it. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height, on Button's scale: 32, 40, 48, 56 or 64 pixels. Fallback text scales with it. |
 | `el` | `HTMLElement` |  | Bindable. The avatar's `<div>`. |
 | `class` | `ClassValue` |  | Classes for the avatar. For a one-off size, use a height or size class like `size-16`. |
 | `children` | `Snippet` |  | The fallback, like initials or an icon. |

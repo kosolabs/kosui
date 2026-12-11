@@ -76,7 +76,7 @@ Without `onClick` or `onDelete`, a chip is plain text and stays out of the tab o
 ## Accessibility
 
 - With `onClick`, the label is a native `<button>`; without it, the label is text.
-- The remove button is named "Remove" plus the chip's label, like "Remove ada@example.com", and is at least 24 pixels square from the `sm` size up.
+- The remove button is named "Remove" plus the chip's label, like "Remove ada@example.com", and is at least 24 pixels square.
 - Backspace or Delete on a focused chip calls `onDelete`.
 - Chip's buttons have `type="button"`, so they never submit a form.
 
@@ -90,7 +90,7 @@ Without `onClick` or `onDelete`, a chip is plain text and stays out of the tab o
 | `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"filled"` | How much attention the chip draws. |
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The theme color the chip uses. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"sm"` | Corner rounding. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | Text size and padding. The remove button grows with it, and is 24 pixels or larger from `sm` up. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"xs"` | The row height: 32, 40, 48, 56 or 64 pixels. The remove button grows with it. |
 | `el` | `HTMLElement` |  | Bindable. The chip's `<div>`. |
 | `class` | `ClassValue` |  | Classes for the chip. Your classes override the chip's. |
 | `children` | `Snippet` |  | The label. |

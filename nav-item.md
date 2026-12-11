@@ -99,7 +99,7 @@ Children can hold more than a label. Push a count to the end with `ml-auto`, and
 | `href` | `string` |  | Where the item links. |
 | `current` | `boolean` | `false` | Whether the item is the current page. In SvelteKit, compare href with page.url.pathname. |
 | `icon` | `LucideIcon` |  | An icon before the label. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"md"` | The item's height, from the shared size scale. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The item's height, from the shared size scale. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | The corner radius of the indicator. |
 | `el` | `HTMLElement` |  | Bindable. The `<a>`. |
 | `children` | `Snippet` |  | The label, and anything after it. |

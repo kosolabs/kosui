@@ -40,7 +40,7 @@ Make Fab the last child of a scrolling container. It floats in the bottom corner
 | --- | --- | --- | --- |
 | `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"elevated"` | How much attention the Fab draws. |
 | `clear` | `boolean` | `false` | Make room below the content, so at the end of a scroll the Fab sits below the last item instead of covering it. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The row height, on Button's scale: 28, 36, 44, 52 or 60 pixels. The default, 52, is two sizes above Button's. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The row height, on Button's scale: 32, 40, 48, 56 or 64 pixels. The default, 52, is two sizes above Button's. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"lg"` | Corner rounding. The default, 16 pixels, is Material 3's FAB shape. |
 
 Fab takes every other Button prop, including `color`, `href`, `icon` and `tooltip`, with the same defaults. Every attribute, event handler and attachment passes through to the rendered element.

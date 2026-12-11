@@ -32,7 +32,7 @@ Mark the loading region with `aria-busy`, and swap the skeletons for the content
     class="flex w-72 items-center gap-3"
   >
     {#if loading}
-      <Skeleton shape="full" class="size-9 shrink-0" />
+      <Skeleton shape="full" class="size-10 shrink-0" />
       <div class="flex flex-1 flex-col gap-1 text-sm">
         <Skeleton class="w-2/3" />
         <Skeleton class="w-full" />

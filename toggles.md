@@ -156,7 +156,7 @@ With a `name`, the group submits its value with a form, like radio buttons.
 | `onChange` | `(value: T) => void` |  | Called when someone chooses a button. |
 | `name` | `string` |  | The name the value submits under in a form. Without it, the group has a generated name. |
 | `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The color of the edges, the chosen button and focus. |
-| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 28, 36, 44, 52 or 60 pixels, the same as a Button of that size. |
+| `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 32, 40, 48, 56 or 64 pixels, the same as a Button of that size. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding at the group's two ends. |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Whether the buttons sit in a row or a column. In a column, each is as wide as the widest. |
 | `el` | `HTMLDivElement` |  | Bindable. The group's `<div>`. |
