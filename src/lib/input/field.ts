@@ -40,4 +40,5 @@ export const fieldClasses = ({
     "user-invalid:border-m3-error user-invalid:outline-m3-error user-invalid:focus-visible:outline-m3-error aria-invalid:border-m3-error aria-invalid:outline-m3-error",
 
     baseClasses({ shape }),
+    variant === "filled" && "rounded-b-none",
   );
