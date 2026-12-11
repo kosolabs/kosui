@@ -10,7 +10,7 @@
   import { COUNTRIES } from "./countries.js";
 
   let variant: InputVariant = $state("outlined");
-  let size: Size = $state("sm");
+  let size: Size = $state("md");
   let country = $state("");
   let chosen = $state("");
 
@@ -60,7 +60,7 @@
         <Code
           component="Autocomplete"
           bindables={{ value: "" }}
-          defaults={{ variant: "outlined", size: "sm" }}
+          defaults={{ variant: "outlined", size: "md" }}
           values={{ variant, size }}
           expressions={{ options: "matches" }}
         />

@@ -40,7 +40,7 @@ export const docs: ComponentDocs = {
           type: `"xs" | "sm" | "md" | "lg" | "xl"`,
           default: `"lg"`,
           description:
-            "The row height, on Button's scale: 28, 36, 44, 52 or 60 pixels. The default, 52, is two sizes above Button's.",
+            "The row height, on Button's scale: 32, 40, 48, 56 or 64 pixels. The default, 52, is two sizes above Button's.",
         },
         {
           name: "shape",

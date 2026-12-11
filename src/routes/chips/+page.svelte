@@ -24,7 +24,7 @@
   let variant: Variant = $state("filled");
   let color: Color = $state("primary");
   let shape: Shape = $state("sm");
-  let size: Size = $state("sm");
+  let size: Size = $state("xs");
   let clickable = $state(false);
   let deletable = $state(true);
   let labels = $state([...LABELS]);
@@ -104,7 +104,7 @@
             variant: "filled",
             color: "primary",
             shape: "sm",
-            size: "sm",
+            size: "xs",
           }}
           values={{ variant, color, shape, size }}
           expressions={{

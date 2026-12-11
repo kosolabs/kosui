@@ -26,11 +26,11 @@ test.describe("NavItem Component Tests", () => {
       .first()
       .getByRole("link", { name: "Inbox" });
     for (const [size, height] of [
-      ["xs", 28],
-      ["sm", 36],
-      ["md", 44],
-      ["lg", 52],
-      ["xl", 60],
+      ["xs", 32],
+      ["sm", 40],
+      ["md", 48],
+      ["lg", 56],
+      ["xl", 64],
     ] as const) {
       await page
         .getByRole("radio", { name: size, exact: true })

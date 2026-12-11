@@ -83,7 +83,7 @@ export const docs: ComponentDocs = {
           type: `"xs" | "sm" | "md" | "lg" | "xl"`,
           default: `"sm"`,
           description:
-            "The height of a row: 28, 36, 44, 52 or 60 pixels. Rows grow to fit what's in them.",
+            "The height of a row: 32, 40, 48, 56 or 64 pixels. Rows grow to fit what's in them.",
         },
         {
           name: "el",

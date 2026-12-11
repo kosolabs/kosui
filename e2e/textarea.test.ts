@@ -49,11 +49,11 @@ test.describe("Textarea Component Tests", () => {
       (el) => ((el as HTMLTextAreaElement).rows = 1),
     );
     for (const [size, pixels] of Object.entries({
-      xs: 28,
-      sm: 36,
-      md: 44,
-      lg: 52,
-      xl: 60,
+      xs: 32,
+      sm: 40,
+      md: 48,
+      lg: 56,
+      xl: 64,
     })) {
       await choose(page, "Size", size);
       await expect.poll(() => height(playground(page))).toBe(pixels);
@@ -66,9 +66,9 @@ test.describe("Textarea Component Tests", () => {
     const post = page.getByRole("button", { name: "Post" });
     await expect
       .poll(async () => [await height(comment(page)), await height(post)])
-      .toEqual([36, 36]);
+      .toEqual([40, 40]);
     await comment(page).fill("one\ntwo\nthree");
-    await expect.poll(() => height(comment(page))).toBeGreaterThan(36);
+    await expect.poll(() => height(comment(page))).toBeGreaterThan(40);
     await post.click();
     await expect(
       page.getByRole("listitem").filter({ hasText: "three" }),

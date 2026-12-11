@@ -17,11 +17,11 @@
     >;
 
   const SIZES: Record<Size, string> = {
-    xs: "h-7 gap-1.5 px-3 text-xs",
-    sm: "h-9 gap-2 px-4 text-sm",
-    md: "h-11 gap-2 px-5 text-base",
-    lg: "h-13 gap-2.5 px-6 text-lg",
-    xl: "h-15 gap-3 px-7 text-xl",
+    xs: "h-8 gap-1.5 px-3 text-xs",
+    sm: "h-10 gap-2 px-4 text-sm",
+    md: "h-12 gap-2 px-5 text-base",
+    lg: "h-14 gap-2.5 px-6 text-lg",
+    xl: "h-16 gap-3 px-7 text-xl",
   };
 
   const BORDERS: Record<Orientation, string> = {

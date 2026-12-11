@@ -16,7 +16,7 @@
     { name: "Archive", icon: Archive },
   ];
 
-  let size: Size = $state("md");
+  let size: Size = $state("lg");
   let shape: Shape = $state("full");
   let icons = $state(true);
   let current = $state("Inbox");
@@ -61,7 +61,7 @@
       {#snippet code()}
         <Code
           component="NavItem"
-          defaults={{ href: "", current: false, size: "md", shape: "full" }}
+          defaults={{ href: "", current: false, size: "lg", shape: "full" }}
           values={{ href: "/inbox", current: true, size, shape }}
           expressions={{ icon: icons ? "Inbox" : undefined }}
           imports={icons ? [`import { Inbox } from "@lucide/svelte";`] : []}

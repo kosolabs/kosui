@@ -16,6 +16,7 @@
   >
     <Textarea
       rows={1}
+      size="sm"
       aria-label="Comment"
       placeholder="Add a comment"
       class="field-sizing-content max-h-40 flex-1 resize-none"

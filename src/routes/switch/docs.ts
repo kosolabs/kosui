@@ -48,7 +48,7 @@ export const docs: ComponentDocs = {
         {
           name: "size",
           type: `"xs" | "sm" | "md" | "lg" | "xl"`,
-          default: `"sm"`,
+          default: `"lg"`,
           description:
             "The track, 16×28, 24×40, 28×48, 32×52 or 36×60 pixels, sits inside the shared row of the same size.",
         },

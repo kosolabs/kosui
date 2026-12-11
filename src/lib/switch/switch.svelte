@@ -33,7 +33,7 @@
     el = $bindable(),
     class: className,
     color = "primary",
-    size = "sm",
+    size = "lg",
     shape = "full",
     ...restProps
   }: SwitchProps = $props();

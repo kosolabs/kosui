@@ -29,9 +29,9 @@ test.describe("Date Picker Tests", () => {
       .getByTestId("preview")
       .getByLabel("Date", { exact: true });
     for (const [size, height] of [
-      ["xs", 28],
-      ["md", 44],
-      ["xl", 60],
+      ["xs", 32],
+      ["md", 48],
+      ["xl", 64],
     ] as const) {
       await page
         .getByRole("radiogroup", { name: "Size" })

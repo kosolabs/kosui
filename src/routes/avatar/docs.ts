@@ -56,7 +56,7 @@ export const docs: ComponentDocs = {
           type: `"xs" | "sm" | "md" | "lg" | "xl"`,
           default: `"sm"`,
           description:
-            "The row height, on Button's scale: 28, 36, 44, 52 or 60 pixels. Fallback text scales with it.",
+            "The row height, on Button's scale: 32, 40, 48, 56 or 64 pixels. Fallback text scales with it.",
         },
         {
           name: "el",

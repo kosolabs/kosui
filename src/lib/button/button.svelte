@@ -34,18 +34,18 @@
   export type ButtonProps = ButtonActionProps | ButtonLinkProps;
 
   const LABEL_SIZES: Record<Size, string> = {
-    xs: "gap-1.5 px-3 py-1.5 text-xs",
-    sm: "gap-2 px-4 py-2 text-sm",
-    md: "gap-2 px-5 py-2.5 text-base",
-    lg: "gap-2.5 px-6 py-3 text-lg",
-    xl: "gap-3 px-7 py-4 text-xl",
+    xs: "gap-1.5 px-3 py-2 text-xs",
+    sm: "gap-2 px-4 py-2.5 text-sm",
+    md: "gap-2 px-5 py-3 text-base",
+    lg: "gap-2.5 px-6 py-3.5 text-lg",
+    xl: "gap-3 px-7 py-4.5 text-xl",
   };
   const ICON_ONLY_SIZES: Record<Size, string> = {
-    xs: "size-7",
-    sm: "size-9",
-    md: "size-11",
-    lg: "size-13",
-    xl: "size-15",
+    xs: "size-8",
+    sm: "size-10",
+    md: "size-12",
+    lg: "size-14",
+    xl: "size-16",
   };
   const ICON_SIZES: Record<Size, number> = {
     xs: 14,

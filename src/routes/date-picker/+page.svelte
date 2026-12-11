@@ -19,7 +19,7 @@
 
   let type: DateType = $state("date");
   let variant: InputVariant = $state("outlined");
-  let size: Size = $state("sm");
+  let size: Size = $state("md");
   let value = $state("");
 </script>
 
@@ -63,7 +63,7 @@
         <Code
           component="Input"
           bindables={{ value: "" }}
-          defaults={{ variant: "outlined", size: "sm" }}
+          defaults={{ variant: "outlined", size: "md" }}
           values={{ type, variant, size, "aria-label": LABELS[type] }}
         />
       {/snippet}

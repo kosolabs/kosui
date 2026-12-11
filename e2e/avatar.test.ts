@@ -55,11 +55,11 @@ test.describe("Avatar Component Tests", () => {
     page,
   }) => {
     for (const [size, height] of Object.entries({
-      xs: 28,
-      sm: 36,
-      md: 44,
-      lg: 52,
-      xl: 60,
+      xs: 32,
+      sm: 40,
+      md: 48,
+      lg: 56,
+      xl: 64,
     })) {
       await choose(page, "Size", size);
       await expect

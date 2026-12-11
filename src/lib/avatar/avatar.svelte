@@ -10,11 +10,11 @@
     SizeProp;
 
   const HEIGHTS: Record<Size, string> = {
-    xs: "h-7",
-    sm: "h-9",
-    md: "h-11",
-    lg: "h-13",
-    xl: "h-15",
+    xs: "h-8",
+    sm: "h-10",
+    md: "h-12",
+    lg: "h-14",
+    xl: "h-16",
   };
 </script>
 

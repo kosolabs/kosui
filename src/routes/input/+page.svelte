@@ -20,7 +20,7 @@
 
   let variant: InputVariant = $state("outlined");
   let color: Color = $state("primary");
-  let size: Size = $state("sm");
+  let size: Size = $state("md");
   let shape: Shape = $state("xs");
   let disabled = $state(false);
   let invalid = $state(false);
@@ -75,7 +75,7 @@
           defaults={{
             variant: "outlined",
             color: "primary",
-            size: "sm",
+            size: "md",
             shape: "xs",
             disabled: false,
             "aria-invalid": false,

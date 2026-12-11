@@ -14,18 +14,18 @@
     SurfaceProps;
 
   const LABEL_SIZES: Record<Size, string> = {
-    xs: "px-2 py-0.5 text-xs",
-    sm: "px-3 py-1 text-sm",
-    md: "px-3.5 py-1.5 text-base",
-    lg: "px-4 py-2 text-lg",
-    xl: "px-5 py-2.5 text-xl",
+    xs: "px-3 py-1.5 text-sm",
+    sm: "px-4 py-2.5 text-sm",
+    md: "px-4 py-3 text-base",
+    lg: "px-5 py-3.5 text-lg",
+    xl: "px-6 py-4.5 text-xl",
   };
   const REMOVE_SIZES: Record<Size, [string, number]> = {
-    xs: ["size-5", 12],
-    sm: ["size-6", 14],
-    md: ["size-7", 16],
-    lg: ["size-8", 18],
-    xl: ["size-9", 20],
+    xs: ["size-6", 14],
+    sm: ["size-7", 16],
+    md: ["size-8", 18],
+    lg: ["size-9", 20],
+    xl: ["size-10", 22],
   };
 </script>
 
@@ -40,7 +40,7 @@
     variant = "filled",
     color = "primary",
     shape = "sm",
-    size = "sm",
+    size = "xs",
     ...restProps
   }: ChipProps = $props();
 
