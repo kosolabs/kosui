@@ -71,8 +71,9 @@ export const docs: ComponentDocs = {
         {
           name: "shape",
           type: `"none" | "xs" | "sm" | "md" | "lg" | "xl" | "full"`,
-          default: `"xs"`,
-          description: "The corner radius.",
+          default: `"lg"`,
+          description:
+            "The corner radius. The first and last items follow it, inset by the menu's padding, as Material 3's menus do.",
         },
         {
           name: "el",

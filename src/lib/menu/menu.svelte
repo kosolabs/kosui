@@ -1,6 +1,5 @@
 <script module lang="ts">
-  import type { ShapeProp } from "#lib/base.js";
-  import { baseClasses } from "#lib/base.js";
+  import type { Shape, ShapeProp } from "#lib/base.js";
   import { mergeProps } from "#lib/merge-props.js";
   import {
     Popover,
@@ -30,6 +29,16 @@
     Omit<PopoverProps, "placement" | "anchorEl" | "onKeydownWhileOpen">;
 
   type Start = "first" | "last" | "menu";
+
+  const RADII: Record<Shape, string> = {
+    none: "[--menu-radius:0px]",
+    xs: "[--menu-radius:var(--radius-sm)]",
+    sm: "[--menu-radius:var(--radius-lg)]",
+    md: "[--menu-radius:var(--radius-xl)]",
+    lg: "[--menu-radius:var(--radius-2xl)]",
+    xl: "[--menu-radius:1.75rem]",
+    full: "[--menu-radius:calc(infinity*1px)]",
+  };
 </script>
 
 <script lang="ts">
@@ -38,7 +47,7 @@
     el = $bindable(),
     trigger,
     placement = "bottom-start",
-    shape = "xs",
+    shape = "lg",
     class: className,
     children,
     ...restProps
@@ -160,7 +169,7 @@
   role="menu"
   aria-labelledby="{id}-trigger"
   tabindex={-1}
-  class={cn(baseClasses({ shape }), "m3-menu min-w-40 outline-none", className)}
+  class={cn("m3-menu min-w-40 outline-none", RADII[shape], className)}
   {...mergeProps(restProps, {
     onkeydown,
     onpointerleave,
