@@ -30,6 +30,10 @@ When you do hand-roll something because a feature isn't Baseline, add it to `WOR
 
 Style a list that drops down from a control with the `m3-menu` utility from `theme.css`, and its options with `m3-menu-item`, so Menu, Select, Autocomplete and anything new look the same. Each component adds only what's its own, like width or how an option shows it's highlighted.
 
+## Row Heights
+
+A row's height, whether a button, field, menu item or list item, comes from the shared size scale in the README's Shared Vocabulary, written as plain Tailwind classes like `h-10` or `py-2.5 text-sm`, so a `class` can override it. Never hard-code a height off the scale. If a component needs one the scale lacks, raise it rather than work around it.
+
 ## Text Sizes
 
 Text a person types into is at least 16px at every size, as Material 3's Body Large; iOS zooms the page in when a field with smaller text gets focus. Labels, like those on buttons, chips and menu items, can be smaller and scale with `size`.

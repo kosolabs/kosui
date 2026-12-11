@@ -133,7 +133,7 @@
         aria-selected={index === current}
         aria-checked={action.selected?.()}
         title={action.description}
-        class="flex min-h-9 cursor-pointer items-center gap-3 rounded-sm px-3 text-sm aria-selected:bg-m3-on-surface/10"
+        class="flex min-h-12 cursor-pointer items-center gap-3 rounded-sm px-3 text-sm aria-selected:bg-m3-on-surface/10"
         onmousedown={(event) => event.preventDefault()}
         onpointermove={() => (active = index)}
         onclick={() => run(action)}

@@ -66,7 +66,7 @@ test.describe("Button Component Tests", () => {
     await expect(save(page)).not.toContainText("Save");
   });
 
-  const HEIGHTS = { xs: 28, sm: 36, md: 44, lg: 52, xl: 60 };
+  const HEIGHTS = { xs: 32, sm: 40, md: 48, lg: 56, xl: 64 };
 
   for (const content of ["label", "icon", "both"]) {
     test(`buttons with ${content} content are the same height at each size`, async ({

@@ -1,16 +1,18 @@
 export type PageItem = number | "ellipsis";
 
-const MAX_ITEMS = 5;
-
-export function pageItems(page: number, count: number): PageItem[] {
-  if (count <= MAX_ITEMS) {
+export function pageItems(
+  page: number,
+  count: number,
+  edge: number,
+): PageItem[] {
+  if (count <= edge * 2 - 1) {
     return range(1, count);
   }
-  if (page <= 3) {
-    return [1, 2, 3, "ellipsis", count];
+  if (page <= edge) {
+    return [...range(1, edge), "ellipsis", count];
   }
-  if (page >= count - 2) {
-    return [1, "ellipsis", count - 2, count - 1, count];
+  if (page > count - edge) {
+    return [1, "ellipsis", ...range(count - edge + 1, count)];
   }
   return [1, "ellipsis", page, "ellipsis", count];
 }

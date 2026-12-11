@@ -17,7 +17,7 @@
   } from "#ui";
 
   let color: Color = $state("primary");
-  let size: Size = $state("sm");
+  let size: Size = $state("lg");
   let shape: Shape = $state("full");
   let disabled = $state(false);
   let checked = $state(false);
@@ -66,7 +66,7 @@
           bindables={{ checked: false }}
           defaults={{
             color: "primary",
-            size: "sm",
+            size: "lg",
             shape: "full",
             disabled: false,
             "aria-label": "",

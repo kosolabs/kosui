@@ -31,7 +31,7 @@
     class: className,
     variant = "outlined",
     color = "primary",
-    size = "sm",
+    size = "md",
     shape = "xs",
     children,
     ...restProps

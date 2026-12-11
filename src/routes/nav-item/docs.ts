@@ -48,7 +48,7 @@ export const docs: ComponentDocs = {
         {
           name: "size",
           type: `"xs" | "sm" | "md" | "lg" | "xl"`,
-          default: `"md"`,
+          default: `"lg"`,
           description: "The item's height, from the shared size scale.",
         },
         {

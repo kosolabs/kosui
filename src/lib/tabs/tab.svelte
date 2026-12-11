@@ -14,11 +14,11 @@
     Omit<HTMLButtonAttributes, "value" | "type" | "children" | "class">;
 
   const SIZES: Record<Size, string> = {
-    xs: "h-7 px-3 text-xs",
-    sm: "h-9 px-4 text-sm",
-    md: "h-11 px-4 text-sm",
-    lg: "h-13 px-5 text-base",
-    xl: "h-15 px-6 text-lg",
+    xs: "h-8 px-3 text-xs",
+    sm: "h-10 px-4 text-sm",
+    md: "h-12 px-4 text-sm",
+    lg: "h-14 px-5 text-base",
+    xl: "h-16 px-6 text-lg",
   };
 
   const LABELS: Record<Color, string> = {

@@ -27,11 +27,11 @@
     Omit<HTMLAttributes<HTMLUListElement>, "class" | "children">;
 
   const SIZES: Record<Size, string> = {
-    xs: "min-h-7 text-xs",
-    sm: "min-h-9 text-sm",
-    md: "min-h-11 text-sm",
-    lg: "min-h-13 text-base",
-    xl: "min-h-15 text-base",
+    xs: "min-h-8 text-xs",
+    sm: "min-h-10 text-sm",
+    md: "min-h-12 text-sm",
+    lg: "min-h-14 text-base",
+    xl: "min-h-16 text-base",
   };
 
   const INDENT_REM = 1.5;

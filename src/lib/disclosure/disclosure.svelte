@@ -15,11 +15,11 @@
     Omit<HTMLDetailsAttributes, "open" | "children" | "class">;
 
   const SIZES: Record<Size, string> = {
-    xs: "[--inset:--spacing(3)] [&>summary]:min-h-7 [&>summary]:py-1 [&>summary]:text-xs",
-    sm: "[--inset:--spacing(4)] [&>summary]:min-h-9 [&>summary]:py-1.5 [&>summary]:text-sm",
-    md: "[--inset:--spacing(4)] [&>summary]:min-h-11 [&>summary]:py-1.5 [&>summary]:text-sm",
-    lg: "[--inset:--spacing(5)] [&>summary]:min-h-13 [&>summary]:py-1.5 [&>summary]:text-base",
-    xl: "[--inset:--spacing(6)] [&>summary]:min-h-15 [&>summary]:py-1.5 [&>summary]:text-lg",
+    xs: "[--inset:--spacing(3)] [&>summary]:min-h-8 [&>summary]:py-1 [&>summary]:text-xs",
+    sm: "[--inset:--spacing(4)] [&>summary]:min-h-10 [&>summary]:py-1.5 [&>summary]:text-sm",
+    md: "[--inset:--spacing(4)] [&>summary]:min-h-12 [&>summary]:py-1.5 [&>summary]:text-sm",
+    lg: "[--inset:--spacing(5)] [&>summary]:min-h-14 [&>summary]:py-1.5 [&>summary]:text-base",
+    xl: "[--inset:--spacing(6)] [&>summary]:min-h-16 [&>summary]:py-1.5 [&>summary]:text-lg",
   };
 </script>
 

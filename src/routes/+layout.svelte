@@ -228,7 +228,7 @@
         variant="plain"
         color="plain"
         aria-label="GitHub"
-        class="size-9 px-0"
+        class="size-10 px-0"
       >
         <GithubMark class="size-5" />
       </Button>

@@ -5,7 +5,7 @@
   const STAND_INS: Record<string, string> = {
     "text line": "w-48",
     block: "h-20 w-48",
-    avatar: "size-9",
+    avatar: "size-10",
   };
 
   let standIn = $state("text line");

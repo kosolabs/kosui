@@ -43,7 +43,7 @@
       <input
         type="color"
         aria-label="Pick a source color"
-        class="h-9 w-12 shrink-0 cursor-pointer rounded-sm"
+        class="h-12 w-12 shrink-0 cursor-pointer rounded-sm"
         bind:value={theme.source}
       />
       <Input

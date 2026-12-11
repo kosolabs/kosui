@@ -22,11 +22,11 @@
     Omit<HTMLAnchorAttributes, "href">;
 
   const SIZES: Record<Size, string> = {
-    xs: "h-7 gap-2 px-3 text-xs",
-    sm: "h-9 gap-3 px-4 text-sm",
-    md: "h-11 gap-3 px-4 text-sm",
-    lg: "h-13 gap-3 px-4 text-base",
-    xl: "h-15 gap-4 px-5 text-base",
+    xs: "h-8 gap-2 px-3 text-xs",
+    sm: "h-10 gap-3 px-4 text-sm",
+    md: "h-12 gap-3 px-4 text-sm",
+    lg: "h-14 gap-3 px-4 text-base",
+    xl: "h-16 gap-4 px-5 text-base",
   };
 </script>
 
@@ -39,7 +39,7 @@
     el = $bindable(),
     class: className,
     shape = "full",
-    size = "md",
+    size = "lg",
     ...restProps
   }: NavItemProps = $props();
 </script>

@@ -12,11 +12,11 @@
     Omit<HTMLTableAttributes, "class">;
 
   const SIZES: Record<Size, string> = {
-    xs: "text-xs [:where(&)_:is(td,th)]:h-7 [:where(&)_:is(td,th)]:px-2",
-    sm: "text-sm [:where(&)_:is(td,th)]:h-9 [:where(&)_:is(td,th)]:px-3",
-    md: "text-sm [:where(&)_:is(td,th)]:h-11 [:where(&)_:is(td,th)]:px-4",
-    lg: "text-sm [:where(&)_:is(td,th)]:h-13 [:where(&)_:is(td,th)]:px-4",
-    xl: "text-base [:where(&)_:is(td,th)]:h-15 [:where(&)_:is(td,th)]:px-4",
+    xs: "text-xs [:where(&)_:is(td,th)]:h-8 [:where(&)_:is(td,th)]:px-2",
+    sm: "text-sm [:where(&)_:is(td,th)]:h-10 [:where(&)_:is(td,th)]:px-3",
+    md: "text-sm [:where(&)_:is(td,th)]:h-12 [:where(&)_:is(td,th)]:px-4",
+    lg: "text-sm [:where(&)_:is(td,th)]:h-14 [:where(&)_:is(td,th)]:px-4",
+    xl: "text-base [:where(&)_:is(td,th)]:h-16 [:where(&)_:is(td,th)]:px-4",
   };
 </script>
 

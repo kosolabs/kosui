@@ -24,11 +24,11 @@ export const VOCABULARY_INTRO =
   'Learn a prop once and it works everywhere. Each component picks its own defaults, but a value like `variant="tonal"` or `size="md"` looks and behaves the same wherever it appears.';
 
 export const ROW_HEIGHTS: Record<Size, { pixels: number; row: string }> = {
-  xs: { pixels: 28, row: "h-7" },
-  sm: { pixels: 36, row: "h-9" },
-  md: { pixels: 44, row: "h-11" },
-  lg: { pixels: 52, row: "h-13" },
-  xl: { pixels: 60, row: "h-15" },
+  xs: { pixels: 32, row: "h-8" },
+  sm: { pixels: 40, row: "h-10" },
+  md: { pixels: 48, row: "h-12" },
+  lg: { pixels: 56, row: "h-14" },
+  xl: { pixels: 64, row: "h-16" },
 };
 
 export const SCALES = {

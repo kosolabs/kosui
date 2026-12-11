@@ -25,7 +25,7 @@ export const docs: ComponentDocs = {
   ],
   accessibility: [
     "With `onClick`, the label is a native `<button>`; without it, the label is text.",
-    'The remove button is named "Remove" plus the chip\'s label, like "Remove ada@example.com", and is at least 24 pixels square from the `sm` size up.',
+    'The remove button is named "Remove" plus the chip\'s label, like "Remove ada@example.com", and is at least 24 pixels square.',
     "Backspace or Delete on a focused chip calls `onDelete`.",
     'Chip\'s buttons have `type="button"`, so they never submit a form.',
   ],
@@ -69,9 +69,9 @@ export const docs: ComponentDocs = {
         {
           name: "size",
           type: `"xs" | "sm" | "md" | "lg" | "xl"`,
-          default: `"sm"`,
+          default: `"xs"`,
           description:
-            "Text size and padding. The remove button grows with it, and is 24 pixels or larger from `sm` up.",
+            "The row height: 32, 40, 48, 56 or 64 pixels. The remove button grows with it.",
         },
         {
           name: "el",
