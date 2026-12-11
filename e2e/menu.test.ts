@@ -47,6 +47,31 @@ test.describe("Menu Component Tests", () => {
     });
   }
 
+  test("the first and last items round with the menu, inset by its padding", async ({
+    page,
+  }) => {
+    const corners = (name: string) =>
+      item(page, name).evaluate((el) => {
+        const style = getComputedStyle(el);
+        return [style.borderTopLeftRadius, style.borderBottomLeftRadius];
+      });
+    for (const [shape, end] of [
+      ["xs", "4px"],
+      ["md", "8px"],
+      ["lg", "12px"],
+    ]) {
+      await page
+        .getByRole("radiogroup", { name: "Shape" })
+        .getByRole("radio", { name: shape, exact: true })
+        .click();
+      await openWith(page, "Enter");
+      expect(await corners("Rename")).toEqual([end, "4px"]);
+      expect(await corners("Duplicate")).toEqual(["4px", "4px"]);
+      expect(await corners("Delete")).toEqual(["4px", end]);
+      await page.keyboard.press("Escape");
+    }
+  });
+
   test("ArrowUp on the trigger opens the menu on its last item", async ({
     page,
   }) => {

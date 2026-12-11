@@ -65,11 +65,24 @@
 }
 
 @utility m3-menu {
-  @apply max-h-[min(60vh,32rem)] overflow-y-auto rounded-sm bg-m3-surface-container p-1 text-m3-on-surface shadow-md shadow-m3-shadow/20;
+  @apply max-h-[min(60vh,32rem)] overflow-y-auto bg-m3-surface-container p-1 text-m3-on-surface shadow-md shadow-m3-shadow/20;
+  border-radius: var(--menu-radius, var(--radius-2xl));
 }
 
 @utility m3-menu-item {
   @apply flex min-h-12 items-center gap-2 rounded-sm px-3 py-1 text-sm outline-none disabled:text-m3-on-surface/38;
+  --menu-end-radius: max(
+    var(--radius-sm),
+    calc(var(--menu-radius, var(--radius-2xl)) - var(--spacing))
+  );
+  &:first-child {
+    border-start-start-radius: var(--menu-end-radius);
+    border-start-end-radius: var(--menu-end-radius);
+  }
+  &:last-child {
+    border-end-start-radius: var(--menu-end-radius);
+    border-end-end-radius: var(--menu-end-radius);
+  }
 }
 
 @layer base {

@@ -27,7 +27,7 @@
   bind:this={el}
   role="group"
   aria-labelledby="{id}-label"
-  class={cn(className)}
+  class={cn("not-last:[--menu-radius:0px]", className)}
   {...restProps}
 >
   <div

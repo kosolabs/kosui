@@ -24,7 +24,7 @@
   ] as const;
 
   let placement: PopoverPlacement = $state("bottom-start");
-  let shape: Shape = $state("xs");
+  let shape: Shape = $state("lg");
   let keepOpen = $state(false);
   let starred = $state(false);
   let pinned = $state(false);
@@ -91,7 +91,7 @@
         <Code
           component="Menu"
           components={["MenuItem", "MenuDivider", "Button"]}
-          defaults={{ placement: "bottom-start", shape: "xs" }}
+          defaults={{ placement: "bottom-start", shape: "lg" }}
           values={{ placement, shape }}
           children={`{#snippet trigger(props)}
         <Button {...props}>Options</Button>
