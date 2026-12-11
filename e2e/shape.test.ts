@@ -69,6 +69,35 @@ test.describe("Shape", () => {
     ["/slider", (page) => preview(page).getByRole("slider"), FULL],
   ];
 
+  test("a filled field rounds only its top corners", async ({ page }) => {
+    await page.goto("/input");
+    await page
+      .getByRole("radiogroup", { name: "Variant" })
+      .getByRole("radio", { name: "filled", exact: true })
+      .click();
+    const field = preview(page).getByRole("textbox");
+    await expect
+      .poll(() =>
+        field.evaluate((el) => {
+          const style = getComputedStyle(el);
+          return [
+            style.borderTopLeftRadius,
+            style.borderTopRightRadius,
+            style.borderBottomRightRadius,
+            style.borderBottomLeftRadius,
+          ];
+        }),
+      )
+      .toEqual(["4px", "4px", "0px", "0px"]);
+  });
+
+  test("a rich tooltip has Material 3's medium corners", async ({ page }) => {
+    await page.goto("/tooltips");
+    await page.getByRole("switch", { name: "Rich" }).check();
+    await preview(page).getByRole("button").hover();
+    await expectRadius(page.getByRole("tooltip"), 12);
+  });
+
   for (const [path, locate, pixels] of defaults) {
     test(`${path} defaults to Material 3's shape`, async ({ page }) => {
       await page.goto(path);
