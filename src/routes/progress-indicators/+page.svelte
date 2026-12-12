@@ -15,10 +15,10 @@
     ToggleButtonSetting,
   } from "#ui";
 
-  const INDICATORS = ["circular", "linear"];
+  const INDICATORS = ["linear", "circular"];
   const PROGRESSES = ["indeterminate", "0%", "25%", "60%", "100%"];
 
-  let indicator = $state("circular");
+  let indicator = $state("linear");
   let shown = $state("60%");
   let size: Size = $state("lg");
   let color: Color = $state("primary");
@@ -35,10 +35,10 @@
   {#snippet playground()}
     <Playground>
       {#snippet component()}
-        {#if indicator === "circular"}
-          <CircularProgress {progress} {size} {color}>{text}</CircularProgress>
-        {:else}
+        {#if indicator === "linear"}
           <LinearProgress {progress} {color} class="max-w-sm" />
+        {:else}
+          <CircularProgress {progress} {size} {color}>{text}</CircularProgress>
         {/if}
       {/snippet}
       {#snippet controls()}

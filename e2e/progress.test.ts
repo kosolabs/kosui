@@ -5,6 +5,7 @@ test.describe.configure({ mode: "parallel" });
 test.describe("CircularProgress Component Tests", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/progress-indicators");
+    await choose(page, "Indicator", "circular");
   });
 
   const ring = (page: Page) =>
@@ -59,7 +60,6 @@ test.describe("CircularProgress Component Tests", () => {
 test.describe("LinearProgress Component Tests", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/progress-indicators");
-    await choose(page, "Indicator", "linear");
   });
 
   const bar = (page: Page) =>
