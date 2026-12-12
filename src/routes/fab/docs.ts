@@ -4,7 +4,7 @@ import placementSource from "./examples/placement.svelte?raw";
 
 export const docs: ComponentDocs = {
   intro:
-    "A floating action button (Fab) holds the main action on a screen, like creating a task. It's a [Button](/button) with more presence: elevated by default, two sizes larger, and it floats in the bottom corner of its container. Give it a label to make an extended Fab.",
+    "A floating action button (Fab) holds the main action on a screen, like creating a task. It's a [Button](/button) with more presence: tonal in the primary color with a shadow by default, two sizes larger, and it floats in the bottom corner of its container. Give it a label to make an extended Fab.",
   examples: [
     {
       title: "Placing a Fab",
@@ -25,7 +25,7 @@ export const docs: ComponentDocs = {
         {
           name: "variant",
           type: `"elevated" | "filled" | "tonal" | "outlined" | "plain" | "text"`,
-          default: `"elevated"`,
+          default: `"tonal"`,
           description: "How much attention the Fab draws.",
         },
         {
@@ -50,7 +50,7 @@ export const docs: ComponentDocs = {
             "Corner rounding. The default, 16 pixels, is Material 3's FAB shape.",
         },
       ],
-      note: "Fab takes every other Button prop, including `color`, `href`, `icon` and `tooltip`, with the same defaults. Every attribute, event handler and attachment passes through to the rendered element.",
+      note: 'Fab takes every other Button prop, like `href`, `icon` and `tooltip`, with the same defaults, except that `color` defaults to `"primary"`. Every attribute, event handler and attachment passes through to the rendered element.',
     },
   ],
 };

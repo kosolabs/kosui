@@ -40,6 +40,18 @@ export type UnderlineProp = { underline?: Underline };
 
 export type Variants = VariantProp & ColorProp & ShapeProp;
 
+const VARIANT_COLORS: Record<Variant, Color> = {
+  elevated: "primary",
+  filled: "primary",
+  tonal: "secondary",
+  outlined: "plain",
+  plain: "plain",
+  text: "primary",
+};
+
+export const defaultColor = (variant: Variant): Color =>
+  VARIANT_COLORS[variant];
+
 export type BaseClassOptions = Variants &
   UnderlineProp & {
     hover?: boolean;

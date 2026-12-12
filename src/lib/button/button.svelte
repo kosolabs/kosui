@@ -1,6 +1,7 @@
 <script lang="ts" module>
   import {
     baseClasses,
+    defaultColor,
     type Size,
     type SizeProp,
     type Variants,
@@ -36,11 +37,11 @@
   export type ButtonProps = ButtonActionProps | ButtonLinkProps;
 
   const LABEL_SIZES: Record<Size, string> = {
-    xs: "gap-1.5 px-3 py-2 text-xs",
+    xs: "gap-2 px-3 py-1.5 text-sm",
     sm: "gap-2 px-4 py-2.5 text-sm",
     md: "gap-2 px-5 py-3 text-base",
-    lg: "gap-2.5 px-6 py-3.5 text-lg",
-    xl: "gap-3 px-7 py-4.5 text-xl",
+    lg: "gap-2 px-6 py-4 text-base",
+    xl: "gap-2.5 px-7 py-4.5 text-xl",
   };
   const ICON_ONLY_SIZES: Record<Size, string> = {
     xs: "size-8",
@@ -50,7 +51,7 @@
     xl: "size-16",
   };
   const LABEL_ICON_SIZES: Record<Size, number> = {
-    xs: 16,
+    xs: 20,
     sm: 20,
     md: 22,
     lg: 24,
@@ -60,8 +61,8 @@
     xs: 20,
     sm: 24,
     md: 24,
-    lg: 28,
-    xl: 32,
+    lg: 24,
+    xl: 28,
   };
 </script>
 
@@ -74,11 +75,13 @@
     el = $bindable(),
     class: className,
     variant = "outlined",
-    color = "primary",
+    color,
     shape = "full",
     size = "sm",
     ...restProps
   }: ButtonProps = $props();
+
+  let resolvedColor = $derived(color ?? defaultColor(variant));
 
   let tooltipLabel = $derived(
     !children && typeof tooltip === "string" ? tooltip : undefined,
@@ -90,8 +93,14 @@
 
   let classes = $derived(
     cn(
-      baseClasses({ variant, color, shape, hover: true, focus: true }),
-      "inline-flex shrink-0 items-center justify-center text-nowrap transition-all select-none not-disabled:active:scale-95",
+      baseClasses({
+        variant,
+        color: resolvedColor,
+        shape,
+        hover: true,
+        focus: true,
+      }),
+      "inline-flex shrink-0 items-center justify-center font-medium text-nowrap transition-all select-none not-disabled:active:scale-95",
       children ? LABEL_SIZES[size] : ICON_ONLY_SIZES[size],
       className,
     ),
