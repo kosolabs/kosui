@@ -14,11 +14,11 @@
     Omit<HTMLTextareaAttributes, "class">;
 
   const SIZES: Record<Size, string> = {
-    xs: "px-2.5 py-1 text-base",
-    sm: "px-3 py-2 text-base",
-    md: "px-3.5 py-3 text-base",
+    xs: "px-4 py-1 text-base",
+    sm: "px-4 py-2 text-base",
+    md: "px-4 py-3 text-base",
     lg: "px-4 py-3.5 text-lg",
-    xl: "px-5 py-4.5 text-xl",
+    xl: "px-4 py-4.5 text-xl",
   };
 </script>
 
