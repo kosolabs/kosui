@@ -6,6 +6,7 @@ import {
 } from "@playwright/test";
 
 export * from "@playwright/test";
+import { expect } from "@playwright/test";
 
 type SharedPage = { page: Page; spent: boolean };
 
@@ -132,4 +133,19 @@ async function reset(page: Page) {
     localStorage.clear();
     sessionStorage.clear();
   });
+}
+
+/**
+ * Picks an option in a docs playground setting, which is a Toggle Group for
+ * a few options and a Select for more, or on a phone.
+ */
+export async function choose(page: Page, setting: string, option: string) {
+  const select = page.getByRole("combobox", { name: setting, exact: true });
+  const group = page.getByRole("radiogroup", { name: setting });
+  await expect(select.or(group).first()).toBeAttached();
+  if (await select.isVisible()) {
+    await select.selectOption(option);
+  } else {
+    await group.getByRole("radio", { name: option, exact: true }).click();
+  }
 }

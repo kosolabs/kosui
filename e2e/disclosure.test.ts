@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures.js";
+import { choose, expect, test, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -13,11 +13,6 @@ test.describe("Disclosure Component Tests", () => {
   const details = (page: Page) =>
     preview(page).getByText("Unlimited projects", { exact: false });
   const accordion = (page: Page) => page.getByTestId("example").first();
-  const choose = (page: Page, setting: string, value: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: value, exact: true })
-      .click();
 
   test("clicking the summary opens and closes the content", async ({
     page,

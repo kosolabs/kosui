@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures.js";
+import { choose, expect, test, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -11,11 +11,6 @@ test.describe("Surface Component Tests", () => {
     page
       .getByTestId("preview")
       .getByText("Content on a surface", { exact: true });
-  const choose = (page: Page, setting: string, option: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: option, exact: true })
-      .click();
   const style = (page: Page, property: string) =>
     surface(page).evaluate(
       (el, property) => getComputedStyle(el).getPropertyValue(property),

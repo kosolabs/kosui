@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "./fixtures.js";
+import { choose, expect, test, type Locator, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -13,11 +13,6 @@ test.describe("Tabs Component Tests", () => {
     project(page).getByRole("tab", { name });
   const panel = (page: Page) =>
     page.getByTestId("preview").getByRole("tabpanel");
-  const choose = (page: Page, setting: string, value: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: value, exact: true })
-      .click();
   const indicatorHeight = (locator: Locator) =>
     locator.evaluate(
       (el) => getComputedStyle(el.firstElementChild!, "::after").height,

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures.js";
+import { choose, expect, test, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -9,11 +9,6 @@ test.describe("Slider Component Tests", () => {
 
   const brightness = (page: Page) =>
     page.getByTestId("preview").getByRole("slider", { name: "Brightness" });
-  const choose = (page: Page, setting: string, option: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: option, exact: true })
-      .click();
 
   test("a slider is a named range input with value text", async ({ page }) => {
     await expect(brightness(page)).toHaveJSProperty("type", "range");

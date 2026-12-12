@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "./fixtures.js";
+import { choose, expect, test, type Locator, type Page } from "./fixtures.js";
 import { contrast } from "./contrast.js";
 
 test.describe.configure({ mode: "parallel" });
@@ -10,11 +10,6 @@ test.describe("Switch Component Tests", () => {
 
   const wifi = (page: Page) =>
     page.getByTestId("preview").getByRole("switch", { name: "Wi-Fi" });
-  const choose = (page: Page, setting: string, option: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: option, exact: true })
-      .click();
   const look = (locator: Locator) =>
     locator.evaluate((el) => {
       const thumb = getComputedStyle(el, "::before");

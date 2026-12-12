@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "./fixtures.js";
+import { choose, expect, test, type Locator, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -10,11 +10,6 @@ test.describe("Link Component Tests", () => {
   const preview = (page: Page) => page.getByTestId("preview");
   const link = (page: Page) =>
     preview(page).getByRole("link", { name: "Svelte docs" });
-  const choose = (page: Page, setting: string, option: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: option, exact: true })
-      .click();
   const decoration = (locator: Locator) =>
     locator.evaluate((el) => getComputedStyle(el).textDecorationLine);
 

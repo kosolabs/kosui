@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures.js";
+import { choose, expect, test, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -13,11 +13,6 @@ test.describe("Pagination Component Tests", () => {
     page.getByTestId("preview").getByText(/^Page \d+ of \d+$/);
   const recipes = (page: Page) =>
     page.getByRole("navigation", { name: "Recipe pages" });
-  const choose = (page: Page, setting: string, option: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: option, exact: true })
-      .click();
   const labels = (nav: ReturnType<typeof pagination>) =>
     nav
       .getByRole("listitem")

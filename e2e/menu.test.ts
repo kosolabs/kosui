@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures.js";
+import { choose, expect, test, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -60,10 +60,7 @@ test.describe("Menu Component Tests", () => {
       ["md", "8px"],
       ["lg", "12px"],
     ]) {
-      await page
-        .getByRole("radiogroup", { name: "Shape" })
-        .getByRole("radio", { name: shape, exact: true })
-        .click();
+      await choose(page, "Shape", shape);
       await openWith(page, "Enter");
       expect(await corners("Rename")).toEqual([end, "4px"]);
       expect(await corners("Duplicate")).toEqual(["4px", "4px"]);

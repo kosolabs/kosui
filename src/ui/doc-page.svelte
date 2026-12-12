@@ -27,13 +27,13 @@
 {/snippet}
 
 <div class="flex max-w-5xl flex-col gap-12">
-  <Markdown value={docs.intro} class="max-w-prose text-lg" />
+  <Markdown value={docs.intro} class="text-lg" />
 
   {@render playground?.()}
 
   {#each docs.sections ?? [] as section (section.title)}
     <Section title={section.title}>
-      <Markdown value={section.description} class="max-w-prose" />
+      <Markdown value={section.description} />
       {#if section.table}
         <GuidanceTable
           heading={section.table.heading}
@@ -50,12 +50,12 @@
   <Section title="Examples">
     {@render examples(docs.examples)}
     {#if docs.examplesNote}
-      <Markdown value={docs.examplesNote} class="max-w-prose" />
+      <Markdown value={docs.examplesNote} />
     {/if}
   </Section>
 
   <Section title="Accessibility">
-    <ul class="flex max-w-prose list-disc flex-col gap-2 pl-5">
+    <ul class="flex list-disc flex-col gap-2 pl-5">
       {#each docs.accessibility as item (item)}
         <li><Markdown value={item} /></li>
       {/each}
@@ -68,14 +68,11 @@
         <h3 class={["text-xl", index > 0 && "mt-6"]}>{api.name}</h3>
       {/if}
       {#if api.description}
-        <Markdown value={api.description} class="max-w-prose" />
+        <Markdown value={api.description} />
       {/if}
       <PropsTable rows={api.rows} />
       {#if api.note}
-        <Markdown
-          value={api.note}
-          class="max-w-prose text-sm text-m3-on-surface-variant"
-        />
+        <Markdown value={api.note} class="text-sm text-m3-on-surface-variant" />
       {/if}
     {/each}
   </Section>

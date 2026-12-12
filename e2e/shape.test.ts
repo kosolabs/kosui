@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "./fixtures.js";
+import { choose, expect, test, type Locator, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -38,10 +38,7 @@ test.describe("Shape", () => {
       ["full", FULL],
     ] as const;
     for (const [shape, pixels] of scale) {
-      await page
-        .getByRole("radiogroup", { name: "Shape" })
-        .getByRole("radio", { name: shape, exact: true })
-        .click();
+      await choose(page, "Shape", shape);
       await expectRadius(surface, pixels);
     }
   });
@@ -71,10 +68,7 @@ test.describe("Shape", () => {
 
   test("a filled field rounds only its top corners", async ({ page }) => {
     await page.goto("/input");
-    await page
-      .getByRole("radiogroup", { name: "Variant" })
-      .getByRole("radio", { name: "filled", exact: true })
-      .click();
+    await choose(page, "Variant", "filled");
     const field = preview(page).getByRole("textbox");
     await expect
       .poll(() =>

@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "./fixtures.js";
+import { choose, expect, test, type Locator, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -10,11 +10,6 @@ test.describe("Fab Component Tests", () => {
   const preview = (page: Page) => page.getByTestId("preview");
   const fab = (page: Page) =>
     preview(page).getByRole("button", { name: "New task" });
-  const choose = (page: Page, setting: string, option: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: option, exact: true })
-      .click();
 
   test("an icon-only fab is named by its tooltip", async ({ page }) => {
     await expect(fab(page)).toBeVisible();

@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "./fixtures.js";
+import { choose, expect, test, type Locator, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -95,11 +95,6 @@ test.describe("Floating Toolbar Component Tests", () => {
     await expectAt(edit, { right: 16, bottom: 16 });
   });
 
-  const choose = (page: Page, setting: string, option: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: option, exact: true })
-      .click();
   const isColumn = (toolbar: Locator) =>
     toolbar.evaluate((el) => {
       const { width, height } = el.getBoundingClientRect();

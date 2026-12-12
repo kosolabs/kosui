@@ -55,7 +55,7 @@
   .controls {
     display: flex;
     flex-direction: column;
-    gap: calc(var(--spacing) * 2);
+    gap: calc(var(--spacing) * 4);
     padding: calc(var(--spacing) * 4);
 
     @media (max-width: 64rem) {

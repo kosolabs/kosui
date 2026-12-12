@@ -23,18 +23,18 @@
 
 {#snippet scale({ title, description }: { title: string; description: string })}
   <h3 class="text-xl font-light">{title}</h3>
-  <Markdown value={description} class="max-w-prose" />
+  <Markdown value={description} />
 {/snippet}
 
 <div class="flex max-w-5xl flex-col gap-12">
-  <Markdown value={INTRO} class="max-w-prose text-lg" />
+  <Markdown value={INTRO} class="text-lg" />
 
   <Section title="Principles">
-    <Markdown value={PRINCIPLES} class="max-w-prose" />
+    <Markdown value={PRINCIPLES} />
   </Section>
 
   <Section title="Shared vocabulary">
-    <Markdown value={VOCABULARY_INTRO} class="max-w-prose" />
+    <Markdown value={VOCABULARY_INTRO} />
 
     {@render scale(SCALES.variant)}
     <GuidanceTable heading="Variant" rows={SCALES.variant.rows}>
