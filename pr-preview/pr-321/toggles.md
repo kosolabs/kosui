@@ -143,7 +143,7 @@ With a `name`, the group submits its value with a form, like radio buttons.
 
 - A toggle group is a `radiogroup` of native radio buttons. Tab moves into the group once, onto the chosen button, and the arrow keys move between buttons and choose them.
 - Name the group with `aria-label` or `aria-labelledby`. A button is named by its content, or by its own `aria-label` when it shows only an icon.
-- The chosen button fills with the group's color. In plain and inherit, it's tinted and outlined with a thicker edge in the neutral or surrounding text color.
+- The chosen button fills with the container shade of the group's color and gets a 2-pixel inner edge, so it stands out by shape as well as color.
 - Focus draws a 2-pixel outline in the group's color, above the neighboring buttons.
 
 ## API
@@ -155,7 +155,7 @@ With a `name`, the group submits its value with a form, like radio buttons.
 | `value` | `T` |  | Bindable. The chosen button's value. |
 | `onChange` | `(value: T) => void` |  | Called when someone chooses a button. |
 | `name` | `string` |  | The name the value submits under in a form. Without it, the group has a generated name. |
-| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The color of the edges, the chosen button and focus. |
+| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"secondary"` | The color of the chosen button and focus. The edges stay neutral, as in Material 3's segmented buttons. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 32, 40, 48, 56 or 64 pixels, the same as a Button of that size. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding at the group's two ends. |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Whether the buttons sit in a row or a column. In a column, each is as wide as the widest. |

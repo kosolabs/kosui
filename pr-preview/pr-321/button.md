@@ -15,11 +15,11 @@ Variants set how much attention a button draws. Give each view one clearly most 
 | `elevated` | Like tonal, with a shadow that separates it from busy or patterned backgrounds. |
 | `outlined` | The default. Medium emphasis for actions that matter but aren't the main one. |
 | `plain` | Low emphasis with no container until hover. Good for Cancel, toolbars and icon buttons. |
-| `text` | The lightest touch: text that fades slightly on hover, for actions inside dense layouts. |
+| `text` | The lightest touch: text with a faint tint on hover, for actions inside dense layouts. |
 
 ## Choosing a color
 
-Colors come from your theme. Most buttons stay primary; reach for the others to separate kinds of actions, not for decoration.
+Colors come from your theme. Each variant starts with Material 3's color for it; reach for the others to separate kinds of actions, not for decoration.
 
 | Color | Use it for |
 | --- | --- |
@@ -164,7 +164,7 @@ With an `href`, Button renders a link. Use it for navigation that should stand o
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"outlined"` | How much attention the button draws. |
-| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The theme color the button uses. |
+| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` |  | The theme color the button uses. Each variant defaults to Material 3's: `"secondary"` for tonal, `"plain"` for outlined and plain, and `"primary"` for the rest. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding. |
 | `href` | `string` |  | Renders an `<a>` that navigates there, instead of a `<button>`. |
 | `icon` | `LucideIcon` |  | An icon shown before the label. |

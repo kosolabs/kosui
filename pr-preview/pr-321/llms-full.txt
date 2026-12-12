@@ -45,7 +45,7 @@ These principles are listed in order of priority. When they conflict, the higher
 
 **Convention over Invention** — If a component is standard across major platforms and frameworks — iOS, Android, Windows, macOS, and the web — it belongs in the library. Its behavior should be unsurprising: implement it the way those platforms do, not the way we imagine it might work.
 
-**Shared Vocabulary** — A concept has one name across the library. `variant`, `color`, `shape`, `size`, `orientation` and `underline` take the same values and mean the same thing on every component that uses them, so a prop learned once works everywhere. A `size` is a row height (`xs` 32px, `sm` 40px, `md` 48px, `lg` 56px, `xl` 64px): components at the same size line up in a row, each defaulting to the height Material 3 gives it. A `shape` is a corner radius on Material 3's scale (`none`, `xs` 4px, `sm` 8px, `md` 12px, `lg` 16px, `xl` 28px, `full`), and each component defaults to the shape Material 3 gives it. Components adopt a shared prop wherever its concept applies, and never reuse a shared name for something else.
+**Shared Vocabulary** — A concept has one name across the library. `variant`, `color`, `shape`, `size`, `orientation` and `underline` take the same values and mean the same thing on every component that uses them, so a prop learned once works everywhere. A `size` is a row height (`xs` 32px, `sm` 40px, `md` 48px, `lg` 56px, `xl` 64px): components at the same size line up in a row, each defaulting to the height Material 3 gives it. A `shape` is a corner radius on Material 3's scale (`none`, `xs` 4px, `sm` 8px, `md` 12px, `lg` 16px, `xl` 28px, `full`), and each component defaults to the shape Material 3 gives it. Without a `color`, each `variant` takes Material 3's color for it: `secondary` for tonal, `plain` for outlined and plain, and `primary` for the rest. Components adopt a shared prop wherever its concept applies, and never reuse a shared name for something else.
 
 **Transparent Props** — Components behave like the element they render. Every component spreads `...restProps` onto that element, attachments included, and provides an `el` binding. Props like `class` accept whatever the native element accepts.
 
@@ -139,11 +139,11 @@ Variants set how much attention a button draws. Give each view one clearly most 
 | `elevated` | Like tonal, with a shadow that separates it from busy or patterned backgrounds. |
 | `outlined` | The default. Medium emphasis for actions that matter but aren't the main one. |
 | `plain` | Low emphasis with no container until hover. Good for Cancel, toolbars and icon buttons. |
-| `text` | The lightest touch: text that fades slightly on hover, for actions inside dense layouts. |
+| `text` | The lightest touch: text with a faint tint on hover, for actions inside dense layouts. |
 
 ### Choosing a color
 
-Colors come from your theme. Most buttons stay primary; reach for the others to separate kinds of actions, not for decoration.
+Colors come from your theme. Each variant starts with Material 3's color for it; reach for the others to separate kinds of actions, not for decoration.
 
 | Color | Use it for |
 | --- | --- |
@@ -288,7 +288,7 @@ With an `href`, Button renders a link. Use it for navigation that should stand o
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"outlined"` | How much attention the button draws. |
-| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The theme color the button uses. |
+| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` |  | The theme color the button uses. Each variant defaults to Material 3's: `"secondary"` for tonal, `"plain"` for outlined and plain, and `"primary"` for the rest. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding. |
 | `href` | `string` |  | Renders an `<a>` that navigates there, instead of a `<button>`. |
 | `icon` | `LucideIcon` |  | An icon shown before the label. |
@@ -343,7 +343,7 @@ To make your own button, spread the remaining props onto Button. Labels, handler
 
 > The main action on a screen, floating above it.
 
-A floating action button (Fab) holds the main action on a screen, like creating a task. It's a [Button](https://kosui.kosolabs.com/button.md) with more presence: elevated by default, two sizes larger, and it floats in the bottom corner of its container. Give it a label to make an extended Fab.
+A floating action button (Fab) holds the main action on a screen, like creating a task. It's a [Button](https://kosui.kosolabs.com/button.md) with more presence: tonal in the primary color with a shadow by default, two sizes larger, and it floats in the bottom corner of its container. Give it a label to make an extended Fab.
 
 ### Examples
 
@@ -379,12 +379,12 @@ Make Fab the last child of a scrolling container. It floats in the bottom corner
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"elevated"` | How much attention the Fab draws. |
+| `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"tonal"` | How much attention the Fab draws. |
 | `clear` | `boolean` | `false` | Make room below the content, so at the end of a scroll the Fab sits below the last item instead of covering it. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The row height, on Button's scale: 32, 40, 48, 56 or 64 pixels. The default, 52, is two sizes above Button's. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"lg"` | Corner rounding. The default, 16 pixels, is Material 3's FAB shape. |
 
-Fab takes every other Button prop, including `color`, `href`, `icon` and `tooltip`, with the same defaults. Every attribute, event handler and attachment passes through to the rendered element.
+Fab takes every other Button prop, like `href`, `icon` and `tooltip`, with the same defaults, except that `color` defaults to `"primary"`. Every attribute, event handler and attachment passes through to the rendered element.
 
 ## Floating Toolbar
 
@@ -628,7 +628,7 @@ With a `name`, the group submits its value with a form, like radio buttons.
 
 - A toggle group is a `radiogroup` of native radio buttons. Tab moves into the group once, onto the chosen button, and the arrow keys move between buttons and choose them.
 - Name the group with `aria-label` or `aria-labelledby`. A button is named by its content, or by its own `aria-label` when it shows only an icon.
-- The chosen button fills with the group's color. In plain and inherit, it's tinted and outlined with a thicker edge in the neutral or surrounding text color.
+- The chosen button fills with the container shade of the group's color and gets a 2-pixel inner edge, so it stands out by shape as well as color.
 - Focus draws a 2-pixel outline in the group's color, above the neighboring buttons.
 
 ### API
@@ -640,7 +640,7 @@ With a `name`, the group submits its value with a form, like radio buttons.
 | `value` | `T` |  | Bindable. The chosen button's value. |
 | `onChange` | `(value: T) => void` |  | Called when someone chooses a button. |
 | `name` | `string` |  | The name the value submits under in a form. Without it, the group has a generated name. |
-| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The color of the edges, the chosen button and focus. |
+| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"secondary"` | The color of the chosen button and focus. The edges stay neutral, as in Material 3's segmented buttons. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 32, 40, 48, 56 or 64 pixels, the same as a Button of that size. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding at the group's two ends. |
 | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Whether the buttons sit in a row or a column. In a column, each is as wide as the widest. |
@@ -749,8 +749,8 @@ Without `onClick` or `onDelete`, a chip is plain text and stays out of the tab o
 | `onClick` | `(event: MouseEvent \| KeyboardEvent) => void` |  | Makes the label a button that calls this. |
 | `onDelete` | `(event: MouseEvent \| KeyboardEvent) => void` |  | Adds a remove button, and Backspace or Delete on the focused chip, that call this. |
 | `title` | `string` |  | A hover hint for the label. |
-| `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"filled"` | How much attention the chip draws. |
-| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The theme color the chip uses. |
+| `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"outlined"` | How much attention the chip draws. |
+| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` |  | The theme color the chip uses. Without one, each variant takes Material 3's color for it, as on Button. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"sm"` | Corner rounding. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"xs"` | The row height: 32, 40, 48, 56 or 64 pixels. The remove button grows with it. |
 | `el` | `HTMLElement` |  | Bindable. The chip's `<div>`. |
@@ -3975,7 +3975,7 @@ When the person's name is right beside the avatar, leave out `alt` so screen rea
 | `src` | `string` |  | The picture's URL. It's cropped to fill the avatar. When it's empty or fails to load, the avatar shows its children. |
 | `alt` | `string` |  | The person's name, announced for the picture and the fallback alike. |
 | `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"tonal"` | The fallback's background style. |
-| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"secondary"` | The theme color the fallback uses. |
+| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The theme color the fallback uses. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height, on Button's scale: 32, 40, 48, 56 or 64 pixels. Fallback text scales with it. |
 | `el` | `HTMLElement` |  | Bindable. The avatar's `<div>`. |
