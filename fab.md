@@ -2,7 +2,7 @@
 
 > The main action on a screen, floating above it.
 
-A floating action button (Fab) holds the main action on a screen, like creating a task. It's a [Button](https://kosui.kosolabs.com/button.md) with more presence: elevated by default, two sizes larger, and it floats in the bottom corner of its container. Give it a label to make an extended Fab.
+A floating action button (Fab) holds the main action on a screen, like creating a task. It's a [Button](https://kosui.kosolabs.com/button.md) with more presence: tonal in the primary color with a shadow by default, two sizes larger, and it floats in the bottom corner of its container. Give it a label to make an extended Fab.
 
 ## Examples
 
@@ -38,9 +38,9 @@ Make Fab the last child of a scrolling container. It floats in the bottom corner
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"elevated"` | How much attention the Fab draws. |
+| `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"tonal"` | How much attention the Fab draws. |
 | `clear` | `boolean` | `false` | Make room below the content, so at the end of a scroll the Fab sits below the last item instead of covering it. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"lg"` | The row height, on Button's scale: 32, 40, 48, 56 or 64 pixels. The default, 52, is two sizes above Button's. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"lg"` | Corner rounding. The default, 16 pixels, is Material 3's FAB shape. |
 
-Fab takes every other Button prop, including `color`, `href`, `icon` and `tooltip`, with the same defaults. Every attribute, event handler and attachment passes through to the rendered element.
+Fab takes every other Button prop, like `href`, `icon` and `tooltip`, with the same defaults, except that `color` defaults to `"primary"`. Every attribute, event handler and attachment passes through to the rendered element.

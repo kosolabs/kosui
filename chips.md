@@ -87,8 +87,8 @@ Without `onClick` or `onDelete`, a chip is plain text and stays out of the tab o
 | `onClick` | `(event: MouseEvent \| KeyboardEvent) => void` |  | Makes the label a button that calls this. |
 | `onDelete` | `(event: MouseEvent \| KeyboardEvent) => void` |  | Adds a remove button, and Backspace or Delete on the focused chip, that call this. |
 | `title` | `string` |  | A hover hint for the label. |
-| `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"filled"` | How much attention the chip draws. |
-| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The theme color the chip uses. |
+| `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"outlined"` | How much attention the chip draws. |
+| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` |  | The theme color the chip uses. Without one, each variant takes Material 3's color for it, as on Button. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"sm"` | Corner rounding. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"xs"` | The row height: 32, 40, 48, 56 or 64 pixels. The remove button grows with it. |
 | `el` | `HTMLElement` |  | Bindable. The chip's `<div>`. |

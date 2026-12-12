@@ -37,7 +37,7 @@ When the person's name is right beside the avatar, leave out `alt` so screen rea
 | `src` | `string` |  | The picture's URL. It's cropped to fill the avatar. When it's empty or fails to load, the avatar shows its children. |
 | `alt` | `string` |  | The person's name, announced for the picture and the fallback alike. |
 | `variant` | `"elevated" \| "filled" \| "tonal" \| "outlined" \| "plain" \| "text"` | `"tonal"` | The fallback's background style. |
-| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"secondary"` | The theme color the fallback uses. |
+| `color` | `"primary" \| "secondary" \| "tertiary" \| "error" \| "plain" \| "inherit"` | `"primary"` | The theme color the fallback uses. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height, on Button's scale: 32, 40, 48, 56 or 64 pixels. Fallback text scales with it. |
 | `el` | `HTMLElement` |  | Bindable. The avatar's `<div>`. |
