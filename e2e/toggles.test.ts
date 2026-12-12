@@ -126,6 +126,31 @@ test.describe("Toggle Group Component Tests", () => {
     }
   });
 
+  test("the chosen button has a 2-pixel inner edge in every color, so it doesn't rely on color alone", async ({
+    page,
+  }) => {
+    const edge = (name: string) =>
+      option(page, name)
+        .locator("..")
+        .evaluate(
+          (el) =>
+            /inset/.test(getComputedStyle(el).boxShadow) &&
+            /\b2px\b/.test(getComputedStyle(el).boxShadow),
+        );
+    for (const color of [
+      "primary",
+      "secondary",
+      "tertiary",
+      "error",
+      "plain",
+      "inherit",
+    ]) {
+      await choose(page, "Color", color);
+      await expect.poll(() => edge("Week")).toBe(true);
+      await expect.poll(() => edge("Day")).toBe(false);
+    }
+  });
+
   test("focus draws a 2-pixel outline above the neighboring buttons", async ({
     page,
   }) => {
