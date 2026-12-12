@@ -63,8 +63,8 @@
     aria-labelledby="{id}-handle {id}-headline"
     aria-keyshortcuts="ArrowUp ArrowDown"
     class={cn(
-      "shrink-0 cursor-grab rounded-full p-2.5 text-m3-on-surface-variant select-none hover:bg-m3-on-surface/8 focus-visible:outline-3 focus-visible:outline-m3-secondary",
-      side === "leading" ? "ms-1.5" : "me-1.5",
+      "shrink-0 cursor-grab rounded-full p-2 text-m3-on-surface-variant select-none hover:bg-m3-on-surface/8 focus-visible:outline-3 focus-visible:outline-m3-secondary",
+      side === "leading" ? "ms-2" : "me-2",
     )}
     draggable="true"
     ondragstart={(event) => el && reorder.start(event, el, name())}
@@ -96,7 +96,7 @@
     {href}
     class={cn(
       "flex min-w-0 grow items-center gap-4 self-stretch px-4 py-2 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-m3-secondary",
-      reorder?.handle === "leading" && (side ? "ps-1.5" : "ps-14"),
+      reorder?.handle === "leading" && (side ? "ps-2" : "ps-14"),
     )}
   >
     {#if leading}
