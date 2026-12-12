@@ -21,11 +21,11 @@
     xl: "px-6 py-4.5 text-xl",
   };
   const REMOVE_SIZES: Record<Size, [string, number]> = {
-    xs: ["size-6", 14],
-    sm: ["size-7", 16],
-    md: ["size-8", 18],
-    lg: ["size-9", 20],
-    xl: ["size-10", 22],
+    xs: ["size-6", 18],
+    sm: ["size-7", 20],
+    md: ["size-8", 22],
+    lg: ["size-9", 24],
+    xl: ["size-10", 28],
   };
 </script>
 

@@ -32,11 +32,11 @@
   };
 
   const ICON_SIZES: Record<Size, number> = {
-    xs: 14,
-    sm: 16,
-    md: 20,
-    lg: 22,
-    xl: 24,
+    xs: 20,
+    sm: 24,
+    md: 24,
+    lg: 28,
+    xl: 32,
   };
 
   const CURRENT: Record<Color, string> = {
