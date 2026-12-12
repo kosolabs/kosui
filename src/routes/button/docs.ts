@@ -57,7 +57,7 @@ export const docs: ComponentDocs = {
     {
       title: "Choosing a color",
       description:
-        "Colors come from your theme. Most buttons stay primary; reach for the others to separate kinds of actions, not for decoration.",
+        "Colors come from your theme. Each variant starts with Material 3's color for it; reach for the others to separate kinds of actions, not for decoration.",
       table: {
         heading: "Color",
         rows: [
@@ -145,8 +145,8 @@ export const docs: ComponentDocs = {
         {
           name: "color",
           type: `"primary" | "secondary" | "tertiary" | "error" | "plain" | "inherit"`,
-          default: `"primary"`,
-          description: "The theme color the button uses.",
+          description:
+            'The theme color the button uses. Each variant defaults to Material 3\'s: `"secondary"` for tonal, `"plain"` for outlined and plain, and `"primary"` for the rest.',
         },
         {
           name: "shape",

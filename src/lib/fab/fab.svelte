@@ -13,7 +13,8 @@
     style,
     size = "lg",
     shape = "lg",
-    variant = "elevated",
+    variant = "tonal",
+    color = "primary",
     clear = false,
     ...restProps
   }: FabProps = $props();
@@ -34,13 +35,14 @@
 <Button
   bind:el
   class={cn(
-    "sticky top-[calc(100%-var(--fab-height))] bottom-0 left-[calc(100%-var(--fab-width))] flex transition",
+    "sticky top-[calc(100%-var(--fab-height))] bottom-0 left-[calc(100%-var(--fab-width))] flex shadow-elevation-3 transition not-disabled:hover:shadow-elevation-4",
     restProps.children && "w-fit",
     !clear && "-mt-(--fab-height)",
     className,
   )}
   style="--fab-width: {width}px; --fab-height: {height}px; {style ?? ''}"
   {variant}
+  {color}
   {size}
   {shape}
   {...restProps}

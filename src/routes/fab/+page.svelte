@@ -24,7 +24,7 @@
   const CONTENTS = ["icon", "both"];
   const CONTAINERS = ["empty", "tall", "wide", "block"];
 
-  let variant: Variant = $state("elevated");
+  let variant: Variant = $state("tonal");
   let color: Color = $state("primary");
   let shape: Shape = $state("lg");
   let size: Size = $state("lg");
@@ -129,7 +129,7 @@
         <Code
           component="Fab"
           defaults={{
-            variant: "elevated",
+            variant: "tonal",
             color: "primary",
             shape: "lg",
             size: "lg",

@@ -5,6 +5,7 @@
     SHAPES,
     SIZES,
     VARIANTS,
+    defaultColor,
     type ButtonProps,
     type Color,
     type Shape,
@@ -25,7 +26,7 @@
   const CONTENTS = ["label", "icon", "both"];
 
   let variant: Variant = $state("outlined");
-  let color: Color = $state("primary");
+  let color: Color = $derived(defaultColor(variant));
   let shape: Shape = $state("full");
   let size: Size = $state("sm");
   let content = $state("label");
@@ -101,7 +102,7 @@
           component="Button"
           defaults={{
             variant: "outlined",
-            color: "primary",
+            color: defaultColor(variant),
             shape: "full",
             size: "sm",
             tooltip: "",

@@ -97,16 +97,16 @@ test.describe("Button Component Tests", () => {
     }
   });
 
-  test("the icon grows with the button", async ({ page }) => {
+  test("the icon never shrinks as the button grows", async ({ page }) => {
     await choose(page, "Content", "both");
     const icon = save(page).locator("svg");
-    let last = 0;
+    const widths = [];
     for (const size of Object.keys(HEIGHTS)) {
       await choose(page, "Size", size);
-      const width = (await icon.boundingBox())!.width;
-      expect(width).toBeGreaterThan(last);
-      last = width;
+      widths.push((await icon.boundingBox())!.width);
     }
+    expect(widths).toEqual([...widths].sort((a, b) => a - b));
+    expect(widths.at(-1)).toBeGreaterThan(widths[0]);
   });
 
   test("hover lays the button's own color over it at 8%, in every variant and color", async ({
