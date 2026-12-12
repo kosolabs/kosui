@@ -2,7 +2,7 @@
 
 > Pick one of a few options from connected buttons.
 
-Toggle groups let people pick one of a few options, like a view or a mode, from a row of connected buttons, and the choice takes effect right away. For a choice in a form, or options with longer labels or explanations, use a [Radio Group](https://kosui.kosolabs.com/radio-group.md). To switch between sections of different content, use [Tabs](https://kosui.kosolabs.com/tabs.md).
+Toggle groups let people pick one of two to five options, like a view or a mode, from a row of connected buttons, and the choice takes effect right away. For more options, use a [Select](https://kosui.kosolabs.com/select.md). For a choice in a form, or options with longer labels or explanations, use a [Radio Group](https://kosui.kosolabs.com/radio-group.md). To switch between sections of different content, use [Tabs](https://kosui.kosolabs.com/tabs.md).
 
 ## Examples
 
@@ -143,7 +143,7 @@ With a `name`, the group submits its value with a form, like radio buttons.
 
 - A toggle group is a `radiogroup` of native radio buttons. Tab moves into the group once, onto the chosen button, and the arrow keys move between buttons and choose them.
 - Name the group with `aria-label` or `aria-labelledby`. A button is named by its content, or by its own `aria-label` when it shows only an icon.
-- The chosen button fills with the container shade of the group's color and gets a 2-pixel inner edge, so it stands out by shape as well as color.
+- The chosen button fills with the container shade of the group's color and shows a checkmark, as in Material 3's segmented buttons, so it stands out by shape as well as color. In a button with an icon, the checkmark takes the icon's place.
 - Focus draws a 2-pixel outline in the group's color, above the neighboring buttons.
 
 ## API
