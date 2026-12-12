@@ -184,7 +184,7 @@ The `trigger` snippet receives props to spread on any button, including an icon 
 | `children` | `Snippet` |  | Menu items, groups and dividers. |
 | `open` | `boolean` | `false` | Bindable. Whether the menu is showing. |
 | `placement` | `"top" \| "right" \| "bottom" \| "left", optionally with "-start" or "-end"` | `"bottom-start"` | Where the menu sits next to the trigger. It flips when there isn't room. |
-| `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"xs"` | The corner radius. |
+| `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"lg"` | The corner radius. The first and last items follow it, inset by the menu's padding, as Material 3's menus do. |
 | `el` | `HTMLDivElement` |  | Bindable. The menu element. |
 
 ### MenuItem
