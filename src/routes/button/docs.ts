@@ -49,7 +49,7 @@ export const docs: ComponentDocs = {
           },
           {
             name: "text",
-            use: "The lightest touch: text that fades slightly on hover, for actions inside dense layouts.",
+            use: "The lightest touch: text with a faint tint on hover, for actions inside dense layouts.",
           },
         ],
       },

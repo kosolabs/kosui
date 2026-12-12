@@ -62,6 +62,43 @@
   --color-m3-surface-container-highest: var(
     --md-sys-color-surface-container-highest
   );
+  --shadow-elevation-1:
+    0 1px 2px 0 color-mix(in srgb, var(--md-sys-color-shadow) 30%, transparent),
+    0 1px 3px 1px
+      color-mix(in srgb, var(--md-sys-color-shadow) 15%, transparent);
+  --shadow-elevation-2:
+    0 1px 2px 0 color-mix(in srgb, var(--md-sys-color-shadow) 30%, transparent),
+    0 2px 6px 2px
+      color-mix(in srgb, var(--md-sys-color-shadow) 15%, transparent);
+  --shadow-elevation-3:
+    0 1px 3px 0 color-mix(in srgb, var(--md-sys-color-shadow) 30%, transparent),
+    0 4px 8px 3px
+      color-mix(in srgb, var(--md-sys-color-shadow) 15%, transparent);
+  --shadow-elevation-4:
+    0 2px 3px 0 color-mix(in srgb, var(--md-sys-color-shadow) 30%, transparent),
+    0 6px 10px 4px
+      color-mix(in srgb, var(--md-sys-color-shadow) 15%, transparent);
+  --shadow-elevation-5:
+    0 4px 4px 0 color-mix(in srgb, var(--md-sys-color-shadow) 30%, transparent),
+    0 8px 12px 6px
+      color-mix(in srgb, var(--md-sys-color-shadow) 15%, transparent);
+}
+
+@utility m3-hover-layer {
+  &:hover:not(:disabled, [aria-disabled="true"]) {
+    --m3-layer: color-mix(in srgb, currentColor 8%, transparent);
+    background-image: linear-gradient(var(--m3-layer), var(--m3-layer));
+  }
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    --m3-layer: color-mix(in srgb, currentColor 10%, transparent);
+  }
+}
+
+@utility m3-focus-layer {
+  &:focus-visible {
+    --m3-layer: color-mix(in srgb, currentColor 10%, transparent);
+    background-image: linear-gradient(var(--m3-layer), var(--m3-layer));
+  }
 }
 
 @utility m3-menu {

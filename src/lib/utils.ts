@@ -1,6 +1,6 @@
 import { clsx, type ClassValue as ClassInput } from "clsx";
 import type { ClassValue } from "svelte/elements";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
 
 export function noop() {}
 
@@ -9,6 +9,20 @@ export type ElementRef = {
 };
 
 export type ClassName = { class?: ClassValue };
+
+const twMerge = extendTailwindMerge({
+  extend: {
+    theme: {
+      shadow: [
+        "elevation-1",
+        "elevation-2",
+        "elevation-3",
+        "elevation-4",
+        "elevation-5",
+      ],
+    },
+  },
+});
 
 /**
  * Resolves class values the way Svelte's `class` attribute does (strings,
