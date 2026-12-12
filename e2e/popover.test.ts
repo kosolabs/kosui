@@ -114,7 +114,9 @@ test.describe("Popover Component Tests", () => {
       page,
     }) => {
       await trigger(page).click();
-      await expect(panel(page)).toBeVisible();
+      await expect
+        .poll(() => panel(page).evaluate((el) => el.getAnimations().length))
+        .toBe(0);
       const drift = await panel(page).evaluate(async (el, dismissal) => {
         const before = el.getBoundingClientRect();
         document.body.dispatchEvent(
