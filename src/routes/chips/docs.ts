@@ -51,14 +51,14 @@ export const docs: ComponentDocs = {
         {
           name: "variant",
           type: `"elevated" | "filled" | "tonal" | "outlined" | "plain" | "text"`,
-          default: `"filled"`,
+          default: `"outlined"`,
           description: "How much attention the chip draws.",
         },
         {
           name: "color",
           type: `"primary" | "secondary" | "tertiary" | "error" | "plain" | "inherit"`,
-          default: `"primary"`,
-          description: "The theme color the chip uses.",
+          description:
+            "The theme color the chip uses. Without one, each variant takes Material 3's color for it, as on Button.",
         },
         {
           name: "shape",
