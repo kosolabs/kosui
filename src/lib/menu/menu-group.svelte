@@ -32,7 +32,7 @@
 >
   <div
     id="{id}-label"
-    class="px-3 pt-2 pb-1 text-xs font-medium text-m3-on-surface-variant"
+    class="px-4 pt-2 pb-1 text-xs font-medium text-m3-on-surface-variant"
   >
     {label}
   </div>
