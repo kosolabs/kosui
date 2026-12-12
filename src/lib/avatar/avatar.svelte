@@ -26,7 +26,7 @@
     el = $bindable(),
     class: className,
     variant = "tonal",
-    color = "secondary",
+    color = "primary",
     shape = "full",
     size = "sm",
     ...restProps
