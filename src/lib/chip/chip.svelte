@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import type { Size, SizeProp } from "#lib/base.js";
+  import { defaultColor, type Size, type SizeProp } from "#lib/base.js";
   import { Surface, type SurfaceProps } from "#lib/surface/index.js";
   import { cn } from "#lib/utils.js";
   import { X } from "@lucide/svelte";
@@ -37,14 +37,15 @@
     children,
     el = $bindable(),
     class: className,
-    variant = "filled",
-    color = "primary",
+    variant = "outlined",
+    color,
     shape = "sm",
     size = "xs",
     ...restProps
   }: ChipProps = $props();
 
   const id = $props.id();
+  let resolvedColor = $derived(color ?? defaultColor(variant));
   let labelClasses = $derived(cn(LABEL_SIZES[size], onDelete && "pr-1"));
   let [removeSize, iconSize] = $derived(REMOVE_SIZES[size]);
   const focusRing =
@@ -61,9 +62,9 @@
 <Surface
   bind:el
   {variant}
-  {color}
+  color={resolvedColor}
   {shape}
-  class={cn("inline-flex items-center", className)}
+  class={cn("inline-flex items-center font-medium", className)}
   {...restProps}
 >
   {#if onClick}

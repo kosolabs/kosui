@@ -6,6 +6,7 @@
     SHAPES,
     SIZES,
     VARIANTS,
+    defaultColor,
     type Color,
     type Shape,
     type Size,
@@ -21,8 +22,8 @@
 
   const LABELS = ["Design", "Frontend", "Urgent"];
 
-  let variant: Variant = $state("filled");
-  let color: Color = $state("primary");
+  let variant: Variant = $state("outlined");
+  let color: Color = $derived(defaultColor(variant));
   let shape: Shape = $state("sm");
   let size: Size = $state("xs");
   let clickable = $state(false);
@@ -101,8 +102,8 @@
         <Code
           component="Chip"
           defaults={{
-            variant: "filled",
-            color: "primary",
+            variant: "outlined",
+            color: defaultColor(variant),
             shape: "sm",
             size: "xs",
           }}
