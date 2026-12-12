@@ -1,5 +1,25 @@
 # kosui
 
+## [0.13.0](https://github.com/kosolabs/kosui/compare/v0.12.0...v0.13.0) (2026-12-12)
+
+
+### ⚠ BREAKING CHANGES
+
+* Size components on Material 3's heights ([#314](https://github.com/kosolabs/kosui/issues/314))
+
+### Features
+
+* Button takes a badge, which sits on its icon ([#327](https://github.com/kosolabs/kosui/issues/327)) ([866af41](https://github.com/kosolabs/kosui/commit/866af410997f3b23f026e15930da766a9e758d68))
+* Button, Pagination and Chip icons follow Material 3's sizes ([#328](https://github.com/kosolabs/kosui/issues/328)) ([ebe2201](https://github.com/kosolabs/kosui/commit/ebe2201e2e6a492fc3700b373cd85eaa2e5aaee2))
+* Menu and command palette icons follow Material 3's sizes ([#330](https://github.com/kosolabs/kosui/issues/330)) ([756a28f](https://github.com/kosolabs/kosui/commit/756a28f96bd969e0d7ad4189cfa714b9dc85cfca))
+* Menus round like Material 3's, with nested item corners ([#322](https://github.com/kosolabs/kosui/issues/322)) ([2ff911d](https://github.com/kosolabs/kosui/commit/2ff911d5351e457ddcb40dccea8c1bbe6f83bd55))
+* Size components on Material 3's heights ([#314](https://github.com/kosolabs/kosui/issues/314)) ([700bbe8](https://github.com/kosolabs/kosui/commit/700bbe8bbeadab28b4ff876ec6eab30069ce2fab))
+
+
+### Bug Fixes
+
+* Filled fields round only their top corners, rich tooltips are 12px ([#323](https://github.com/kosolabs/kosui/issues/323)) ([1074b97](https://github.com/kosolabs/kosui/commit/1074b9796ac441c587ea61148ed6c78b1659dbc5))
+
 ## [0.12.0](https://github.com/kosolabs/kosui/compare/v0.11.0...v0.12.0) (2026-12-08)
 
 
