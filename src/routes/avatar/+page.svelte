@@ -18,7 +18,7 @@
   let content = $state("image");
   let size: Size = $state("sm");
   let variant: Variant = $state("tonal");
-  let color: Color = $state("secondary");
+  let color: Color = $state("primary");
   let shape: Shape = $state("full");
 
   let src = $derived(
@@ -89,7 +89,7 @@
             src: "",
             alt: "",
             variant: "tonal",
-            color: "secondary",
+            color: "primary",
             shape: "full",
             size: "sm",
           }}

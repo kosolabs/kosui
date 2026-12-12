@@ -42,7 +42,7 @@ export const docs: ComponentDocs = {
         {
           name: "color",
           type: `"primary" | "secondary" | "tertiary" | "error" | "plain" | "inherit"`,
-          default: `"secondary"`,
+          default: `"primary"`,
           description: "The theme color the fallback uses.",
         },
         {
