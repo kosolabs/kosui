@@ -27,7 +27,7 @@
   class={cn(
     "flex text-m3-on-surface-variant",
     orientation === "horizontal" &&
-      "min-h-20 items-stretch justify-around bg-m3-surface-container pb-[env(safe-area-inset-bottom)] [&>a]:flex-1",
+      "min-h-16 items-stretch justify-around bg-m3-surface-container pb-[env(safe-area-inset-bottom)] [&>a]:flex-1",
     orientation === "vertical" &&
       "w-20 shrink-0 flex-col items-center gap-3 overflow-y-auto bg-m3-surface py-4",
     className,

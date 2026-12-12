@@ -26,7 +26,7 @@ test.describe("Navigation Bar Component Tests", () => {
 
   test("a bar shares its width between destinations", async ({ page }) => {
     const nav = page.getByRole("navigation", { name: "Main" });
-    expect(Math.round((await box(nav)).height)).toBe(80);
+    expect(Math.round((await box(nav)).height)).toBe(64);
     const links = await nav.getByRole("link").all();
     const boxes = await Promise.all(links.map(box));
     const widths = boxes.map((b) => b.width);
@@ -71,7 +71,7 @@ test.describe("Navigation Bar Component Tests", () => {
 
     await page.setViewportSize({ width: 600, height: 900 });
     await expect(compose).toHaveCount(0);
-    await expect.poll(async () => Math.round((await box(nav)).height)).toBe(80);
+    await expect.poll(async () => Math.round((await box(nav)).height)).toBe(64);
     const inbox = nav.getByRole("link", { name: "Inbox" });
     await expect(inbox).toHaveAttribute("aria-current", "page");
   });
