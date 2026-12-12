@@ -58,7 +58,9 @@
       referrerpolicy="no-referrer"
     />
   {:else}
-    <span class="contents text-[50cqw] leading-none">
+    <span
+      class="block text-[50cqw] leading-none [text-box:trim-both_cap_alphabetic]"
+    >
       {@render children?.()}
     </span>
   {/if}
