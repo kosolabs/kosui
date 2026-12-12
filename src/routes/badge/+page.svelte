@@ -9,21 +9,20 @@
     type Variant,
   } from "#lib/index.js";
   import { Code, DocPage, Playground, ToggleButtonSetting } from "#ui";
-  import { Bell, Inbox } from "@lucide/svelte";
+  import { Inbox } from "@lucide/svelte";
 
   const CONTENTS = ["3", "42", "999+"];
-  const ELEMENTS = ["icon button", "button", "avatar"];
+  const ELEMENTS = ["button", "avatar"];
 
   let variant: Variant = $state("filled");
   let color: Color = $state("error");
   let content = $state("3");
   let verticalAlignment: "top" | "bottom" = $state("top");
   let horizontalAlignment: "left" | "right" = $state("right");
-  let element = $state("icon button");
+  let element = $state("button");
 
   let elementCode = $derived(
     {
-      "icon button": `<Button\n    variant="plain"\n    icon={Bell}\n    aria-label="Notifications, ${content} new"\n  />`,
       button: `<Button\n    variant="tonal"\n    icon={Inbox}\n    aria-label="Inbox, ${content} unread"\n  >\n    Inbox\n  </Button>`,
       avatar: `<Avatar alt="Ada Lovelace, ${content} new">\n    AL\n  </Avatar>`,
     }[element]!,
@@ -31,7 +30,6 @@
   let elementComponent = $derived(element === "avatar" ? "Avatar" : "Button");
   let elementImports = $derived(
     {
-      "icon button": [`import { Bell } from "@lucide/svelte";`],
       button: [`import { Inbox } from "@lucide/svelte";`],
       avatar: [],
     }[element]!,
@@ -51,13 +49,7 @@
           {horizontalAlignment}
           aria-hidden="true"
         >
-          {#if element === "icon button"}
-            <Button
-              variant="plain"
-              icon={Bell}
-              aria-label="Notifications, {content} new"
-            />
-          {:else if element === "button"}
+          {#if element === "button"}
             <Button
               variant="tonal"
               icon={Inbox}

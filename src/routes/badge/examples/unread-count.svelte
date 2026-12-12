@@ -1,18 +1,17 @@
 <script lang="ts">
-  import { Badge, Button } from "#lib/index.js";
+  import { Button } from "#lib/index.js";
   import { Inbox } from "@lucide/svelte";
 
   let unread = $state(3);
 </script>
 
 <div class="flex items-center gap-4">
-  <Badge content={unread ? String(unread) : ""} aria-hidden="true">
-    <Button
-      variant="plain"
-      icon={Inbox}
-      aria-label={unread ? `Inbox, ${unread} unread` : "Inbox"}
-      onclick={() => (unread = 0)}
-    />
-  </Badge>
+  <Button
+    variant="plain"
+    icon={Inbox}
+    badge={unread ? String(unread) : ""}
+    aria-label={unread ? `Inbox, ${unread} unread` : "Inbox"}
+    onclick={() => (unread = 0)}
+  />
   <Button variant="text" onclick={() => unread++}>Receive a message</Button>
 </div>

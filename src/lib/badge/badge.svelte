@@ -35,7 +35,7 @@
       bind:this={el}
       class={cn(
         baseClasses({ variant, color, shape: "full" }),
-        "absolute inline-flex h-5 min-w-5 items-center justify-center px-1 text-xs tabular-nums",
+        "absolute inline-flex h-4 min-w-4 items-center justify-center px-1 text-xs leading-none tabular-nums",
         verticalAlignment === "top" && "top-0 -translate-y-1/2",
         verticalAlignment === "bottom" && "bottom-0 translate-y-1/2",
         horizontalAlignment === "left" && "left-0 -translate-x-1/2",

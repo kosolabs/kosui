@@ -5,6 +5,7 @@
     type SizeProp,
     type Variants,
   } from "#lib/base.js";
+  import { Badge } from "#lib/badge/index.js";
   import { mergeProps } from "#lib/merge-props.js";
   import { Tooltip, type TooltipTriggerProps } from "#lib/tooltip/index.js";
   import { cn, type ClassName, type ElementRef } from "#lib/utils.js";
@@ -17,6 +18,7 @@
 
   type ButtonOwnProps = {
     icon?: LucideIcon;
+    badge?: Snippet | string;
     tooltip?: Snippet | string;
   } & ElementRef &
     ClassName &
@@ -59,6 +61,7 @@
 <script lang="ts">
   let {
     icon: IconComponent,
+    badge,
     tooltip,
     children,
     el = $bindable(),
@@ -85,7 +88,11 @@
 </script>
 
 {#snippet content()}
-  {#if IconComponent}
+  {#if IconComponent && badge}
+    <Badge content={badge}>
+      <IconComponent size={ICON_SIZES[size]} />
+    </Badge>
+  {:else if IconComponent}
     <IconComponent size={ICON_SIZES[size]} />
   {/if}
   {@render children?.()}

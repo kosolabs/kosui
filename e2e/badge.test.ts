@@ -8,8 +8,10 @@ test.describe("Badge Component Tests", () => {
   });
 
   const preview = (page: Page) => page.getByTestId("preview");
+  const examples = (page: Page) =>
+    page.getByRole("region", { name: "Examples" });
   const anchor = (page: Page) =>
-    preview(page).getByRole("button", { name: /^Notifications/ });
+    preview(page).getByRole("button", { name: /^Inbox/ });
   const badge = (page: Page) => preview(page).getByText("3", { exact: true });
   const choose = (page: Page, setting: string, option: string) =>
     page
@@ -47,7 +49,6 @@ test.describe("Badge Component Tests", () => {
   });
 
   for (const [element, role, name] of [
-    ["icon button", "button", /^Notifications, 3 new$/],
     ["button", "button", /^Inbox, 3 unread$/],
     ["avatar", "img", /^Ada Lovelace, 3 new$/],
   ] as const) {
@@ -82,7 +83,7 @@ test.describe("Badge Component Tests", () => {
   test("the count is part of the button's name, and the badge is hidden from screen readers", async ({
     page,
   }) => {
-    await expect(anchor(page)).toHaveAccessibleName("Notifications, 3 new");
+    await expect(anchor(page)).toHaveAccessibleName("Inbox, 3 unread");
     await expect(badge(page)).toHaveAttribute("aria-hidden", "true");
   });
 
@@ -109,14 +110,37 @@ test.describe("Badge Component Tests", () => {
     await expectOnCorner(page, anchor(page), "top-right");
   });
 
+  test("on an icon button, the badge sits on the icon's corner", async ({
+    page,
+  }) => {
+    const inbox = examples(page).getByRole("button", {
+      name: "Inbox, 3 unread",
+    });
+    const icon = inbox.locator("svg");
+    const count = inbox.getByText("3", { exact: true });
+    await expect
+      .poll(async () => {
+        const box = (await icon.boundingBox())!;
+        const { x, y } = await center(count);
+        return Math.max(Math.abs(x - box.x - box.width), Math.abs(y - box.y));
+      })
+      .toBeLessThanOrEqual(1);
+  });
+
   test("an empty count hides the badge in the unread example", async ({
     page,
   }) => {
-    const inbox = page.getByRole("button", { name: "Inbox, 3 unread" });
+    const inbox = examples(page).getByRole("button", {
+      name: "Inbox, 3 unread",
+    });
     await inbox.click();
-    await expect(page.getByRole("button", { name: "Inbox" })).toBeVisible();
     await expect(
-      page.getByRole("button", { name: "Inbox" }).locator(".."),
+      examples(page).getByRole("button", { name: "Inbox", exact: true }),
+    ).toBeVisible();
+    await expect(
+      examples(page)
+        .getByRole("button", { name: "Inbox", exact: true })
+        .locator(".."),
     ).not.toContainText("3");
   });
 });
