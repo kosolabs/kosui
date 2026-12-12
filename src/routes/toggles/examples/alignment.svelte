@@ -13,13 +13,13 @@
     shape="sm"
   >
     <ToggleButton value="left" aria-label="Align left" title="Align left">
-      <AlignLeft size={16} />
+      <AlignLeft size={18} />
     </ToggleButton>
     <ToggleButton value="center" aria-label="Center" title="Center">
-      <AlignCenter size={16} />
+      <AlignCenter size={18} />
     </ToggleButton>
     <ToggleButton value="right" aria-label="Align right" title="Align right">
-      <AlignRight size={16} />
+      <AlignRight size={18} />
     </ToggleButton>
   </ToggleGroup>
   <p class="w-64 text-sm" style:text-align={alignment}>

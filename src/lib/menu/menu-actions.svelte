@@ -34,7 +34,7 @@
       disabled={!action.enabled()}
       checked={checkable ? (action.selected?.() ?? false) : undefined}
     >
-      <action.icon size={16} class="shrink-0" />
+      <action.icon size={20} class="shrink-0" />
       {action.name}
       {#if action.shortcut}
         <ShortcutHint shortcut={action.shortcut} class="ml-auto pl-4" />

@@ -100,7 +100,7 @@
   }}
 >
   <div class="flex items-center gap-2 border-b border-m3-outline-variant px-4">
-    <Search size={16} class="shrink-0 text-m3-on-surface-variant" />
+    <Search size={24} class="shrink-0 text-m3-on-surface-variant" />
     <!-- svelte-ignore a11y_autofocus -->
     <input
       bind:value={query}
@@ -138,7 +138,7 @@
         onpointermove={() => (active = index)}
         onclick={() => run(action)}
       >
-        <action.icon size={16} class="shrink-0 text-m3-on-surface-variant" />
+        <action.icon size={20} class="shrink-0 text-m3-on-surface-variant" />
         <span class="grow">
           {#if action.category}
             <span class="text-m3-on-surface-variant">{action.category}:</span>
@@ -146,7 +146,7 @@
           {action.name}
         </span>
         {#if action.selected?.()}
-          <Check size={16} class="shrink-0 text-m3-primary" />
+          <Check size={20} class="shrink-0 text-m3-primary" />
         {/if}
         {#if action.shortcut}
           <ShortcutHint shortcut={action.shortcut} />

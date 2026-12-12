@@ -19,7 +19,7 @@
   <Menu>
     {#snippet trigger(props)}
       <Button {...props} variant="tonal">
-        View <ChevronDown size={16} />
+        View <ChevronDown size={20} />
       </Button>
     {/snippet}
     <MenuGroup label="Sort by">
