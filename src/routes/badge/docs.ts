@@ -9,9 +9,9 @@ export const docs: ComponentDocs = {
     "Badges show a count or status on the corner of another element, like unread messages on an inbox button.",
   examples: [
     {
-      title: "Unread count",
+      title: "Unread count on an icon button",
       description:
-        "Put the count in the button's name, so screen readers announce it with the button, and hide the badge itself with `aria-hidden`. An empty `content` hides the badge.",
+        "On an icon button, use Button's `badge` prop, which puts the badge on the icon's corner rather than the button's, as a NavigationBarItem does. Put the count in the button's name, so screen readers announce it with the button. An empty `badge` hides the badge.",
       source: unreadCountSource,
       component: UnreadCountExample,
     },

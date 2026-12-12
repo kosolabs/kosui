@@ -166,6 +166,12 @@ export const docs: ComponentDocs = {
           description: "An icon shown before the label.",
         },
         {
+          name: "badge",
+          type: "string | Snippet",
+          description:
+            "A [Badge](/badge) on the icon's corner, like a count. Needs an `icon`. Put the count in the button's name too, like `aria-label=\"Inbox, 3 unread\"`.",
+        },
+        {
           name: "size",
           type: `"xs" | "sm" | "md" | "lg" | "xl"`,
           default: `"sm"`,
