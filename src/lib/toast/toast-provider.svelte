@@ -103,7 +103,7 @@
       <!-- svelte-ignore a11y_no_static_element_interactions -->
       <div
         bind:this={frame}
-        class="pointer-events-auto flex max-w-xl min-w-0 items-center gap-2 rounded-sm bg-m3-inverse-surface py-1 ps-4 pe-1 text-sm text-m3-inverse-on-surface shadow-md shadow-m3-shadow/20"
+        class="pointer-events-auto flex max-w-xl min-w-0 items-center gap-2 rounded-sm bg-m3-inverse-surface py-1 ps-4 pe-1 text-sm text-m3-inverse-on-surface shadow-elevation-3"
         transition:fly={{
           y: 8,
           duration: prefersReducedMotion.current ? 0 : 200,

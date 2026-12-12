@@ -120,7 +120,7 @@
   <dialog
     bind:this={el}
     class={cn(
-      "m-auto bg-m3-surface-container-high p-6 text-m3-on-surface shadow-lg backdrop:bg-black/50 backdrop:backdrop-blur-[2px] data-closing:backdrop:bg-transparent motion-safe:backdrop:transition-colors starting:backdrop:bg-transparent",
+      "m-auto bg-m3-surface-container-high p-6 text-m3-on-surface shadow-elevation-3 backdrop:bg-black/50 backdrop:backdrop-blur-[2px] data-closing:backdrop:bg-transparent motion-safe:backdrop:transition-colors starting:backdrop:bg-transparent",
       baseClasses({ shape }),
       className,
     )}
