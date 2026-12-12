@@ -50,19 +50,14 @@
     },
   };
 
+  const SELECTED = "has-checked:shadow-[inset_0_0_0_2px_currentColor]";
   const COLORS: Record<Color, string> = {
-    primary:
-      "border-m3-primary text-m3-primary has-checked:bg-m3-primary has-checked:text-m3-on-primary",
-    secondary:
-      "border-m3-secondary text-m3-secondary has-checked:bg-m3-secondary has-checked:text-m3-on-secondary",
-    tertiary:
-      "border-m3-tertiary text-m3-tertiary has-checked:bg-m3-tertiary has-checked:text-m3-on-tertiary",
-    error:
-      "border-m3-error text-m3-error has-checked:bg-m3-error has-checked:text-m3-on-error",
-    plain:
-      "text-m3-on-surface border-current has-checked:bg-current/10 has-checked:shadow-[inset_0_0_0_2px_currentColor]",
-    inherit:
-      "border-current has-checked:bg-current/10 has-checked:shadow-[inset_0_0_0_2px_currentColor]",
+    primary: `border-m3-outline text-m3-on-surface has-checked:bg-m3-primary-container has-checked:text-m3-on-primary-container ${SELECTED}`,
+    secondary: `border-m3-outline text-m3-on-surface has-checked:bg-m3-secondary-container has-checked:text-m3-on-secondary-container ${SELECTED}`,
+    tertiary: `border-m3-outline text-m3-on-surface has-checked:bg-m3-tertiary-container has-checked:text-m3-on-tertiary-container ${SELECTED}`,
+    error: `border-m3-outline text-m3-on-surface has-checked:bg-m3-error-container has-checked:text-m3-on-error-container ${SELECTED}`,
+    plain: `border-m3-outline text-m3-on-surface has-checked:bg-m3-on-surface/10 ${SELECTED}`,
+    inherit: `border-current has-checked:bg-current/10 ${SELECTED}`,
   };
 
   const FOCUS: Record<Color, string> = {
@@ -89,7 +84,7 @@
 
 <label
   class={cn(
-    "relative inline-flex cursor-pointer items-center justify-center select-none has-disabled:cursor-not-allowed has-disabled:opacity-38",
+    "relative inline-flex cursor-pointer items-center justify-center font-medium select-none has-disabled:cursor-not-allowed has-disabled:opacity-38",
     BORDERS[ctx.orientation],
     SIZES[ctx.size],
     SHAPES[ctx.orientation][ctx.shape],

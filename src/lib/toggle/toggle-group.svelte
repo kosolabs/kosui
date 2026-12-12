@@ -32,7 +32,7 @@
     children,
     el = $bindable(),
     class: className,
-    color = "primary",
+    color = "secondary",
     size = "sm",
     shape = "full",
     orientation = "horizontal",

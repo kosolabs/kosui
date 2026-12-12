@@ -13,7 +13,7 @@
   } from "#lib/index.js";
   import { Code, DocPage, Playground, ToggleButtonSetting } from "#ui";
 
-  let color: Color = $state("primary");
+  let color: Color = $state("secondary");
   let size: Size = $state("sm");
   let shape: Shape = $state("full");
   let orientation: Orientation = $state("horizontal");
@@ -69,7 +69,7 @@
           components={["ToggleButton"]}
           bindables={{ value: "week" }}
           defaults={{
-            color: "primary",
+            color: "secondary",
             size: "sm",
             shape: "full",
             orientation: "horizontal",
