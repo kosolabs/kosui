@@ -347,6 +347,10 @@ export const CATEGORIES: NavCategory[] = [
   },
 ];
 
+export const COMPONENTS: NavItem[] = CATEGORIES.flatMap(
+  (category) => category.items,
+).toSorted((a, b) => a.name.localeCompare(b.name));
+
 export const GUIDES: NavItem[] = [
   {
     name: "Design Language",
@@ -363,7 +367,5 @@ export const GUIDES: NavItem[] = [
 ];
 
 export function findPage(pathname: string): NavItem | undefined {
-  return [...GUIDES, ...CATEGORIES.flatMap((category) => category.items)].find(
-    (item) => item.href === pathname,
-  );
+  return [...GUIDES, ...COMPONENTS].find((item) => item.href === pathname);
 }

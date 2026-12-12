@@ -31,7 +31,13 @@
   import "../app.css";
   import GithubMark from "./github-mark.svelte";
   import { SUMMARY } from "./docs.js";
-  import { CATEGORIES, findPage, GUIDES, type NavItem as Page } from "./nav.js";
+  import {
+    CATEGORIES,
+    COMPONENTS,
+    findPage,
+    GUIDES,
+    type NavItem as Page,
+  } from "./nav.js";
   import {
     KOSUI_SOURCE,
     rolesIn,
@@ -154,20 +160,18 @@
         {item.name}
       </NavItem>
     {/each}
-    {#each CATEGORIES as category (category.name)}
-      <NavGroup label={category.name}>
-        {#each category.items as item (item.href)}
-          <NavItem
-            href={item.href}
-            current={item.href === page.url.pathname}
-            autofocus={inDrawer && item.href === page.url.pathname}
-            size="sm"
-          >
-            {item.name}
-          </NavItem>
-        {/each}
-      </NavGroup>
-    {/each}
+    <NavGroup label="Components">
+      {#each COMPONENTS as item (item.href)}
+        <NavItem
+          href={item.href}
+          current={item.href === page.url.pathname}
+          autofocus={inDrawer && item.href === page.url.pathname}
+          size="sm"
+        >
+          {item.name}
+        </NavItem>
+      {/each}
+    </NavGroup>
   </nav>
 {/snippet}
 

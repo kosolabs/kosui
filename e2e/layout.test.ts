@@ -16,22 +16,15 @@ test.describe("Docs Layout Tests", () => {
     ).toHaveText("Command Palette");
   });
 
-  test("the navigation groups components and marks the current page", async ({
+  test("the navigation lists components alphabetically and marks the current page", async ({
     page,
   }) => {
     await page.goto("/button");
     const nav = page.getByRole("navigation", { name: "Docs" });
-    await expect(nav.getByRole("group")).toHaveCount(6);
-    for (const name of [
-      "Actions",
-      "Inputs",
-      "Feedback",
-      "Overlays",
-      "Navigation",
-      "Content",
-    ]) {
-      await expect(nav.getByRole("group", { name })).toBeVisible();
-    }
+    const links = nav.getByRole("group").getByRole("link");
+    await expect(links.first()).toHaveText("Alert");
+    const names = (await links.allTextContents()).map((name) => name.trim());
+    expect(names).toEqual(names.toSorted((a, b) => a.localeCompare(b)));
     await expect(nav.getByRole("link", { name: "Button" })).toHaveAttribute(
       "aria-current",
       "page",
