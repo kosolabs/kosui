@@ -32,7 +32,7 @@ A `checked` item shows a check mark and tells screen readers whether it's on. Ch
   <Menu>
     {#snippet trigger(props)}
       <Button {...props} variant="tonal">
-        View <ChevronDown size={16} />
+        View <ChevronDown size={20} />
       </Button>
     {/snippet}
     <MenuGroup label="Sort by">

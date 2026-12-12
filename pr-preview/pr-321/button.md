@@ -168,6 +168,7 @@ With an `href`, Button renders a link. Use it for navigation that should stand o
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding. |
 | `href` | `string` |  | Renders an `<a>` that navigates there, instead of a `<button>`. |
 | `icon` | `LucideIcon` |  | An icon shown before the label. |
+| `badge` | `string \| Snippet` |  | A [Badge](https://kosui.kosolabs.com/badge.md) on the icon's corner, like a count. Needs an `icon`. Put the count in the button's name too, like `aria-label="Inbox, 3 unread"`. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 32, 40, 48, 56 or 64 pixels, with text and icon to match. Buttons, inputs and other controls of the same size line up. Icon-only buttons are square. |
 | `tooltip` | `string \| Snippet` |  | Shown on hover and keyboard focus. A string tooltip also names an icon-only button. |
 | `type` | `"button" \| "submit" \| "reset"` | `"button"` | Unlike HTML, defaults to `button`. Set `submit` to submit a form. Not used with `href`. |

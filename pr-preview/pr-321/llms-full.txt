@@ -292,6 +292,7 @@ With an `href`, Button renders a link. Use it for navigation that should stand o
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | Corner rounding. |
 | `href` | `string` |  | Renders an `<a>` that navigates there, instead of a `<button>`. |
 | `icon` | `LucideIcon` |  | An icon shown before the label. |
+| `badge` | `string \| Snippet` |  | A [Badge](https://kosui.kosolabs.com/badge.md) on the icon's corner, like a count. Needs an `icon`. Put the count in the button's name too, like `aria-label="Inbox, 3 unread"`. |
 | `size` | `"xs" \| "sm" \| "md" \| "lg" \| "xl"` | `"sm"` | The row height: 32, 40, 48, 56 or 64 pixels, with text and icon to match. Buttons, inputs and other controls of the same size line up. Icon-only buttons are square. |
 | `tooltip` | `string \| Snippet` |  | Shown on hover and keyboard focus. A string tooltip also names an icon-only button. |
 | `type` | `"button" \| "submit" \| "reset"` | `"button"` | Unlike HTML, defaults to `button`. Set `submit` to submit a form. Not used with `href`. |
@@ -513,9 +514,9 @@ Buttons take any content. Name the group with `aria-label`, and use `onChange` t
     aria-label="Theme"
     color="secondary"
   >
-    <ToggleButton value="light"><Sun size={16} /> Light</ToggleButton>
-    <ToggleButton value="dark"><Moon size={16} /> Dark</ToggleButton>
-    <ToggleButton value="system"><Monitor size={16} /> System</ToggleButton>
+    <ToggleButton value="light"><Sun size={18} /> Light</ToggleButton>
+    <ToggleButton value="dark"><Moon size={18} /> Dark</ToggleButton>
+    <ToggleButton value="system"><Monitor size={18} /> System</ToggleButton>
   </ToggleGroup>
   <p class="text-sm">{summary}</p>
 </div>
@@ -541,13 +542,13 @@ Without visible text, name each button with `aria-label`; a `title` adds a hover
     shape="sm"
   >
     <ToggleButton value="left" aria-label="Align left" title="Align left">
-      <AlignLeft size={16} />
+      <AlignLeft size={18} />
     </ToggleButton>
     <ToggleButton value="center" aria-label="Center" title="Center">
-      <AlignCenter size={16} />
+      <AlignCenter size={18} />
     </ToggleButton>
     <ToggleButton value="right" aria-label="Align right" title="Align right">
-      <AlignRight size={16} />
+      <AlignRight size={18} />
     </ToggleButton>
   </ToggleGroup>
   <p class="w-64 text-sm" style:text-align={alignment}>
@@ -2046,27 +2047,26 @@ Badges show a count or status on the corner of another element, like unread mess
 
 ### Examples
 
-#### Unread count
+#### Unread count on an icon button
 
-Put the count in the button's name, so screen readers announce it with the button, and hide the badge itself with `aria-hidden`. An empty `content` hides the badge.
+On an icon button, use Button's `badge` prop, which puts the badge on the icon's corner rather than the button's, as a NavigationBarItem does. Put the count in the button's name, so screen readers announce it with the button. An empty `badge` hides the badge.
 
 ```svelte
 <script lang="ts">
-  import { Badge, Button } from "kosui";
+  import { Button } from "kosui";
   import { Inbox } from "@lucide/svelte";
 
   let unread = $state(3);
 </script>
 
 <div class="flex items-center gap-4">
-  <Badge content={unread ? String(unread) : ""} aria-hidden="true">
-    <Button
-      variant="plain"
-      icon={Inbox}
-      aria-label={unread ? `Inbox, ${unread} unread` : "Inbox"}
-      onclick={() => (unread = 0)}
-    />
-  </Badge>
+  <Button
+    variant="plain"
+    icon={Inbox}
+    badge={unread ? String(unread) : ""}
+    aria-label={unread ? `Inbox, ${unread} unread` : "Inbox"}
+    onclick={() => (unread = 0)}
+  />
   <Button variant="text" onclick={() => unread++}>Receive a message</Button>
 </div>
 ```
@@ -2549,7 +2549,7 @@ A `checked` item shows a check mark and tells screen readers whether it's on. Ch
   <Menu>
     {#snippet trigger(props)}
       <Button {...props} variant="tonal">
-        View <ChevronDown size={16} />
+        View <ChevronDown size={20} />
       </Button>
     {/snippet}
     <MenuGroup label="Sort by">

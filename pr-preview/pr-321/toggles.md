@@ -29,9 +29,9 @@ Buttons take any content. Name the group with `aria-label`, and use `onChange` t
     aria-label="Theme"
     color="secondary"
   >
-    <ToggleButton value="light"><Sun size={16} /> Light</ToggleButton>
-    <ToggleButton value="dark"><Moon size={16} /> Dark</ToggleButton>
-    <ToggleButton value="system"><Monitor size={16} /> System</ToggleButton>
+    <ToggleButton value="light"><Sun size={18} /> Light</ToggleButton>
+    <ToggleButton value="dark"><Moon size={18} /> Dark</ToggleButton>
+    <ToggleButton value="system"><Monitor size={18} /> System</ToggleButton>
   </ToggleGroup>
   <p class="text-sm">{summary}</p>
 </div>
@@ -57,13 +57,13 @@ Without visible text, name each button with `aria-label`; a `title` adds a hover
     shape="sm"
   >
     <ToggleButton value="left" aria-label="Align left" title="Align left">
-      <AlignLeft size={16} />
+      <AlignLeft size={18} />
     </ToggleButton>
     <ToggleButton value="center" aria-label="Center" title="Center">
-      <AlignCenter size={16} />
+      <AlignCenter size={18} />
     </ToggleButton>
     <ToggleButton value="right" aria-label="Align right" title="Align right">
-      <AlignRight size={16} />
+      <AlignRight size={18} />
     </ToggleButton>
   </ToggleGroup>
   <p class="w-64 text-sm" style:text-align={alignment}>

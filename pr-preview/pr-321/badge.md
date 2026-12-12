@@ -6,27 +6,26 @@ Badges show a count or status on the corner of another element, like unread mess
 
 ## Examples
 
-### Unread count
+### Unread count on an icon button
 
-Put the count in the button's name, so screen readers announce it with the button, and hide the badge itself with `aria-hidden`. An empty `content` hides the badge.
+On an icon button, use Button's `badge` prop, which puts the badge on the icon's corner rather than the button's, as a NavigationBarItem does. Put the count in the button's name, so screen readers announce it with the button. An empty `badge` hides the badge.
 
 ```svelte
 <script lang="ts">
-  import { Badge, Button } from "kosui";
+  import { Button } from "kosui";
   import { Inbox } from "@lucide/svelte";
 
   let unread = $state(3);
 </script>
 
 <div class="flex items-center gap-4">
-  <Badge content={unread ? String(unread) : ""} aria-hidden="true">
-    <Button
-      variant="plain"
-      icon={Inbox}
-      aria-label={unread ? `Inbox, ${unread} unread` : "Inbox"}
-      onclick={() => (unread = 0)}
-    />
-  </Badge>
+  <Button
+    variant="plain"
+    icon={Inbox}
+    badge={unread ? String(unread) : ""}
+    aria-label={unread ? `Inbox, ${unread} unread` : "Inbox"}
+    onclick={() => (unread = 0)}
+  />
   <Button variant="text" onclick={() => unread++}>Receive a message</Button>
 </div>
 ```
