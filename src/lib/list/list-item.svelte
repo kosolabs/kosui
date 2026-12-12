@@ -78,7 +78,8 @@
 <li
   bind:this={el}
   class={cn(
-    "flex min-h-14 items-center has-[>a:hover]:bg-m3-on-surface/8",
+    "flex items-center has-[>a:hover]:bg-m3-on-surface/8",
+    supporting ? "min-h-18" : "min-h-14",
     reorder?.dragging &&
       "transition-[translate] duration-200 ease-out motion-reduce:transition-none",
     dragged && "relative z-10 bg-m3-surface-container-highest opacity-50",
@@ -95,7 +96,7 @@
     this={href ? "a" : "div"}
     {href}
     class={cn(
-      "flex min-w-0 grow items-center gap-4 self-stretch px-4 py-2 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-m3-secondary",
+      "flex min-w-0 grow items-center gap-3 self-stretch px-4 py-2.5 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-m3-secondary",
       reorder?.handle === "leading" && (side ? "ps-2" : "ps-14"),
     )}
   >
