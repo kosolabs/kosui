@@ -16,9 +16,9 @@
     aria-label="Theme"
     color="secondary"
   >
-    <ToggleButton value="light"><Sun size={16} /> Light</ToggleButton>
-    <ToggleButton value="dark"><Moon size={16} /> Dark</ToggleButton>
-    <ToggleButton value="system"><Monitor size={16} /> System</ToggleButton>
+    <ToggleButton value="light"><Sun size={18} /> Light</ToggleButton>
+    <ToggleButton value="dark"><Moon size={18} /> Dark</ToggleButton>
+    <ToggleButton value="system"><Monitor size={18} /> System</ToggleButton>
   </ToggleGroup>
   <p class="text-sm">{summary}</p>
 </div>

@@ -58,7 +58,7 @@
   )}
 >
   {#if checked !== undefined}
-    <Check size={16} class={cn("shrink-0", !checked && "invisible")} />
+    <Check size={20} class={cn("shrink-0", !checked && "invisible")} />
   {/if}
   {@render children()}
 </button>
