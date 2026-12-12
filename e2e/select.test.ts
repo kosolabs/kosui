@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "./fixtures.js";
+import { choose, expect, test, type Locator, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -13,11 +13,6 @@ test.describe("Select Component Tests", () => {
     page.getByRole("main").getByRole("combobox", { name: "Priority" }).nth(1);
   const zone = (page: Page) =>
     page.getByRole("combobox", { name: "Time zone" });
-  const choose = (page: Page, setting: string, option: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: option, exact: true })
-      .click();
   const outline = (select: Locator) =>
     select.evaluate((el) => {
       const style = getComputedStyle(el);

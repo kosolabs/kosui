@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "./fixtures.js";
+import { choose, expect, test, type Locator, type Page } from "./fixtures.js";
 import { contrast } from "./contrast.js";
 
 test.describe.configure({ mode: "parallel" });
@@ -14,11 +14,6 @@ test.describe("Radio Group Component Tests", () => {
     delivery(page).getByRole("radio", { name });
   const status = (page: Page) =>
     page.getByTestId("preview").getByText(/^Chosen:/);
-  const choose = (page: Page, setting: string, value: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: value, exact: true })
-      .click();
   const ring = (locator: Locator) =>
     locator.evaluate(
       (el) =>

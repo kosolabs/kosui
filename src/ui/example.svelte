@@ -17,7 +17,7 @@
 <div class="flex flex-col gap-2">
   <h3 class="text-lg">{title}</h3>
   {#if description}
-    <div class="max-w-prose text-m3-on-surface-variant">
+    <div class="text-m3-on-surface-variant">
       {@render description()}
     </div>
   {/if}

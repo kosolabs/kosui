@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "./fixtures.js";
+import { choose, expect, test, type Locator, type Page } from "./fixtures.js";
 import { contrast } from "./contrast.js";
 
 test.describe.configure({ mode: "parallel" });
@@ -14,11 +14,6 @@ test.describe("Input Component Tests", () => {
     page.getByRole("main").getByRole("textbox", { name: "Email" }).nth(1);
   const username = (page: Page) =>
     page.getByRole("textbox", { name: "Username" });
-  const choose = (page: Page, setting: string, option: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: option, exact: true })
-      .click();
   const outline = (input: Locator) =>
     input.evaluate((el) => {
       const style = getComputedStyle(el);

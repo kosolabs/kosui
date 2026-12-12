@@ -18,5 +18,6 @@
   .stack {
     display: flex;
     flex-direction: column;
+    gap: calc(var(--spacing) * 2);
   }
 </style>

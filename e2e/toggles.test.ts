@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "./fixtures.js";
+import { choose, expect, test, type Locator, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -10,11 +10,6 @@ test.describe("Toggle Group Component Tests", () => {
   const view = (page: Page) => page.getByRole("radiogroup", { name: "View" });
   const option = (page: Page, name: string) =>
     view(page).getByRole("radio", { name, exact: true });
-  const choose = (page: Page, setting: string, value: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: value, exact: true })
-      .click();
   const look = (radio: Locator) =>
     radio.evaluate((el) => {
       const style = getComputedStyle(el.parentElement!);
@@ -126,17 +121,11 @@ test.describe("Toggle Group Component Tests", () => {
     }
   });
 
-  test("the chosen button has a 2-pixel inner edge in every color, so it doesn't rely on color alone", async ({
+  test("only the chosen button shows a checkmark, in every color", async ({
     page,
   }) => {
-    const edge = (name: string) =>
-      option(page, name)
-        .locator("..")
-        .evaluate(
-          (el) =>
-            /inset/.test(getComputedStyle(el).boxShadow) &&
-            /\b2px\b/.test(getComputedStyle(el).boxShadow),
-        );
+    const check = (name: string) =>
+      option(page, name).locator("..").locator(".check");
     for (const color of [
       "primary",
       "secondary",
@@ -146,8 +135,27 @@ test.describe("Toggle Group Component Tests", () => {
       "inherit",
     ]) {
       await choose(page, "Color", color);
-      await expect.poll(() => edge("Week")).toBe(true);
-      await expect.poll(() => edge("Day")).toBe(false);
+      await expect(check("Week")).toBeVisible();
+      await expect(check("Day")).toBeHidden();
+    }
+  });
+
+  test("choosing a button doesn't change any button's width", async ({
+    page,
+  }) => {
+    const widths = () =>
+      option(page, "Day")
+        .locator("../..")
+        .evaluate((group) =>
+          [...group.children].map((el) => el.getBoundingClientRect().width),
+        );
+    for (const size of ["xs", "sm", "md", "lg", "xl"]) {
+      await choose(page, "Size", size);
+      const before = await widths();
+      await option(page, "Month").check();
+      await expect.poll(widths).toEqual(before);
+      await option(page, "Week").check();
+      await expect.poll(widths).toEqual(before);
     }
   });
 

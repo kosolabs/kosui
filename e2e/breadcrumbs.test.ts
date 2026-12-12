@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures.js";
+import { choose, expect, test, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -14,11 +14,6 @@ test.describe("Breadcrumbs Component Tests", () => {
       .getByRole("main")
       .getByRole("navigation", { name: "Breadcrumb" })
       .nth(1);
-  const choose = (page: Page, setting: string, option: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: option, exact: true })
-      .click();
 
   test("breadcrumbs are a navigation landmark with a list of levels", async ({
     page,

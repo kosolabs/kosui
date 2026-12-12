@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures.js";
+import { choose, expect, test, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -10,11 +10,6 @@ test.describe("Button Component Tests", () => {
   const preview = (page: Page) => page.getByTestId("preview");
   const save = (page: Page) =>
     preview(page).getByRole("button", { name: "Save" });
-  const choose = (page: Page, setting: string, option: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: option, exact: true })
-      .click();
 
   test("button has the button role and its label as its name", async ({
     page,

@@ -35,7 +35,7 @@
 </script>
 
 <div class="flex max-w-5xl flex-col gap-12">
-  <Markdown value={INTRO} class="max-w-prose text-lg" />
+  <Markdown value={INTRO} class="text-lg" />
 
   <div class="flex w-full max-w-sm flex-col gap-1">
     <label for="{id}-hex" class="text-sm font-medium">Source color</label>
@@ -96,7 +96,7 @@
   </Section>
 
   <Section title="CSS">
-    <Markdown value={CSS_NOTE} class="max-w-prose" />
+    <Markdown value={CSS_NOTE} />
     <div
       class="max-h-96 overflow-y-auto rounded-md border bg-m3-surface-container p-4 text-sm"
     >

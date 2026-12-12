@@ -14,7 +14,12 @@ test.describe("Chip Component Tests", () => {
     page.getByRole("button", { name: `Remove ${label}`, exact: true });
 
   test("chips have no option role", async ({ page }) => {
-    await expect(page.getByRole("main").getByRole("option")).toHaveCount(0);
+    await expect(page.getByTestId("preview").getByRole("option")).toHaveCount(
+      0,
+    );
+    await expect(
+      page.getByRole("region", { name: "Examples" }).getByRole("option"),
+    ).toHaveCount(0);
   });
 
   test("remove buttons are named after their chip", async ({ page }) => {

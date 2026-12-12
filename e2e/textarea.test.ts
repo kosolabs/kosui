@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "./fixtures.js";
+import { choose, expect, test, type Locator, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -13,11 +13,6 @@ test.describe("Textarea Component Tests", () => {
     page.getByRole("textbox", { name: "Feedback" });
   const comment = (page: Page) =>
     page.getByRole("textbox", { name: "Comment" });
-  const choose = (page: Page, setting: string, option: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: option, exact: true })
-      .click();
   const outline = (textarea: Locator) =>
     textarea.evaluate((el) => {
       const style = getComputedStyle(el);

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures.js";
+import { choose, expect, test, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -15,11 +15,6 @@ test.describe("Toast Component Tests", () => {
     page.getByTestId("preview").locator("[aria-live]");
   const visible = (page: Page, text: string) =>
     region(page).locator('[aria-hidden="true"]', { hasText: text });
-  const choose = (page: Page, setting: string, option: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: option, exact: true })
-      .click();
 
   test("announces the message without taking focus", async ({ page }) => {
     await expect(region(page).getByRole("status")).toHaveText("");

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "./fixtures.js";
+import { choose, expect, test, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -10,11 +10,6 @@ test.describe("Avatar Component Tests", () => {
   const preview = (page: Page) => page.getByTestId("preview");
   const avatar = (page: Page) =>
     preview(page).getByRole("img", { name: "Ada Lovelace" });
-  const choose = (page: Page, setting: string, option: string) =>
-    page
-      .getByRole("radiogroup", { name: setting })
-      .getByRole("radio", { name: option, exact: true })
-      .click();
 
   for (const content of ["image", "initials", "icon", "broken image"]) {
     test(`an avatar showing ${content} is an image named by alt`, async ({

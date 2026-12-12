@@ -69,7 +69,7 @@
   <section class="flex flex-col gap-6" aria-labelledby="principles">
     <div class="flex flex-col gap-2">
       <h2 id="principles" class="text-3xl font-light">Principles</h2>
-      <p class="max-w-prose text-m3-on-surface-variant">
+      <p class="text-m3-on-surface-variant">
         A few rules decide how every component behaves. Read them all in the
         <Link href={resolve("/design-language")}>design language</Link>.
       </p>
