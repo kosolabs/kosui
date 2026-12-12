@@ -46,60 +46,15 @@ export type BaseClassOptions = Variants &
     focus?: boolean;
   };
 
-const hoverBaseClasses = ({ variant, color }: VariantProp & ColorProp) =>
+const DISABLED =
+  "disabled:text-m3-on-surface/38 disabled:bg-m3-on-surface/10 disabled:cursor-not-allowed";
+
+const hoverBaseClasses = () => cn(DISABLED, "m3-hover-layer");
+
+const focusBaseClasses = () =>
   cn(
-    "disabled:text-m3-on-surface/38 disabled:bg-m3-on-surface/12 disabled:cursor-not-allowed",
-
-    variant === "filled" && "hover:opacity-90",
-    variant === "tonal" && "hover:opacity-80",
-    variant === "text" && "hover:opacity-80",
-
-    variant === "elevated" &&
-      color === "primary" &&
-      "hover:bg-m3-primary-container/30",
-
-    variant === "elevated" &&
-      color === "secondary" &&
-      "hover:bg-m3-secondary-container/30",
-
-    variant === "elevated" &&
-      color === "tertiary" &&
-      "hover:bg-m3-tertiary-container/30",
-
-    variant === "elevated" &&
-      color === "error" &&
-      "hover:bg-m3-error-container/30",
-
-    (variant === "outlined" || variant === "plain") && "hover:bg-current/15",
-  );
-
-const focusBaseClasses = ({ variant, color }: VariantProp & ColorProp) =>
-  cn(
-    "disabled:text-m3-on-surface/38 disabled:bg-m3-on-surface/12 disabled:cursor-not-allowed",
-
-    "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-m3-secondary",
-    variant === "filled" && "focus-visible:opacity-90",
-    variant === "tonal" && "focus-visible:opacity-80",
-    variant === "text" && "focus-visible:opacity-80",
-
-    variant === "elevated" &&
-      color === "primary" &&
-      "focus-visible:bg-m3-primary-container/30",
-
-    variant === "elevated" &&
-      color === "secondary" &&
-      "focus-visible:bg-m3-secondary-container/30",
-
-    variant === "elevated" &&
-      color === "tertiary" &&
-      "focus-visible:bg-m3-tertiary-container/30",
-
-    variant === "elevated" &&
-      color === "error" &&
-      "focus-visible:bg-m3-error-container/30",
-
-    (variant === "outlined" || variant === "plain") &&
-      "focus-visible:bg-current/15",
+    DISABLED,
+    "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-m3-secondary m3-focus-layer",
   );
 
 export const baseClasses = ({
@@ -111,8 +66,7 @@ export const baseClasses = ({
   focus = false,
 }: BaseClassOptions) =>
   cn(
-    variant === "elevated" &&
-      "bg-m3-surface-container-low shadow shadow-m3-shadow/20",
+    variant === "elevated" && "bg-m3-surface-container-low shadow-elevation-1",
     variant === "outlined" && "ring-1",
     variant === "outlined" && color === "plain" && "ring-m3-outline-variant",
     variant === "plain" && "",
@@ -164,6 +118,6 @@ export const baseClasses = ({
       "bg-m3-error-container text-m3-on-error-container",
     variant === "tonal" && color === "plain" && "bg-m3-surface-container",
 
-    hover && hoverBaseClasses({ variant, color }),
-    focus && focusBaseClasses({ variant, color }),
+    hover && hoverBaseClasses(),
+    focus && focusBaseClasses(),
   );

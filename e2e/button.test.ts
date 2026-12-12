@@ -109,25 +109,39 @@ test.describe("Button Component Tests", () => {
     }
   });
 
-  test("outlined and plain buttons tint on hover in every color", async ({
+  test("hover lays the button's own color over it at 8%, in every variant and color", async ({
     page,
   }) => {
-    const background = () =>
-      save(page).evaluate((el) => getComputedStyle(el).backgroundColor);
-    for (const variant of ["outlined", "plain"]) {
+    const layer = () =>
+      save(page).evaluate((el) => {
+        const style = getComputedStyle(el);
+        const probe = document.createElement("div");
+        const tint = `color-mix(in srgb, ${style.color} 8%, transparent)`;
+        probe.style.backgroundImage = `linear-gradient(${tint}, ${tint})`;
+        document.body.append(probe);
+        const expected = getComputedStyle(probe).backgroundImage;
+        probe.remove();
+        return style.backgroundImage === "none"
+          ? "none"
+          : style.backgroundImage === expected
+            ? "own color at 8%"
+            : style.backgroundImage;
+      });
+    for (const variant of [
+      "elevated",
+      "filled",
+      "tonal",
+      "outlined",
+      "plain",
+      "text",
+    ]) {
       await choose(page, "Variant", variant);
-      for (const color of [
-        "primary",
-        "secondary",
-        "tertiary",
-        "error",
-        "plain",
-        "inherit",
-      ]) {
+      for (const color of ["primary", "error", "plain"]) {
         await choose(page, "Color", color);
-        await expect.poll(background).toBe("rgba(0, 0, 0, 0)");
+        await page.mouse.move(0, 0);
+        await expect.poll(layer).toBe("none");
         await save(page).hover();
-        await expect.poll(background).not.toBe("rgba(0, 0, 0, 0)");
+        await expect.poll(layer).toBe("own color at 8%");
       }
     }
   });

@@ -40,7 +40,6 @@
       color,
       shape: "xs",
       underline,
-      hover: true,
       focus: true,
     }),
     className,
