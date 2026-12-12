@@ -130,7 +130,7 @@
   {anchorEl}
   class={cn(
     rich
-      ? "rounded-xl border bg-m3-surface-container p-2 text-sm text-m3-on-surface-variant shadow-elevation-2"
+      ? "rounded-xl bg-m3-surface-container p-2 text-sm text-m3-on-surface-variant shadow-elevation-2"
       : "rounded-sm bg-m3-inverse-surface px-2 py-1 text-xs text-m3-inverse-on-surface",
     className,
   )}
