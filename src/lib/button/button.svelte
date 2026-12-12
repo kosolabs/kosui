@@ -49,12 +49,19 @@
     lg: "size-14",
     xl: "size-16",
   };
-  const ICON_SIZES: Record<Size, number> = {
-    xs: 14,
-    sm: 16,
-    md: 20,
-    lg: 22,
-    xl: 24,
+  const LABEL_ICON_SIZES: Record<Size, number> = {
+    xs: 16,
+    sm: 20,
+    md: 22,
+    lg: 24,
+    xl: 28,
+  };
+  const ICON_ONLY_ICON_SIZES: Record<Size, number> = {
+    xs: 20,
+    sm: 24,
+    md: 24,
+    lg: 28,
+    xl: 32,
   };
 </script>
 
@@ -77,6 +84,10 @@
     !children && typeof tooltip === "string" ? tooltip : undefined,
   );
 
+  let iconSize = $derived(
+    (children ? LABEL_ICON_SIZES : ICON_ONLY_ICON_SIZES)[size],
+  );
+
   let classes = $derived(
     cn(
       baseClasses({ variant, color, shape, hover: true, focus: true }),
@@ -90,10 +101,10 @@
 {#snippet content()}
   {#if IconComponent && badge}
     <Badge content={badge}>
-      <IconComponent size={ICON_SIZES[size]} />
+      <IconComponent size={iconSize} />
     </Badge>
   {:else if IconComponent}
-    <IconComponent size={ICON_SIZES[size]} />
+    <IconComponent size={iconSize} />
   {/if}
   {@render children?.()}
 {/snippet}
