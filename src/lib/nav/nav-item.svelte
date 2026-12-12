@@ -22,11 +22,11 @@
     Omit<HTMLAnchorAttributes, "href">;
 
   const SIZES: Record<Size, string> = {
-    xs: "h-8 gap-2 px-3 text-xs",
-    sm: "h-10 gap-3 px-4 text-sm",
-    md: "h-12 gap-3 px-4 text-sm",
-    lg: "h-14 gap-3 px-4 text-base",
-    xl: "h-16 gap-4 px-5 text-base",
+    xs: "h-8 gap-2 px-3 text-xs [&>svg]:size-5",
+    sm: "h-10 gap-3 px-4 text-sm [&>svg]:size-5",
+    md: "h-12 gap-3 px-4 text-sm [&>svg]:size-6",
+    lg: "h-14 gap-3 px-4 text-sm [&>svg]:size-6",
+    xl: "h-16 gap-4 px-5 text-base [&>svg]:size-6",
   };
 </script>
 
@@ -52,13 +52,13 @@
   class={cn(
     baseClasses({ shape }),
     SIZES[size],
-    "flex shrink-0 items-center text-m3-on-surface-variant hover:bg-m3-on-surface/8 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-m3-secondary aria-[current=page]:bg-m3-secondary-container aria-[current=page]:font-medium aria-[current=page]:text-m3-on-secondary-container",
+    "flex shrink-0 items-center font-medium text-m3-on-surface-variant hover:bg-m3-on-surface/8 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-m3-secondary aria-[current=page]:bg-m3-secondary-container aria-[current=page]:font-bold aria-[current=page]:text-m3-on-secondary-container",
     className,
   )}
   {...restProps}
 >
   {#if Icon}
-    <Icon class="size-[1.25em] shrink-0" />
+    <Icon class="shrink-0" />
   {/if}
   {@render children()}
 </a>
