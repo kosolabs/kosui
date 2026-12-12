@@ -120,7 +120,7 @@
   role="toolbar"
   aria-orientation={resolved}
   class={cn(
-    "fixed z-10 flex items-center gap-1 bg-m3-surface-container p-1 shadow-md shadow-m3-shadow/20",
+    "fixed z-10 flex items-center gap-1 bg-m3-surface-container p-1 shadow-elevation-3",
     baseClasses({ shape }),
     resolved === "vertical" && "flex-col",
     !drag &&
