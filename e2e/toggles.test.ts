@@ -124,8 +124,11 @@ test.describe("Toggle Group Component Tests", () => {
   test("only the chosen button shows a checkmark, in every color", async ({
     page,
   }) => {
-    const check = (name: string) =>
-      option(page, name).locator("..").locator(".check");
+    const drawn = (name: string) =>
+      option(page, name)
+        .locator("..")
+        .locator(".check path")
+        .evaluate((path) => getComputedStyle(path).strokeDashoffset === "0px");
     for (const color of [
       "primary",
       "secondary",
@@ -135,14 +138,15 @@ test.describe("Toggle Group Component Tests", () => {
       "inherit",
     ]) {
       await choose(page, "Color", color);
-      await expect(check("Week")).toBeVisible();
-      await expect(check("Day")).toBeHidden();
+      await expect.poll(() => drawn("Week")).toBe(true);
+      expect(await drawn("Day")).toBe(false);
     }
   });
 
   test("choosing a button doesn't change any button's width", async ({
     page,
   }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     const widths = () =>
       option(page, "Day")
         .locator("../..")

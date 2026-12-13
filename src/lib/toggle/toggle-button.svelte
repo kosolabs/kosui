@@ -25,10 +25,11 @@
     xl: "h-16 text-xl [--pad:--spacing(7)] [--gap:--spacing(3)]",
   };
 
-  // A text-only segment keeps room for the check, split between its two
-  // sides, so choosing it doesn't change its width.
-  const PADDING =
-    "gap-(--gap) px-[calc(var(--pad)+(18px+var(--gap))/2)] has-checked:px-(--pad) has-[svg:not(.check)]:px-(--pad)";
+  // A text-only segment keeps room for the check, so choosing it doesn't
+  // change its width. Until it's chosen, its label shifts over to stay
+  // centered.
+  const CONTENT =
+    "pointer-events-none flex items-center gap-(--gap) -translate-x-[calc((18px+var(--gap))/2)] peer-checked:translate-x-0 has-[svg:not(.check)]:translate-x-0 motion-safe:transition-[translate] motion-safe:duration-150 motion-safe:ease-[cubic-bezier(0.2,0,0,1)]";
 
   const BORDERS: Record<Orientation, string> = {
     horizontal: "border-y border-l last:border-r",
@@ -97,10 +98,10 @@
     "relative inline-flex cursor-pointer items-center justify-center font-medium select-none has-disabled:cursor-not-allowed has-disabled:opacity-38",
     BORDERS[ctx.orientation],
     SIZES[ctx.size],
-    PADDING,
+    "px-(--pad)",
     SHAPES[ctx.orientation][ctx.shape],
     COLORS[ctx.color],
-    "has-checked:[&>.check]:block has-checked:[&>svg:not(.check)]:hidden",
+    "not-has-checked:has-[svg:not(.check)]:[&_.check]:hidden has-checked:[&_svg:not(.check)]:hidden",
     className,
   )}
 >
@@ -111,11 +112,30 @@
     value={String(value)}
     checked={ctx.value === value}
     class={cn(
-      "absolute -inset-px cursor-[inherit] appearance-none rounded-[inherit] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2",
+      "peer absolute -inset-px cursor-[inherit] appearance-none rounded-[inherit] focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2",
       FOCUS[ctx.color],
     )}
     {...mergeProps(restProps, { onchange: () => ctx.select(value) })}
   />
-  <Check class="check hidden size-[18px] shrink-0" aria-hidden="true" />
-  {@render children()}
+  <span class={CONTENT}>
+    <Check class="check size-[18px] shrink-0" aria-hidden="true" />
+    {@render children()}
+  </span>
 </label>
+
+<style>
+  span > :global(.check path) {
+    stroke-dasharray: 24;
+    stroke-dashoffset: -24;
+  }
+
+  input:checked + span > :global(.check path) {
+    stroke-dashoffset: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    input:checked + span > :global(.check path) {
+      transition: stroke-dashoffset 150ms cubic-bezier(0.2, 0, 0, 1) 50ms;
+    }
+  }
+</style>
