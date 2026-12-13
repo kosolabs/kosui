@@ -41,7 +41,7 @@
   {...restProps}
 >
   <span
-    class="flex h-8 w-14 items-center justify-center rounded-full group-hover:bg-m3-on-surface/8 group-focus-visible:outline-3 group-focus-visible:outline-offset-2 group-focus-visible:outline-m3-secondary group-aria-[current=page]:bg-m3-secondary-container group-aria-[current=page]:text-m3-on-secondary-container"
+    class="relative isolate flex h-8 w-14 items-center justify-center rounded-full group-focus-visible:outline-3 group-focus-visible:outline-offset-2 group-focus-visible:outline-m3-secondary group-aria-[current=page]:text-m3-on-secondary-container before:absolute before:inset-0 before:-z-10 before:scale-x-50 before:rounded-full before:bg-m3-secondary-container before:opacity-0 before:duration-200 before:ease-out group-aria-[current=page]:before:scale-x-100 group-aria-[current=page]:before:opacity-100 after:absolute after:inset-0 after:rounded-full group-hover:after:bg-m3-on-surface/8 motion-safe:before:transition-[opacity,scale]"
   >
     {#if badge}
       <Badge content={badge}><Icon class="size-6" /></Badge>
