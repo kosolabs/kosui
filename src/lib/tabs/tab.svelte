@@ -31,12 +31,12 @@
   };
 
   const INDICATORS: Record<Color, string> = {
-    primary: "after:bg-m3-primary",
-    secondary: "after:bg-m3-secondary",
-    tertiary: "after:bg-m3-tertiary",
-    error: "after:bg-m3-error",
-    plain: "after:bg-m3-on-surface",
-    inherit: "after:bg-current",
+    primary: "bg-m3-primary",
+    secondary: "bg-m3-secondary",
+    tertiary: "bg-m3-tertiary",
+    error: "bg-m3-error",
+    plain: "bg-m3-on-surface",
+    inherit: "bg-current",
   };
 </script>
 
@@ -52,6 +52,7 @@
   const ctx = getTabsContext();
   const selected = $derived(ctx.value === value);
   const primary = $derived(ctx.level === "primary");
+  const { leave, arrive } = ctx.indicator;
 </script>
 
 <button
@@ -72,17 +73,18 @@
   )}
   {...mergeProps(restProps, { onclick: () => ctx.select(value) })}
 >
-  <span
-    class={cn(
-      "flex items-center gap-2",
-      primary && "relative",
-      selected && [
-        "after:absolute after:inset-x-0 after:bottom-0",
-        primary ? "after:h-[3px] after:rounded-t-full" : "after:h-0.5",
-        INDICATORS[ctx.color],
-      ],
-    )}
-  >
+  <span class={cn("flex items-center gap-2", primary && "relative")}>
     {@render children()}
+    {#if selected}
+      <span
+        class={cn(
+          "indicator absolute inset-x-0 bottom-0",
+          primary ? "h-[3px] rounded-t-full" : "h-0.5",
+          INDICATORS[ctx.color],
+        )}
+        in:arrive
+        out:leave
+      ></span>
+    {/if}
   </span>
 </button>
