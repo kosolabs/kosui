@@ -12,8 +12,12 @@ test.describe("Checkbox Component Tests", () => {
     page.getByTestId("preview").getByRole("checkbox", { name: "Remember me" });
   const look = (locator: Locator) =>
     locator.evaluate((el) => {
-      const mark = getComputedStyle(el, "::before");
-      return `${getComputedStyle(el).backgroundColor} ${mark.backgroundColor} ${mark.maskImage}`;
+      const [fill, mark] = ["::before", "::after"].map((pseudo) =>
+        getComputedStyle(el, pseudo),
+      );
+      const paint = (style: CSSStyleDeclaration) =>
+        style.opacity === "1" ? style.backgroundColor : "hidden";
+      return `${paint(fill)} ${paint(mark)} ${mark.maskImage}`;
     });
 
   test("clicking, Space and its label toggle a checkbox", async ({ page }) => {
@@ -91,7 +95,7 @@ test.describe("Checkbox Component Tests", () => {
       await remember(page).click();
       await expect.poll(() => look(remember(page))).not.toBe(unchecked);
       const checked = await look(remember(page));
-      expect(checked).not.toContain("rgba(0, 0, 0, 0)");
+      expect(checked).not.toMatch(/hidden|rgba\(0, 0, 0, 0\)/);
       await indeterminate.click();
       await expect.poll(() => look(remember(page))).not.toBe(checked);
       await remember(page).click();
