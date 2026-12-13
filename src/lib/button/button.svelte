@@ -2,6 +2,8 @@
   import {
     baseClasses,
     defaultColor,
+    SHAPES,
+    type Shape,
     type Size,
     type SizeProp,
     type Variants,
@@ -64,6 +66,38 @@
     lg: 24,
     xl: 28,
   };
+
+  // Pressed, a button's corners tighten to Material 3's pressed shape for
+  // its size, springing there and back.
+  const PRESSED: Record<Size, Shape> = {
+    xs: "sm",
+    sm: "sm",
+    md: "md",
+    lg: "lg",
+    xl: "lg",
+  };
+  const PRESSED_CORNERS: Partial<Record<Shape, string>> = {
+    sm: "not-disabled:active:rounded-lg",
+    md: "not-disabled:active:rounded-xl",
+    lg: "not-disabled:active:rounded-2xl",
+  };
+  // A full shape as half the button's height, rather than an infinite
+  // radius, so it can animate to the pressed corners.
+  const ROUND: Record<Size, string> = {
+    xs: "rounded-[16px]",
+    sm: "rounded-[20px]",
+    md: "rounded-[24px]",
+    lg: "rounded-[28px]",
+    xl: "rounded-[32px]",
+  };
+  const MORPH =
+    "motion-safe:[transition:all_150ms_cubic-bezier(0.4,0,0.2,1),border-radius_350ms_cubic-bezier(0.42,1.67,0.21,0.9)]";
+
+  function pressedCorners(shape: Shape, size: Size) {
+    const pressed = PRESSED[size];
+    if (SHAPES.indexOf(shape) <= SHAPES.indexOf(pressed)) return undefined;
+    return [shape === "full" && ROUND[size], PRESSED_CORNERS[pressed], MORPH];
+  }
 </script>
 
 <script lang="ts">
@@ -100,8 +134,9 @@
         hover: true,
         focus: true,
       }),
-      "inline-flex shrink-0 items-center justify-center font-medium text-nowrap transition-all select-none not-disabled:active:scale-95",
+      "inline-flex shrink-0 items-center justify-center font-medium text-nowrap transition-all select-none",
       children ? LABEL_SIZES[size] : ICON_ONLY_SIZES[size],
+      pressedCorners(shape, size),
       className,
     ),
   );
