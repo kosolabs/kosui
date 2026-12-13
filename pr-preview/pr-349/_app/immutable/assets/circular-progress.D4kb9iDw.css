@@ -1,1 +1,0 @@
-@layer components{.spin.svelte-1cvlfyc{animation:2s linear infinite svelte-1cvlfyc-rotate}.dash.svelte-1cvlfyc{animation:1.5s ease-in-out infinite svelte-1cvlfyc-dash}@keyframes svelte-1cvlfyc-rotate{to{transform:rotate(360deg)}}@keyframes svelte-1cvlfyc-dash{0%{stroke-dasharray:1 200;stroke-dashoffset:0}to{stroke-dasharray:89 200;stroke-dashoffset:-62px}}}
