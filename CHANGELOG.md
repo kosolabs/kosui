@@ -1,5 +1,53 @@
 # kosui
 
+## [0.13.0](https://github.com/kosolabs/kosui/compare/v0.12.0...v0.13.0) (2026-12-13)
+
+
+### ⚠ BREAKING CHANGES
+
+* A NavItem's text at lg is 14px rather than 16px, and a horizontal Navigation Bar is 16px shorter.
+* Avatar defaults to color="primary"; pass color="secondary" for the old look.
+* Chip defaults to variant="outlined" and a color that follows the variant; pass variant="filled" color="primary" for the old look.
+* Toggle Group defaults to the secondary color, and the chosen segment fills with <color>-container rather than <color>.
+* Tonal, outlined and plain Buttons no longer default to the primary color; pass color="primary" for the old look. Fab defaults to the tonal variant.
+* Hover and focus no longer change a button's opacity; they add a background-image layer.
+* Size components on Material 3's heights ([#314](https://github.com/kosolabs/kosui/issues/314))
+
+### Features
+
+* A Checkbox's fill and mark grow in when checked ([#353](https://github.com/kosolabs/kosui/issues/353)) ([0d0e014](https://github.com/kosolabs/kosui/commit/0d0e0147bff082c9ef4face0b0d8442efa27e43e))
+* A Radio's dot grows in when chosen ([#352](https://github.com/kosolabs/kosui/issues/352)) ([dfb2fcf](https://github.com/kosolabs/kosui/commit/dfb2fcffb6b443e14b06a2b65eea941def6d811c))
+* A Switch's handle grows as it turns on ([#356](https://github.com/kosolabs/kosui/issues/356)) ([3a2c8df](https://github.com/kosolabs/kosui/commit/3a2c8dff3152dd47d52cf56bbe570a1b9ded50bc))
+* A Toggle Group's check draws in as its label slides over ([#354](https://github.com/kosolabs/kosui/issues/354)) ([d819dc0](https://github.com/kosolabs/kosui/commit/d819dc0017d2a9352d6f8763ad9baa937aac3ee3))
+* Avatar defaults to primary-container, like Material 3's ([#337](https://github.com/kosolabs/kosui/issues/337)) ([cfe844f](https://github.com/kosolabs/kosui/commit/cfe844f1291551b66aaf5b80f034a2214a82cf2e))
+* Button and Fab follow Material 3's type, icons and colors ([#332](https://github.com/kosolabs/kosui/issues/332)) ([d8b2873](https://github.com/kosolabs/kosui/commit/d8b28733ccdb5a1bdbb47d2be4643e1a43fe9444))
+* Button takes a badge, which sits on its icon ([#327](https://github.com/kosolabs/kosui/issues/327)) ([866af41](https://github.com/kosolabs/kosui/commit/866af410997f3b23f026e15930da766a9e758d68))
+* Button, Pagination and Chip icons follow Material 3's sizes ([#328](https://github.com/kosolabs/kosui/issues/328)) ([ebe2201](https://github.com/kosolabs/kosui/commit/ebe2201e2e6a492fc3700b373cd85eaa2e5aaee2))
+* Chip is outlined by default, like Material 3's input chip ([#334](https://github.com/kosolabs/kosui/issues/334)) ([d59e42a](https://github.com/kosolabs/kosui/commit/d59e42a968d3692ed68c588b22c1c1c501e2ec12))
+* Fields have Material 3's 16px leading padding at every size ([#336](https://github.com/kosolabs/kosui/issues/336)) ([474ca90](https://github.com/kosolabs/kosui/commit/474ca90af2cb4e74f36193beecb1d613b632f676))
+* Menu and command palette icons follow Material 3's sizes ([#330](https://github.com/kosolabs/kosui/issues/330)) ([756a28f](https://github.com/kosolabs/kosui/commit/756a28f96bd969e0d7ad4189cfa714b9dc85cfca))
+* Menus follow Material 3's menu padding, color and type ([#335](https://github.com/kosolabs/kosui/issues/335)) ([7a074cc](https://github.com/kosolabs/kosui/commit/7a074cc5b2a30ff2ac6c71392d31574f8b437fe3))
+* Menus round like Material 3's, with nested item corners ([#322](https://github.com/kosolabs/kosui/issues/322)) ([2ff911d](https://github.com/kosolabs/kosui/commit/2ff911d5351e457ddcb40dccea8c1bbe6f83bd55))
+* Navigation follows Material 3's drawer items and 64px bar ([#338](https://github.com/kosolabs/kosui/issues/338)) ([0ce2628](https://github.com/kosolabs/kosui/commit/0ce262872a691c7f7ddfc23558d75edd007178e0))
+* Size components on Material 3's heights ([#314](https://github.com/kosolabs/kosui/issues/314)) ([700bbe8](https://github.com/kosolabs/kosui/commit/700bbe8bbeadab28b4ff876ec6eab30069ce2fab))
+* State layers and elevation levels follow Material 3 ([#331](https://github.com/kosolabs/kosui/issues/331)) ([aa6fe8b](https://github.com/kosolabs/kosui/commit/aa6fe8b9f763ae0875b1a6792d9e244b98497c4d))
+* The Navigation Bar pill grows from its center ([#351](https://github.com/kosolabs/kosui/issues/351)) ([3df4e37](https://github.com/kosolabs/kosui/commit/3df4e3750b9c8daa4fa8ab0458534c8f11f81d41))
+* The Tabs indicator slides to the chosen tab ([#350](https://github.com/kosolabs/kosui/issues/350)) ([a8686d1](https://github.com/kosolabs/kosui/commit/a8686d174f50c8f0b8e931b71dfde578cfc1d2bc))
+* Toggle Group follows Material 3's segmented button ([#333](https://github.com/kosolabs/kosui/issues/333)) ([9e3e307](https://github.com/kosolabs/kosui/commit/9e3e30709041906a6e9437b6fae8f372d89dbe63))
+* Toggle Group marks the chosen button with a checkmark ([#347](https://github.com/kosolabs/kosui/issues/347)) ([e1797ea](https://github.com/kosolabs/kosui/commit/e1797eac1b83ab8e6c82f069e83d43dce29e4d66))
+
+
+### Bug Fixes
+
+* A list row with a drag handle stays 56px ([#339](https://github.com/kosolabs/kosui/issues/339)) ([c615be0](https://github.com/kosolabs/kosui/commit/c615be0ed20940d3c2b9aa47091691aeec8fcc24))
+* A rich Tooltip has no border ([#344](https://github.com/kosolabs/kosui/issues/344)) ([327041e](https://github.com/kosolabs/kosui/commit/327041e89998a0e1ed99254a2bc766acad4c41c0))
+* Avatar initials are centered on their capitals ([#345](https://github.com/kosolabs/kosui/issues/345)) ([15ef96d](https://github.com/kosolabs/kosui/commit/15ef96d12fa079ff0361a0c6df320d8fc83e903a))
+* Badge labels are medium weight ([#341](https://github.com/kosolabs/kosui/issues/341)) ([1cd179c](https://github.com/kosolabs/kosui/commit/1cd179cd3c54d33719ab27a583754d493a43fd3a))
+* Filled fields round only their top corners, rich tooltips are 12px ([#323](https://github.com/kosolabs/kosui/issues/323)) ([1074b97](https://github.com/kosolabs/kosui/commit/1074b9796ac441c587ea61148ed6c78b1659dbc5))
+* List rows follow Material 3's spacing and two-line height ([#343](https://github.com/kosolabs/kosui/issues/343)) ([af6c9c9](https://github.com/kosolabs/kosui/commit/af6c9c9da7c02b414836815d449e3a9184dc5abb))
+* Navigation Bar and Radio stay still when motion is reduced ([#355](https://github.com/kosolabs/kosui/issues/355)) ([23c83ab](https://github.com/kosolabs/kosui/commit/23c83ab28efc8511a4d29bcd6709ea60426c1a85))
+* Overlays sit at Material 3's elevation levels ([#340](https://github.com/kosolabs/kosui/issues/340)) ([14ff934](https://github.com/kosolabs/kosui/commit/14ff9340f9761c67164deccffb60b27091d46f9e))
+
 ## [0.12.0](https://github.com/kosolabs/kosui/compare/v0.11.0...v0.12.0) (2026-12-08)
 
 
