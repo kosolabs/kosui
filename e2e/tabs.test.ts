@@ -15,8 +15,18 @@ test.describe("Tabs Component Tests", () => {
     page.getByTestId("preview").getByRole("tabpanel");
   const indicatorHeight = (locator: Locator) =>
     locator.evaluate(
-      (el) => getComputedStyle(el.firstElementChild!, "::after").height,
+      (el) => el.querySelector(".indicator")?.getBoundingClientRect().height,
     );
+  // Clicks the tab and reads where its indicator starts sliding from.
+  const slideStart = (locator: Locator) =>
+    locator.evaluate(async (el: HTMLElement) => {
+      el.click();
+      await new Promise(requestAnimationFrame);
+      const [slide] = el.querySelector(".indicator")!.getAnimations();
+      const effect = slide?.effect as KeyframeEffect | undefined;
+      await slide?.finished;
+      return effect?.getKeyframes()[0].translate;
+    });
 
   test("a tab shows its panel, named by the tab", async ({ page }) => {
     await expect(tab(page, "Overview")).toHaveAttribute(
@@ -76,15 +86,34 @@ test.describe("Tabs Component Tests", () => {
     page,
   }) => {
     for (const [level, height] of Object.entries({
-      primary: "3px",
-      secondary: "2px",
+      primary: 3,
+      secondary: 2,
     })) {
       await choose(page, "Level", level);
       await expect
         .poll(() => indicatorHeight(tab(page, "Overview")))
         .toBe(height);
-      expect(await indicatorHeight(tab(page, "Activity"))).toBe("auto");
+      expect(await indicatorHeight(tab(page, "Activity"))).toBeUndefined();
     }
+  });
+
+  test("the indicator slides over from the tab chosen before", async ({
+    page,
+  }) => {
+    expect(
+      parseFloat(String(await slideStart(tab(page, "Activity")))),
+    ).toBeLessThan(0);
+    expect(
+      parseFloat(String(await slideStart(tab(page, "Overview")))),
+    ).toBeGreaterThan(0);
+  });
+
+  test("the indicator doesn't slide when motion is reduced", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/tabs");
+    expect(await slideStart(tab(page, "Activity"))).toBeUndefined();
   });
 
   test("tabs fill the shared row at each size", async ({ page }) => {

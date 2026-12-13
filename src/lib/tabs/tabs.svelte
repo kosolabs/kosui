@@ -2,6 +2,7 @@
   import type { ColorProp, SizeProp } from "#lib/base.js";
   import { setTabsContext, type TabsLevel } from "#lib/tabs/tabs-context.js";
   import type { ClassName } from "#lib/utils.js";
+  import { slidingIndicator } from "./indicator.js";
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
 
@@ -45,6 +46,7 @@
     get level() {
       return level;
     },
+    indicator: slidingIndicator(),
     select(selected) {
       if (selected === value) return;
       value = selected as T;
