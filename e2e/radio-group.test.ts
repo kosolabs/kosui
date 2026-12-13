@@ -22,7 +22,10 @@ test.describe("Radio Group Component Tests", () => {
         )![1],
     );
   const dot = (locator: Locator) =>
-    locator.evaluate((el) => getComputedStyle(el, "::before").backgroundColor);
+    locator.evaluate((el) => {
+      const style = getComputedStyle(el, "::before");
+      return parseFloat(style.scale) === 0 ? "hidden" : style.backgroundColor;
+    });
 
   test("clicking a radio or its label chooses it", async ({ page }) => {
     await expect(option(page, "Standard")).toBeChecked();
@@ -69,8 +72,8 @@ test.describe("Radio Group Component Tests", () => {
         option(page, "Standard"),
         option(page, "Express"),
       ];
-      expect(await dot(chosen)).not.toBe("rgba(0, 0, 0, 0)");
-      expect(await dot(unchosen)).toBe("rgba(0, 0, 0, 0)");
+      expect(await dot(chosen)).not.toMatch(/hidden|rgba\(0, 0, 0, 0\)/);
+      expect(await dot(unchosen)).toBe("hidden");
       if (color !== "error" && color !== "inherit") {
         expect(await ring(unchosen)).not.toBe(await ring(chosen));
       }
