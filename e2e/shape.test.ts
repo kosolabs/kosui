@@ -12,9 +12,15 @@ const radius = (locator: Locator) =>
       : parseFloat(style.borderTopLeftRadius);
   });
 
+// A radius of at least half the height rounds the ends fully.
 const expectRadius = async (locator: Locator, pixels: number) => {
   if (pixels === FULL) {
-    await expect.poll(() => radius(locator)).toBeGreaterThan(1000);
+    await expect
+      .poll(async () => {
+        const height = (await locator.boundingBox())!.height;
+        return (await radius(locator)) >= height / 2;
+      })
+      .toBe(true);
   } else {
     await expect.poll(() => radius(locator)).toBe(pixels);
   }
