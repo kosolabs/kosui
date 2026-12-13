@@ -1,5 +1,12 @@
 # kosui
 
+## [0.13.1](https://github.com/kosolabs/kosui/compare/v0.13.0...v0.13.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* Toggle Group labels stay on one line ([#358](https://github.com/kosolabs/kosui/issues/358)) ([f3f6417](https://github.com/kosolabs/kosui/commit/f3f64176c014d226bec768297bc1a601d3c9af6f))
+
 ## [0.13.0](https://github.com/kosolabs/kosui/compare/v0.12.0...v0.13.0) (2026-12-13)
 
 
