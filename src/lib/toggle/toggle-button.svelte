@@ -95,7 +95,7 @@
 
 <label
   class={cn(
-    "relative inline-flex cursor-pointer items-center justify-center font-medium select-none has-disabled:cursor-not-allowed has-disabled:opacity-38",
+    "relative inline-flex cursor-pointer items-center justify-center font-medium text-nowrap select-none has-disabled:cursor-not-allowed has-disabled:opacity-38",
     BORDERS[ctx.orientation],
     SIZES[ctx.size],
     "px-(--pad)",
