@@ -25,10 +25,9 @@ test.describe("Docs Layout Tests", () => {
     await expect(links.first()).toHaveText("Alert");
     const names = (await links.allTextContents()).map((name) => name.trim());
     expect(names).toEqual(names.toSorted((a, b) => a.localeCompare(b)));
-    await expect(nav.getByRole("link", { name: "Button" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    await expect(
+      nav.getByRole("link", { name: "Button", exact: true }),
+    ).toHaveAttribute("aria-current", "page");
     await expect(nav.locator("[aria-current]")).toHaveCount(1);
   });
 

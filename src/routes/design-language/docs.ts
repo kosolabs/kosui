@@ -119,31 +119,31 @@ export const VOCABULARY = [
     prop: "variant",
     values: VARIANTS.join(", "),
     components:
-      "Alert, Avatar, Badge, Button, Chip, Fab, Skeleton, Surface. Input and Textarea take outlined, filled and plain.",
+      "Alert, Avatar, Badge, Button, Chip, Fab, Skeleton, Surface. Button Group takes elevated, filled, tonal and outlined. Input and Textarea take outlined, filled and plain.",
   },
   {
     prop: "color",
     values: COLORS.join(", "),
     components:
-      "Alert, Avatar, Badge, Breadcrumbs, Button, Checkbox, Chip, Circular Progress, Fab, Input, Link, Menu Item, Pagination, Radio Group, Skeleton, Slider, Surface, Switch, Tabs, Textarea, Toggle Group",
+      "Alert, Avatar, Badge, Breadcrumbs, Button, Button Group, Checkbox, Chip, Circular Progress, Fab, Input, Link, Menu Item, Pagination, Radio Group, Skeleton, Slider, Surface, Switch, Tabs, Textarea",
   },
   {
     prop: "shape",
     values: SHAPES.join(", "),
     components:
-      "Alert, Avatar, Button, Checkbox, Chip, Dialog, Drawer, Fab, Floating Toolbar, Input, Menu, Modal, Nav Item, Pagination, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group",
+      "Alert, Avatar, Button, Button Group, Checkbox, Chip, Dialog, Drawer, Fab, Floating Toolbar, Input, Menu, Modal, Nav Item, Pagination, Skeleton, Slider, Surface, Switch, Textarea",
   },
   {
     prop: "size",
     values: SIZES.join(", "),
     components:
-      "Avatar, Button, Checkbox, Chip, Circular Progress, Disclosure, Fab, Input, Nav Item, Pagination, Radio Group, Slider, Switch, Table, Tabs, Textarea, Toggle Group",
+      "Avatar, Button, Button Group, Checkbox, Chip, Circular Progress, Disclosure, Fab, Input, Nav Item, Pagination, Radio Group, Slider, Switch, Table, Tabs, Textarea",
   },
   {
     prop: "orientation",
     values: ORIENTATIONS.join(", "),
     components:
-      "Floating Toolbar, Navigation Bar, Toggle Group. Floating Toolbar also takes auto.",
+      "Button Group, Floating Toolbar, Navigation Bar. Floating Toolbar also takes auto.",
   },
   {
     prop: "underline",

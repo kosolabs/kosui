@@ -9,7 +9,7 @@ export const docs: ComponentDocs = {
     {
       title: "An ink palette",
       description:
-        "`place` is where the toolbar sits, from 0 to 1 across and down the room the window leaves it, so `{ x: 0.5, y: 1 }` is the bottom center. It changes when a drag ends or an arrow key moves the toolbar, not on every move, so bind it with a getter and setter to save it, here in `localStorage`. To show or hide the toolbar, render it or don't. This palette leaves out the snaps along the top, so it never covers the site's header. With `orientation=\"auto\"`, it's vertical anywhere on the left or right side. The `children` snippet receives the orientation, so the Toggle Group inside can turn with it.",
+        "`place` is where the toolbar sits, from 0 to 1 across and down the room the window leaves it, so `{ x: 0.5, y: 1 }` is the bottom center. It changes when a drag ends or an arrow key moves the toolbar, not on every move, so bind it with a getter and setter to save it, here in `localStorage`. To show or hide the toolbar, render it or don't. This palette leaves out the snaps along the top, so it never covers the site's header. With `orientation=\"auto\"`, it's vertical anywhere on the left or right side. The `children` snippet receives the orientation, so the Button Group inside can turn with it.",
       source: inkPaletteSource,
       component: InkPaletteExample,
     },
@@ -29,7 +29,7 @@ export const docs: ComponentDocs = {
           name: "children",
           type: "Snippet<[orientation]>",
           description:
-            'The toolbar\'s controls, after the grip. It receives the toolbar\'s orientation, `"horizontal"` or `"vertical"`, to pass to controls like Toggle Group.',
+            'The toolbar\'s controls, after the grip. It receives the toolbar\'s orientation, `"horizontal"` or `"vertical"`, to pass to controls like Button Group.',
         },
         {
           name: "place",

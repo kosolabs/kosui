@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Button, ToggleButton, ToggleGroup } from "#lib/index.js";
+  import { Button, ToggleButton, ButtonGroup } from "#lib/index.js";
 
   const id = $props.id();
   let submitted: string | undefined = $state();
@@ -13,10 +13,10 @@
   }}
 >
   <span id="{id}-billing" class="text-sm font-medium">Billing</span>
-  <ToggleGroup name="billing" value="monthly" aria-labelledby="{id}-billing">
+  <ButtonGroup name="billing" value="monthly" aria-labelledby="{id}-billing">
     <ToggleButton value="monthly">Monthly</ToggleButton>
     <ToggleButton value="yearly">Yearly</ToggleButton>
-  </ToggleGroup>
+  </ButtonGroup>
   <Button type="submit" variant="filled">Continue</Button>
   <p class="text-sm" aria-live="polite">
     {submitted ? `Submitted billing=${submitted}` : "Not submitted yet"}

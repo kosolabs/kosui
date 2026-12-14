@@ -8,7 +8,7 @@ import scrollingSource from "./examples/scrolling.svelte?raw";
 
 export const docs: ComponentDocs = {
   intro:
-    "Tabs switch between sections of related content on the same page, showing one at a time. To change how the same content is shown, like a calendar's day or week view, use a [Toggle Group](/toggles); to go to another page, use links.",
+    "Tabs switch between sections of related content on the same page, showing one at a time. To change how the same content is shown, like a calendar's day or week view, use a [Button Group](/button-group); to go to another page, use links.",
   examples: [
     {
       title: "With icons",

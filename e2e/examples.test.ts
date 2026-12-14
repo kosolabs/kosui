@@ -60,8 +60,8 @@ test.describe("Example Layout Tests", () => {
     });
   });
 
-  test("Toggle Group's examples center their groups", async ({ page }) => {
-    await page.goto("/toggles");
+  test("Button Group's examples center their groups", async ({ page }) => {
+    await page.goto("/button-group");
     for (const name of ["Theme", "Text alignment"]) {
       await expectCentered(page.getByRole("radiogroup", { name }));
     }
