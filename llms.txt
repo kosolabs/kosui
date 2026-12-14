@@ -64,6 +64,7 @@ The full documentation in one file is at https://kosui.kosolabs.com/llms-full.tx
 - [Modal](https://kosui.kosolabs.com/modal.md): A task in front of the page that blocks the rest.
 - [Dialog](https://kosui.kosolabs.com/dialogs.md): Alerts, confirmations and prompts.
 - [Drawer](https://kosui.kosolabs.com/drawer.md): Navigation or a panel that slides in from the edge.
+- [Sheet](https://kosui.kosolabs.com/sheet.md): Supporting content beside or below the page.
 - [Command Palette](https://kosui.kosolabs.com/command.md): Search every action and run one from the keyboard.
 
 ## Navigation
