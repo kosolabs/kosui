@@ -6,7 +6,9 @@ Record the conventions you learn while working on Kosui in this file. Write each
 
 ## Testing Before a PR
 
-Run the whole e2e suite, `pnpm test:e2e`, before pushing, not only the tests for the files you changed. The docs layout and global keyboard handling reach every page, so a change in one place can break tests for another component.
+While a change is still being tried out, in the docs site or in an app linked to Kosui like Allaparte, hand each version over as soon as it's written, after `pnpm prepack`, since a linked app reads the packaged `dist`. Run only the tests the change is likely to affect, like the e2e tests for the component you changed.
+
+Once Shad is happy with it, and before pushing, run the lint, the build and the whole e2e suite, `pnpm test:e2e`, not only the tests for the files you changed. The docs layout and global keyboard handling reach every page, so a change in one place can break tests for another component.
 
 ## E2E Tests
 
