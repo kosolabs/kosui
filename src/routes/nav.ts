@@ -10,6 +10,7 @@ import {
   Command,
   Ellipsis,
   PanelLeft,
+  PanelRight,
   Navigation,
   Palette,
   PanelBottom,
@@ -228,6 +229,12 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/drawer"),
         description: "Navigation or a panel that slides in from the edge.",
         icon: PanelLeft,
+      },
+      {
+        name: "Sheet",
+        href: resolve("/sheet"),
+        description: "Supporting content beside or below the page.",
+        icon: PanelRight,
       },
       {
         name: "Command Palette",
