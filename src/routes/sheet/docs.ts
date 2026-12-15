@@ -7,7 +7,7 @@ export const docs: ComponentDocs = {
   accessibility: [
     "A sheet has the `dialog` role. Name it with `aria-label` or `aria-labelledby`.",
     "A standard sheet leaves focus where it was when it opens, and doesn't trap it. It follows the button that opened it in the Tab order, so Tab moves from that button into the sheet and on past it. Escape closes it while focus is inside, and so should a close button of its own.",
-    "A modal sheet is a [Modal](/modal): the rest of the page is inert, and Escape, a click on the backdrop and Android's back gesture close it.",
+    "A modal sheet is a [Modal](/modal): the rest of the page is inert, and Escape, a click on the backdrop and Android's back gesture close it. It takes focus itself when it opens, so a tap doesn't put a focus ring on its first control, and Tab moves to that control.",
     'When a sheet closes with focus inside it, focus returns to the button that opened it. Give that button `aria-haspopup="dialog"` and `aria-expanded`.',
     "`start` is the left edge in left-to-right languages and the right edge in right-to-left ones.",
     "Sheets don't slide when reduced motion is requested.",

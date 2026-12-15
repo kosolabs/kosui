@@ -60,7 +60,7 @@
 
   let classes = $derived(
     cn(
-      "overflow-y-auto border-transparent bg-m3-surface-container-low p-6 text-m3-on-surface shadow-elevation-1",
+      "overflow-y-auto border-transparent outline-none bg-m3-surface-container-low p-6 text-m3-on-surface shadow-elevation-1",
       baseClasses({ shape: shape ?? (edge === "bottom" ? "xl" : "lg") }),
       EDGE_CLASSES[edge],
       modal && edge === "bottom" && "max-h-[calc(100%-4.5rem)]",
@@ -92,7 +92,11 @@
   }
 
   $effect(() => {
-    if (modal || !el) return;
+    if (!el) return;
+    if (modal) {
+      el.focus();
+      return;
+    }
     const sheet = el;
     const opener = focusedElement();
     if (!sheet.matches(":popover-open")) sheet.showPopover({ source: opener });
@@ -109,6 +113,7 @@
 {#if modal}
   <Modal
     bind:el={() => el as HTMLDialogElement, (dialog) => (el = dialog)}
+    tabindex={-1}
     bind:open
     {onCancel}
     transition={slide}
