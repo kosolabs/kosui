@@ -2,7 +2,7 @@
 
 > Pick one option from a short list.
 
-Radio groups pick one option from a list, usually in a form, where options can have longer labels and explanations. For a few short options that take effect right away, like a view or a mode, use a [Toggle Group](https://kosui.kosolabs.com/toggles.md).
+Radio groups pick one option from a list, usually in a form, where options can have longer labels and explanations. For a few short options that take effect right away, like a view or a mode, use a [Button Group](https://kosui.kosolabs.com/button-group.md).
 
 ## Examples
 

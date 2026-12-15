@@ -86,9 +86,9 @@ A size is the height of a row. Controls like Button and Fab fill the row, and sm
 
 | Prop | Values | Components |
 | --- | --- | --- |
-| `variant` | elevated, filled, tonal, outlined, plain, text | Alert, Avatar, Badge, Button, Chip, Fab, Skeleton, Surface. Input and Textarea take outlined, filled and plain. |
-| `color` | primary, secondary, tertiary, error, plain, inherit | Alert, Avatar, Badge, Breadcrumbs, Button, Checkbox, Chip, Circular Progress, Fab, Input, Link, Menu Item, Pagination, Radio Group, Skeleton, Slider, Surface, Switch, Tabs, Textarea, Toggle Group |
-| `shape` | none, xs, sm, md, lg, xl, full | Alert, Avatar, Button, Checkbox, Chip, Dialog, Drawer, Fab, Floating Toolbar, Input, Menu, Modal, Nav Item, Pagination, Skeleton, Slider, Surface, Switch, Textarea, Toggle Group |
-| `size` | xs, sm, md, lg, xl | Avatar, Button, Checkbox, Chip, Circular Progress, Disclosure, Fab, Input, Nav Item, Pagination, Radio Group, Slider, Switch, Table, Tabs, Textarea, Toggle Group |
-| `orientation` | horizontal, vertical | Floating Toolbar, Navigation Bar, Toggle Group. Floating Toolbar also takes auto. |
+| `variant` | elevated, filled, tonal, outlined, plain, text | Alert, Avatar, Badge, Button, Chip, Fab, Skeleton, Surface. Button Group takes elevated, filled, tonal and outlined. Input and Textarea take outlined, filled and plain. |
+| `color` | primary, secondary, tertiary, error, plain, inherit | Alert, Avatar, Badge, Breadcrumbs, Button, Button Group, Checkbox, Chip, Circular Progress, Fab, Input, Link, Menu Item, Pagination, Radio Group, Skeleton, Slider, Surface, Switch, Tabs, Textarea |
+| `shape` | none, xs, sm, md, lg, xl, full | Alert, Avatar, Button, Button Group, Checkbox, Chip, Dialog, Drawer, Fab, Floating Toolbar, Input, Menu, Modal, Nav Item, Pagination, Skeleton, Slider, Surface, Switch, Textarea |
+| `size` | xs, sm, md, lg, xl | Avatar, Button, Button Group, Checkbox, Chip, Circular Progress, Disclosure, Fab, Input, Nav Item, Pagination, Radio Group, Slider, Switch, Table, Tabs, Textarea |
+| `orientation` | horizontal, vertical | Button Group, Floating Toolbar, Navigation Bar. Floating Toolbar also takes auto. |
 | `underline` | always, hover, none | Link |

@@ -8,7 +8,7 @@ A floating toolbar holds an app's tools above its content, like the pens in a dr
 
 ### An ink palette
 
-`place` is where the toolbar sits, from 0 to 1 across and down the room the window leaves it, so `{ x: 0.5, y: 1 }` is the bottom center. It changes when a drag ends or an arrow key moves the toolbar, not on every move, so bind it with a getter and setter to save it, here in `localStorage`. To show or hide the toolbar, render it or don't. This palette leaves out the snaps along the top, so it never covers the site's header. With `orientation="auto"`, it's vertical anywhere on the left or right side. The `children` snippet receives the orientation, so the Toggle Group inside can turn with it.
+`place` is where the toolbar sits, from 0 to 1 across and down the room the window leaves it, so `{ x: 0.5, y: 1 }` is the bottom center. It changes when a drag ends or an arrow key moves the toolbar, not on every move, so bind it with a getter and setter to save it, here in `localStorage`. To show or hide the toolbar, render it or don't. This palette leaves out the snaps along the top, so it never covers the site's header. With `orientation="auto"`, it's vertical anywhere on the left or right side. The `children` snippet receives the orientation, so the Button Group inside can turn with it.
 
 ```svelte
 <script lang="ts">
@@ -18,7 +18,7 @@ A floating toolbar holds an app's tools above its content, like the pens in a dr
     FloatingToolbar,
     Switch,
     ToggleButton,
-    ToggleGroup,
+    ButtonGroup,
   } from "kosui";
   import { Eraser, Highlighter, Pen, Undo2 } from "@lucide/svelte";
 
@@ -55,7 +55,7 @@ A floating toolbar holds an app's tools above its content, like the pens in a dr
     bind:place={() => place, keep}
   >
     {#snippet children(orientation)}
-      <ToggleGroup bind:value={tool} {orientation} aria-label="Tool">
+      <ButtonGroup bind:value={tool} {orientation} aria-label="Tool">
         <ToggleButton value="pen" aria-label="Pen">
           <Pen size={18} />
         </ToggleButton>
@@ -65,7 +65,7 @@ A floating toolbar holds an app's tools above its content, like the pens in a dr
         <ToggleButton value="eraser" aria-label="Eraser">
           <Eraser size={18} />
         </ToggleButton>
-      </ToggleGroup>
+      </ButtonGroup>
       <Button variant="plain" icon={Undo2} tooltip="Undo" />
     {/snippet}
   </FloatingToolbar>
@@ -85,7 +85,7 @@ A floating toolbar holds an app's tools above its content, like the pens in a dr
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `children` | `Snippet<[orientation]>` |  | The toolbar's controls, after the grip. It receives the toolbar's orientation, `"horizontal"` or `"vertical"`, to pass to controls like Toggle Group. |
+| `children` | `Snippet<[orientation]>` |  | The toolbar's controls, after the grip. It receives the toolbar's orientation, `"horizontal"` or `"vertical"`, to pass to controls like Button Group. |
 | `place` | `{ x: number; y: number }` | `{ x: 0.5, y: 1 }` | Bindable. Where the toolbar sits, from 0 to 1 across and down the room the window leaves it. Dragging and the arrow keys set it. |
 | `snaps` | `{ x: number; y: number }[]` | `FLOATING_TOOLBAR_SNAPS` | The places the toolbar snaps to when it's dropped, as `place` values. The default, exported as `FLOATING_TOOLBAR_SNAPS`, is the four corners and the middle of each edge; filter it to keep the toolbar off something. Pass `[]` to turn snapping off, so the toolbar stays where it's dropped. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"full"` | The toolbar's corner radius. The default is Material 3's floating toolbar shape. |
