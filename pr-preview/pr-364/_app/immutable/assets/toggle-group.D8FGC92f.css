@@ -1,1 +1,0 @@
-@layer components{span.svelte-z8qwmf>.check path{stroke-dasharray:24;stroke-dashoffset:-24px}input.svelte-z8qwmf:checked+span:where(.svelte-z8qwmf)>.check path{stroke-dashoffset:0}@media (prefers-reduced-motion:no-preference){input.svelte-z8qwmf:checked+span:where(.svelte-z8qwmf)>.check path{transition:stroke-dashoffset .15s cubic-bezier(.2,0,0,1) 50ms}}}

@@ -2,7 +2,7 @@
 
 > Switch between views of related content.
 
-Tabs switch between sections of related content on the same page, showing one at a time. To change how the same content is shown, like a calendar's day or week view, use a [Toggle Group](https://kosui.kosolabs.com/toggles.md); to go to another page, use links.
+Tabs switch between sections of related content on the same page, showing one at a time. To change how the same content is shown, like a calendar's day or week view, use a [Button Group](https://kosui.kosolabs.com/button-group.md); to go to another page, use links.
 
 ## Examples
 
