@@ -1,5 +1,17 @@
 # kosui
 
+## [0.14.0](https://github.com/kosolabs/kosui/compare/v0.13.1...v0.14.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* ToggleGroup is now ButtonGroup. Its children are still ToggleButton. The chosen button fills with the group's color and rounds fully instead of showing a checkmark. ButtonGroup takes a variant (elevated, filled, tonal or outlined; default filled), and color defaults per variant instead of to secondary.
+
+### Features
+
+* Add Sheet ([#362](https://github.com/kosolabs/kosui/issues/362)) ([6b587a0](https://github.com/kosolabs/kosui/commit/6b587a000d07a698264b0c7a9e50b8a10ba76569))
+* Button Group replaces Toggle Group ([#365](https://github.com/kosolabs/kosui/issues/365)) ([0ba339b](https://github.com/kosolabs/kosui/commit/0ba339be7972d8686492954733825fd9c3f15523))
+
 ## [0.13.1](https://github.com/kosolabs/kosui/compare/v0.13.0...v0.13.1) (2026-12-13)
 
 
