@@ -2,11 +2,26 @@
   import { cn, type ClassName, type ElementRef } from "#lib/utils.js";
   import { GripVertical } from "@lucide/svelte";
   import { tick, type Snippet } from "svelte";
-  import type { HTMLLiAttributes } from "svelte/elements";
+  import type {
+    HTMLAnchorAttributes,
+    HTMLLiAttributes,
+    MouseEventHandler,
+  } from "svelte/elements";
   import { getReorder, hasReorder, type Reorder } from "./reorder.svelte.js";
 
+  type LinkAttributes = Pick<
+    HTMLAnchorAttributes,
+    | "href"
+    | "target"
+    | "rel"
+    | "download"
+    | "hreflang"
+    | "ping"
+    | "referrerpolicy"
+  >;
+
   export type ListItemProps = {
-    href?: string;
+    onclick?: MouseEventHandler<HTMLButtonElement>;
     supporting?: string | Snippet;
     leading?: Snippet;
     trailing?: Snippet;
@@ -14,7 +29,8 @@
     children: Snippet;
   } & ElementRef &
     ClassName &
-    Omit<HTMLLiAttributes, "class">;
+    LinkAttributes &
+    Omit<HTMLLiAttributes, "class" | "onclick">;
 
   const STEPS: Record<string, number> = { ArrowUp: -1, ArrowDown: 1 };
 </script>
@@ -22,6 +38,13 @@
 <script lang="ts">
   let {
     href,
+    target,
+    rel,
+    download,
+    hreflang,
+    ping,
+    referrerpolicy,
+    onclick,
     supporting,
     leading,
     trailing,
@@ -78,7 +101,7 @@
 <li
   bind:this={el}
   class={cn(
-    "flex items-center has-[>a:hover]:bg-m3-on-surface/8",
+    "flex items-center has-[>a:hover,>button:not([draggable]):hover]:bg-m3-on-surface/8",
     supporting ? "min-h-18" : "min-h-14",
     reorder?.dragging &&
       "transition-[translate] duration-200 ease-out motion-reduce:transition-none",
@@ -93,10 +116,12 @@
   {/if}
   <!-- eslint-disable svelte/no-navigation-without-resolve -->
   <svelte:element
-    this={href ? "a" : "div"}
-    {href}
+    this={href ? "a" : onclick ? "button" : "div"}
+    {...href
+      ? { href, target, rel, download, hreflang, ping, referrerpolicy }
+      : onclick && { type: "button", onclick }}
     class={cn(
-      "flex min-w-0 grow items-center gap-3 self-stretch px-4 py-2.5 focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-m3-secondary",
+      "flex min-w-0 grow items-center gap-3 self-stretch px-4 py-2.5 text-start focus-visible:outline-3 focus-visible:-outline-offset-3 focus-visible:outline-m3-secondary",
       reorder?.handle === "leading" && (side ? "ps-2" : "ps-14"),
     )}
   >

@@ -1,8 +1,10 @@
 import type { ComponentDocs } from "#ui";
+import ActionsExample from "./examples/actions.svelte";
 import ColumnsExample from "./examples/columns.svelte";
 import LinksWithActionsExample from "./examples/links-with-actions.svelte";
 import PeopleExample from "./examples/people.svelte";
 import SettingsExample from "./examples/settings.svelte";
+import actionsSource from "./examples/actions.svelte?raw";
 import columnsSource from "./examples/columns.svelte?raw";
 import linksWithActionsSource from "./examples/links-with-actions.svelte?raw";
 import peopleSource from "./examples/people.svelte?raw";
@@ -10,7 +12,7 @@ import settingsSource from "./examples/settings.svelte?raw";
 
 export const docs: ComponentDocs = {
   intro:
-    "A list shows rows of related items, like files, people or settings. It's Material 3's list: each `ListItem` has a headline, optional supporting text under it, and content before and after, like an icon, an [Avatar](/avatar), a button or a [Switch](/switch). A row with an `href` is a link, and a `reorderable` row can be dragged into a new place.",
+    "A list shows rows of related items, like files, people or settings. It's Material 3's list: each `ListItem` has a headline, optional supporting text under it, and content before and after, like an icon, an [Avatar](/avatar), a button or a [Switch](/switch). A row with an `href` is a link, a row with an `onclick` is a button, and a `reorderable` row can be dragged into a new place.",
   examples: [
     {
       title: "Links with actions",
@@ -18,6 +20,13 @@ export const docs: ComponentDocs = {
         'With `href`, the headline, supporting text and leading content are one link. Trailing content stays outside the link, so it can hold buttons; name each after its row, like "Delete Clair de lune". Draw lines between rows with `divide-y` on the list.',
       source: linksWithActionsSource,
       component: LinksWithActionsExample,
+    },
+    {
+      title: "Actions",
+      description:
+        "With `onclick`, a row is a button, so actions sit beside links and look the same. Link attributes like `target` go to a row's link.",
+      source: actionsSource,
+      component: ActionsExample,
     },
     {
       title: "People",
@@ -43,7 +52,7 @@ export const docs: ComponentDocs = {
   ],
   accessibility: [
     'List renders a native `<ul>` with `role="list"`, which Safari otherwise drops from a list without bullets. Screen readers announce how many items it has. Name it with `aria-label` when there\'s more than one list on the page.',
-    "Each `ListItem` is an `<li>`. With `href`, its headline, supporting text and leading content are one `<a>`, so the link's name is the headline and supporting text.",
+    "Each `ListItem` is an `<li>`. With `href`, its headline, supporting text and leading content are one `<a>`, and with `onclick` one `<button>`, so the row's name is its headline and supporting text.",
     "Trailing content isn't part of the link, so buttons and switches there are reached with Tab after it, and never nested inside it.",
     "Icons in leading content are decorative; the headline names the row.",
     'A `reorderable` row\'s handle is a button named "Move" and the row\'s headline, like "Move Size". It comes first or last in the row\'s tab order, depending on the list\'s `handle`. The up and down arrows move the row one place, and the list announces where it went, like "Size moved to position 1 of 5".',
@@ -113,7 +122,13 @@ export const docs: ComponentDocs = {
           name: "href",
           type: "string",
           description:
-            "Makes the headline, supporting text and leading content a link.",
+            "Makes the headline, supporting text and leading content a link. The other attributes only a link has, like `target`, `rel` and `download`, go to it too.",
+        },
+        {
+          name: "onclick",
+          type: "MouseEventHandler<HTMLButtonElement>",
+          description:
+            "Without `href`, makes the headline, supporting text and leading content a button that calls it.",
         },
         {
           name: "reorderable",
