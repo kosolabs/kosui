@@ -1,5 +1,13 @@
 # kosui
 
+## [0.14.1](https://github.com/kosolabs/kosui/compare/v0.14.0...v0.14.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* A disabled button has a container only if it has one enabled ([#366](https://github.com/kosolabs/kosui/issues/366)) ([e984ddd](https://github.com/kosolabs/kosui/commit/e984dddc9a4f7c6afbe76481799eb6caf4bfdf46))
+* A dragged List row has an opaque drag image ([#368](https://github.com/kosolabs/kosui/issues/368)) ([b2cb462](https://github.com/kosolabs/kosui/commit/b2cb462844bbcf6f53afbfc595b77a99d349d50f))
+
 ## [0.14.0](https://github.com/kosolabs/kosui/compare/v0.13.1...v0.14.0) (2026-12-15)
 
 
