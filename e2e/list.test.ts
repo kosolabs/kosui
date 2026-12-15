@@ -24,6 +24,22 @@ test.describe("List Component Tests", () => {
     await expect(files.getByText("Budget")).toBeVisible();
   });
 
+  test("a row with onclick is a button, and link attributes go to the link", async ({
+    page,
+  }) => {
+    const piece = page.getByRole("list", { name: "Piece actions" });
+    await piece.getByRole("button", { name: "Share" }).click();
+    await expect(page.getByText("Shared", { exact: true })).toBeVisible();
+    await expect(
+      piece.getByRole("link", { name: "Open the docs in a new tab" }),
+    ).toHaveAttribute("target", "_blank");
+    const width = async (name: string) =>
+      (await piece
+        .getByRole(name === "Settings" ? "link" : "button", { name })
+        .boundingBox())!.width;
+    expect(await width("Sign out")).toBe(await width("Settings"));
+  });
+
   test("trailing buttons sit outside the link and come after it in tab order", async ({
     page,
   }) => {
