@@ -58,8 +58,10 @@ export type BaseClassOptions = Variants &
     focus?: boolean;
   };
 
-const DISABLED =
-  "disabled:text-m3-on-surface/38 disabled:bg-m3-on-surface/10 disabled:cursor-not-allowed";
+const DISABLED = "disabled:text-m3-on-surface/38 disabled:cursor-not-allowed";
+
+// Disabled, a variant keeps a container only if it has one when enabled.
+const CONTAINED: Variant[] = ["elevated", "filled", "tonal"];
 
 const hoverBaseClasses = () => cn(DISABLED, "m3-hover-layer");
 
@@ -132,4 +134,8 @@ export const baseClasses = ({
 
     hover && hoverBaseClasses(),
     focus && focusBaseClasses(),
+    (hover || focus) &&
+      variant &&
+      CONTAINED.includes(variant) &&
+      "disabled:bg-m3-on-surface/10",
   );
