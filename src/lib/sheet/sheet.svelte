@@ -25,10 +25,14 @@
 
   const compact = new MediaQuery("width < 600px");
 
+  // Transparent borders keep the content clear of the screen's safe areas,
+  // leaving the padding to the sheet's class.
   const EDGE_CLASSES: Record<SheetSide, string> = {
-    start: "my-0 ms-0 me-auto h-full max-h-none w-80 rounded-s-none",
-    end: "my-0 ms-auto me-0 h-full max-h-none w-80 rounded-e-none",
-    bottom: "mx-auto mt-auto mb-0 max-h-1/2 w-full max-w-160 rounded-b-none",
+    start:
+      "my-0 ms-0 me-auto h-full max-h-none w-80 rounded-s-none border-t-[length:env(safe-area-inset-top)] border-b-[length:env(safe-area-inset-bottom)] border-l-[length:env(safe-area-inset-left)] rtl:border-l-0 rtl:border-r-[length:env(safe-area-inset-right)]",
+    end: "my-0 ms-auto me-0 h-full max-h-none w-80 rounded-e-none border-t-[length:env(safe-area-inset-top)] border-b-[length:env(safe-area-inset-bottom)] border-r-[length:env(safe-area-inset-right)] rtl:border-r-0 rtl:border-l-[length:env(safe-area-inset-left)]",
+    bottom:
+      "mx-auto mt-auto mb-0 max-h-1/2 w-full max-w-160 rounded-b-none border-r-[length:env(safe-area-inset-right)] border-b-[length:env(safe-area-inset-bottom)] border-l-[length:env(safe-area-inset-left)]",
   };
 
   function focusedElement() {
@@ -56,7 +60,7 @@
 
   let classes = $derived(
     cn(
-      "overflow-y-auto bg-m3-surface-container-low p-6 text-m3-on-surface shadow-elevation-1",
+      "overflow-y-auto border-transparent bg-m3-surface-container-low p-6 text-m3-on-surface shadow-elevation-1",
       baseClasses({ shape: shape ?? (edge === "bottom" ? "xl" : "lg") }),
       EDGE_CLASSES[edge],
       modal && edge === "bottom" && "max-h-[calc(100%-4.5rem)]",

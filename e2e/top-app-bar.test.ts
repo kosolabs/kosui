@@ -1,4 +1,4 @@
-import { expect, test, type Locator } from "./fixtures.js";
+import { emulateSafeAreas, expect, test, type Locator } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -88,5 +88,23 @@ test.describe("Top App Bar Component Tests", () => {
     await page.getByRole("button", { name: "More actions" }).click();
     await page.getByRole("menuitem", { name: "Share" }).click();
     await expect(page.getByText("Shared", { exact: true })).toBeVisible();
+  });
+  test("keeps its content below the status bar", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== "chromium", "Only Chromium emulates safe areas");
+    await emulateSafeAreas(page, { top: 59, right: 0, bottom: 34, left: 0 });
+    const bar = page.locator("header", { hasText: "Projects" });
+    const title = bar.getByText("Projects", { exact: true });
+    await expect
+      .poll(async () => {
+        const [outer, inner] = [
+          await bar.boundingBox(),
+          await title.boundingBox(),
+        ];
+        return inner!.y - outer!.y >= 59;
+      })
+      .toBe(true);
   });
 });
