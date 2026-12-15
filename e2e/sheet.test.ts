@@ -136,6 +136,20 @@ test.describe("Sheet Component Tests", () => {
     await expect(sheet(page)).toBeHidden();
   });
 
+  test("a modal sheet takes focus itself, and Tab starts at its first control", async ({
+    page,
+    browserName,
+  }) => {
+    await page.getByRole("switch", { name: "Modal" }).click();
+    await opener(page).focus();
+    await page.keyboard.press("Enter");
+    await expect(sheet(page)).toBeFocused();
+    await page.keyboard.press(browserName === "webkit" ? "Alt+Tab" : "Tab");
+    await expect(
+      sheet(page).getByRole("button", { name: "Close" }),
+    ).toBeFocused();
+  });
+
   test("start is the right edge in right-to-left pages", async ({ page }) => {
     await choose(page, "Side", "start");
     await page.evaluate(() => (document.documentElement.dir = "rtl"));
