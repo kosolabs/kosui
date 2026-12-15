@@ -60,6 +60,9 @@ export class Reorder {
     const rect = row.getBoundingClientRect();
     transfer.setData("text/plain", name);
     transfer.effectAllowed = "move";
+    // iOS draws a transparent drag image as black, so the row borrows the
+    // background it sits on until the browser has captured it.
+    row.style.backgroundColor = backdrop(row);
     transfer.setDragImage(
       row,
       event.clientX - rect.left,
@@ -75,7 +78,10 @@ export class Reorder {
     this.#drag = { rows, spans, from, to: from, name };
     // The browser draws the drag image after this event, so restyling the
     // row now would show up in the image.
-    this.#lifting = setTimeout(() => (this.#lifted = true));
+    this.#lifting = setTimeout(() => {
+      row.style.backgroundColor = "";
+      this.#lifted = true;
+    });
   }
 
   over(event: DragEvent & { currentTarget: HTMLElement }) {
@@ -118,6 +124,19 @@ export class Reorder {
       text: `${name} moved to position ${to + 1} of ${count}`,
     };
   }
+}
+
+function backdrop(element: HTMLElement): string {
+  for (let el: Element | null = element; el; el = el.parentElement) {
+    const color = getComputedStyle(el).backgroundColor;
+    if (!isTranslucent(color)) return color;
+  }
+  return "Canvas";
+}
+
+function isTranslucent(color: string): boolean {
+  // Browsers serialize an opaque color without an alpha channel.
+  return color.startsWith("rgba(") || color.includes("/");
 }
 
 function siblings(row: HTMLElement): HTMLElement[] {
