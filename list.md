@@ -2,7 +2,7 @@
 
 > Rows of related items, like files or people.
 
-A list shows rows of related items, like files, people or settings. It's Material 3's list: each `ListItem` has a headline, optional supporting text under it, and content before and after, like an icon, an [Avatar](https://kosui.kosolabs.com/avatar.md), a button or a [Switch](https://kosui.kosolabs.com/switch.md). A row with an `href` is a link, and a `reorderable` row can be dragged into a new place.
+A list shows rows of related items, like files, people or settings. It's Material 3's list: each `ListItem` has a headline, optional supporting text under it, and content before and after, like an icon, an [Avatar](https://kosui.kosolabs.com/avatar.md), a button or a [Switch](https://kosui.kosolabs.com/switch.md). A row with an `href` is a link, a row with an `onclick` is a button, and a `reorderable` row can be dragged into a new place.
 
 ## Examples
 
@@ -51,6 +51,41 @@ With `href`, the headline, supporting text and leading content are one link. Tra
     <li class="p-4 text-sm text-m3-on-surface-variant">No pieces left.</li>
   {/each}
 </List>
+```
+
+### Actions
+
+With `onclick`, a row is a button, so actions sit beside links and look the same. Link attributes like `target` go to a row's link.
+
+```svelte
+<script lang="ts">
+  import { List, ListItem } from "kosui";
+  import { ExternalLink, LogOut, Settings, Share } from "@lucide/svelte";
+
+  let status = $state("Nothing done yet");
+</script>
+
+<div class="flex w-full max-w-md flex-col items-center gap-3">
+  <List aria-label="Piece actions" class="w-full rounded-md border">
+    <ListItem onclick={() => (status = "Shared")}>
+      {#snippet leading()}<Share />{/snippet}
+      Share
+    </ListItem>
+    <ListItem href="https://kosui.kosolabs.com" target="_blank">
+      {#snippet leading()}<ExternalLink />{/snippet}
+      Open the docs in a new tab
+    </ListItem>
+    <ListItem href="#settings">
+      {#snippet leading()}<Settings />{/snippet}
+      Settings
+    </ListItem>
+    <ListItem onclick={() => (status = "Signed out")}>
+      {#snippet leading()}<LogOut />{/snippet}
+      Sign out
+    </ListItem>
+  </List>
+  <p class="text-sm" aria-live="polite">{status}</p>
+</div>
 ```
 
 ### People
@@ -207,7 +242,7 @@ A `reorderable` row has a handle at its end, or at its start with `handle="leadi
 ## Accessibility
 
 - List renders a native `<ul>` with `role="list"`, which Safari otherwise drops from a list without bullets. Screen readers announce how many items it has. Name it with `aria-label` when there's more than one list on the page.
-- Each `ListItem` is an `<li>`. With `href`, its headline, supporting text and leading content are one `<a>`, so the link's name is the headline and supporting text.
+- Each `ListItem` is an `<li>`. With `href`, its headline, supporting text and leading content are one `<a>`, and with `onclick` one `<button>`, so the row's name is its headline and supporting text.
 - Trailing content isn't part of the link, so buttons and switches there are reached with Tab after it, and never nested inside it.
 - Icons in leading content are decorative; the headline names the row.
 - A `reorderable` row's handle is a button named "Move" and the row's headline, like "Move Size". It comes first or last in the row's tab order, depending on the list's `handle`. The up and down arrows move the row one place, and the list announces where it went, like "Size moved to position 1 of 5".
@@ -235,7 +270,8 @@ Every other attribute, event handler and attachment passes through to the `<ul>`
 | `supporting` | `string \| Snippet` |  | Text under the headline, like a date or an email. |
 | `leading` | `Snippet` |  | Content before the text, like an icon or an avatar. |
 | `trailing` | `Snippet` |  | Content after the text, like a count, a button or a switch. It isn't part of the link. |
-| `href` | `string` |  | Makes the headline, supporting text and leading content a link. |
+| `href` | `string` |  | Makes the headline, supporting text and leading content a link. The other attributes only a link has, like `target`, `rel` and `download`, go to it too. |
+| `onclick` | `MouseEventHandler<HTMLButtonElement>` |  | Without `href`, makes the headline, supporting text and leading content a button that calls it. |
 | `reorderable` | `boolean` | `false` | Adds a handle at the end of the row the list's `handle` picks, which moves the row by dragging or with the up and down arrows. The list's `onReorder` does the move. |
 | `el` | `HTMLElement` |  | Bindable. The `<li>`. |
 | `class` | `ClassValue` |  | Classes for the `<li>`. Your classes override the item's. |

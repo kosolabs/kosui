@@ -558,7 +558,7 @@ Fab takes every other Button prop, like `href`, `icon` and `tooltip`, with the s
 
 > Tools that float above the page and can be dragged aside.
 
-A floating toolbar holds an app's tools above its content, like the pens in a drawing app. It's Material 3's floating toolbar, and like the tool palette on an iPad, people can drag it by its grip. When they let go, it snaps to the nearest corner or the middle of an edge, so it doesn't settle over their work. The app can choose other places to snap to, or turn snapping off. It stays 16 pixels inside the window, and keeps its corner when the window changes shape, like when a tablet turns.
+A floating toolbar holds an app's tools above its content, like the pens in a drawing app. It's Material 3's floating toolbar, and like the tool palette on an iPad, people can drag it by its grip. When they let go, it snaps to the nearest corner or the middle of an edge, so it doesn't settle over their work. The app can choose other places to snap to, or turn snapping off. It stays 16 pixels inside the window, and keeps its corner when the window changes shape, like when a tablet turns. When a page sets `viewport-fit=cover`, it stays clear of the notch and the home indicator.
 
 ### Examples
 
@@ -3089,7 +3089,7 @@ Every other attribute, event handler and attachment passes through to the `<dial
 
 > Supporting content beside or below the page.
 
-Sheets hold supporting content, like view settings or details, along the edge of the screen. A standard sheet sits above the page without blocking it, so changes show behind it as they're made. A modal sheet dims the page and keeps focus until it closes. Side sheets become bottom sheets on screens narrower than 600px.
+Sheets hold supporting content, like view settings or details, along the edge of the screen. A standard sheet sits above the page without blocking it, so changes show behind it as they're made. A modal sheet dims the page and keeps focus until it closes. Side sheets become bottom sheets on screens narrower than 600px. When a page sets `viewport-fit=cover`, a sheet reaches the screen's edges and keeps its content clear of the status bar and the home indicator.
 
 ### Examples
 
@@ -3097,7 +3097,7 @@ Sheets hold supporting content, like view settings or details, along the edge of
 
 - A sheet has the `dialog` role. Name it with `aria-label` or `aria-labelledby`.
 - A standard sheet leaves focus where it was when it opens, and doesn't trap it. It follows the button that opened it in the Tab order, so Tab moves from that button into the sheet and on past it. Escape closes it while focus is inside, and so should a close button of its own.
-- A modal sheet is a [Modal](https://kosui.kosolabs.com/modal.md): the rest of the page is inert, and Escape, a click on the backdrop and Android's back gesture close it.
+- A modal sheet is a [Modal](https://kosui.kosolabs.com/modal.md): the rest of the page is inert, and Escape, a click on the backdrop and Android's back gesture close it. It takes focus itself when it opens, so a tap doesn't put a focus ring on its first control, and Tab moves to that control.
 - When a sheet closes with focus inside it, focus returns to the button that opened it. Give that button `aria-haspopup="dialog"` and `aria-expanded`.
 - `start` is the left edge in left-to-right languages and the right edge in right-to-left ones.
 - Sheets don't slide when reduced motion is requested.
@@ -3574,7 +3574,7 @@ Other attributes pass through to the `<a>`.
 
 > A screen's title, navigation and actions, at the top.
 
-A top app bar heads a screen with its title, a navigation button before it, like back or a menu, and actions after it. It's Material 3's small top app bar: it sits on the page's surface and rises to a container color as content scrolls under it, so people can tell where the page starts. It sticks to the top of the element that scrolls, and needs no JavaScript to notice the scroll.
+A top app bar heads a screen with its title, a navigation button before it, like back or a menu, and actions after it. It's Material 3's small top app bar: it sits on the page's surface and rises to a container color as content scrolls under it, so people can tell where the page starts. It sticks to the top of the element that scrolls, and needs no JavaScript to notice the scroll. When a page sets `viewport-fit=cover`, the bar reaches under the status bar and keeps its content below it.
 
 ### Examples
 
@@ -4111,7 +4111,7 @@ Every other attribute, event handler and attachment passes through to the `<deta
 
 > Rows of related items, like files or people.
 
-A list shows rows of related items, like files, people or settings. It's Material 3's list: each `ListItem` has a headline, optional supporting text under it, and content before and after, like an icon, an [Avatar](https://kosui.kosolabs.com/avatar.md), a button or a [Switch](https://kosui.kosolabs.com/switch.md). A row with an `href` is a link, and a `reorderable` row can be dragged into a new place.
+A list shows rows of related items, like files, people or settings. It's Material 3's list: each `ListItem` has a headline, optional supporting text under it, and content before and after, like an icon, an [Avatar](https://kosui.kosolabs.com/avatar.md), a button or a [Switch](https://kosui.kosolabs.com/switch.md). A row with an `href` is a link, a row with an `onclick` is a button, and a `reorderable` row can be dragged into a new place.
 
 ### Examples
 
@@ -4160,6 +4160,41 @@ With `href`, the headline, supporting text and leading content are one link. Tra
     <li class="p-4 text-sm text-m3-on-surface-variant">No pieces left.</li>
   {/each}
 </List>
+```
+
+#### Actions
+
+With `onclick`, a row is a button, so actions sit beside links and look the same. Link attributes like `target` go to a row's link.
+
+```svelte
+<script lang="ts">
+  import { List, ListItem } from "kosui";
+  import { ExternalLink, LogOut, Settings, Share } from "@lucide/svelte";
+
+  let status = $state("Nothing done yet");
+</script>
+
+<div class="flex w-full max-w-md flex-col items-center gap-3">
+  <List aria-label="Piece actions" class="w-full rounded-md border">
+    <ListItem onclick={() => (status = "Shared")}>
+      {#snippet leading()}<Share />{/snippet}
+      Share
+    </ListItem>
+    <ListItem href="https://kosui.kosolabs.com" target="_blank">
+      {#snippet leading()}<ExternalLink />{/snippet}
+      Open the docs in a new tab
+    </ListItem>
+    <ListItem href="#settings">
+      {#snippet leading()}<Settings />{/snippet}
+      Settings
+    </ListItem>
+    <ListItem onclick={() => (status = "Signed out")}>
+      {#snippet leading()}<LogOut />{/snippet}
+      Sign out
+    </ListItem>
+  </List>
+  <p class="text-sm" aria-live="polite">{status}</p>
+</div>
 ```
 
 #### People
@@ -4316,7 +4351,7 @@ A `reorderable` row has a handle at its end, or at its start with `handle="leadi
 ### Accessibility
 
 - List renders a native `<ul>` with `role="list"`, which Safari otherwise drops from a list without bullets. Screen readers announce how many items it has. Name it with `aria-label` when there's more than one list on the page.
-- Each `ListItem` is an `<li>`. With `href`, its headline, supporting text and leading content are one `<a>`, so the link's name is the headline and supporting text.
+- Each `ListItem` is an `<li>`. With `href`, its headline, supporting text and leading content are one `<a>`, and with `onclick` one `<button>`, so the row's name is its headline and supporting text.
 - Trailing content isn't part of the link, so buttons and switches there are reached with Tab after it, and never nested inside it.
 - Icons in leading content are decorative; the headline names the row.
 - A `reorderable` row's handle is a button named "Move" and the row's headline, like "Move Size". It comes first or last in the row's tab order, depending on the list's `handle`. The up and down arrows move the row one place, and the list announces where it went, like "Size moved to position 1 of 5".
@@ -4344,7 +4379,8 @@ Every other attribute, event handler and attachment passes through to the `<ul>`
 | `supporting` | `string \| Snippet` |  | Text under the headline, like a date or an email. |
 | `leading` | `Snippet` |  | Content before the text, like an icon or an avatar. |
 | `trailing` | `Snippet` |  | Content after the text, like a count, a button or a switch. It isn't part of the link. |
-| `href` | `string` |  | Makes the headline, supporting text and leading content a link. |
+| `href` | `string` |  | Makes the headline, supporting text and leading content a link. The other attributes only a link has, like `target`, `rel` and `download`, go to it too. |
+| `onclick` | `MouseEventHandler<HTMLButtonElement>` |  | Without `href`, makes the headline, supporting text and leading content a button that calls it. |
 | `reorderable` | `boolean` | `false` | Adds a handle at the end of the row the list's `handle` picks, which moves the row by dragging or with the up and down arrows. The list's `onReorder` does the move. |
 | `el` | `HTMLElement` |  | Bindable. The `<li>`. |
 | `class` | `ClassValue` |  | Classes for the `<li>`. Your classes override the item's. |
