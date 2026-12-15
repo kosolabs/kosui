@@ -1,4 +1,10 @@
-import { choose, expect, test, type Page } from "./fixtures.js";
+import {
+  choose,
+  emulateSafeAreas,
+  expect,
+  test,
+  type Page,
+} from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -150,5 +156,27 @@ test.describe("Sheet Component Tests", () => {
     expect(await sheet(page).evaluate((el) => el.getAnimations().length)).toBe(
       0,
     );
+  });
+  test("reaches the screen's edge and keeps its content clear of the home indicator", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== "chromium", "Only Chromium emulates safe areas");
+    await page.setViewportSize({ width: 390, height: 800 });
+    await emulateSafeAreas(page, { top: 59, right: 0, bottom: 34, left: 0 });
+    await opener(page).click();
+    const bold = sheet(page).getByRole("switch", { name: "Bold" });
+    await expect
+      .poll(async () => {
+        const [outer, inner] = [
+          await sheet(page).boundingBox(),
+          await bold.boundingBox(),
+        ];
+        return [
+          Math.round(outer!.y + outer!.height),
+          inner!.y + inner!.height <= 800 - 34,
+        ];
+      })
+      .toEqual([800, true]);
   });
 });

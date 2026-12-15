@@ -2,7 +2,7 @@ import type { ComponentDocs } from "#ui";
 
 export const docs: ComponentDocs = {
   intro:
-    "Sheets hold supporting content, like view settings or details, along the edge of the screen. A standard sheet sits above the page without blocking it, so changes show behind it as they're made. A modal sheet dims the page and keeps focus until it closes. Side sheets become bottom sheets on screens narrower than 600px.",
+    "Sheets hold supporting content, like view settings or details, along the edge of the screen. A standard sheet sits above the page without blocking it, so changes show behind it as they're made. A modal sheet dims the page and keeps focus until it closes. Side sheets become bottom sheets on screens narrower than 600px. When a page sets `viewport-fit=cover`, a sheet reaches the screen's edges and keeps its content clear of the status bar and the home indicator.",
   examples: [],
   accessibility: [
     "A sheet has the `dialog` role. Name it with `aria-label` or `aria-labelledby`.",

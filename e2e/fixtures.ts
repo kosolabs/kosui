@@ -149,3 +149,16 @@ export async function choose(page: Page, setting: string, option: string) {
     await group.getByRole("radio", { name: option, exact: true }).click();
   }
 }
+
+/**
+ * Gives the page the safe areas of a phone with a notch, in Chromium. The
+ * shared page is spent, so the next test doesn't inherit them.
+ */
+export async function emulateSafeAreas(
+  page: Page,
+  insets: Record<"top" | "right" | "bottom" | "left", number>,
+) {
+  await page.emulateMedia({});
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets });
+}

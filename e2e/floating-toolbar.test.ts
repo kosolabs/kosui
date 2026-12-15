@@ -1,4 +1,11 @@
-import { choose, expect, test, type Locator, type Page } from "./fixtures.js";
+import {
+  emulateSafeAreas,
+  choose,
+  expect,
+  test,
+  type Locator,
+  type Page,
+} from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -181,5 +188,17 @@ test.describe("Floating Toolbar Component Tests", () => {
     await expect(page.getByText("Kept place: x 0, y 0.5")).toBeVisible();
     await show(page).check();
     await expectAt(toolbar(page, "Palette"), kept);
+  });
+  test("keeps clear of the notch and the home indicator", async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(browserName !== "chromium", "Only Chromium emulates safe areas");
+    await emulateSafeAreas(page, { top: 59, right: 0, bottom: 34, left: 0 });
+    const edit = toolbar(page);
+    await expectAt(edit, { bottom: 16 + 34 });
+    const { left, top } = await gaps(edit);
+    await dragBy(page, grip(edit), 100 - left, 100 - top);
+    await expectAt(edit, { left: 16, top: 16 + 59 });
   });
 });
