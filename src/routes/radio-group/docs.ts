@@ -6,7 +6,7 @@ import plansSource from "./examples/plans.svelte?raw";
 
 export const docs: ComponentDocs = {
   intro:
-    "Radio groups pick one option from a list, usually in a form, where options can have longer labels and explanations. For a few short options that take effect right away, like a view or a mode, use a [Toggle Group](/toggles).",
+    "Radio groups pick one option from a list, usually in a form, where options can have longer labels and explanations. For a few short options that take effect right away, like a view or a mode, use a [Button Group](/button-group).",
   examples: [
     {
       title: "Options with explanations",

@@ -2,9 +2,9 @@ import { choose, expect, test, type Locator, type Page } from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
-test.describe("Toggle Group Component Tests", () => {
+test.describe("Button Group Component Tests", () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto("/toggles");
+    await page.goto("/button-group");
   });
 
   const view = (page: Page) => page.getByRole("radiogroup", { name: "View" });
@@ -16,7 +16,7 @@ test.describe("Toggle Group Component Tests", () => {
       return `${style.backgroundColor} ${style.boxShadow}`;
     });
 
-  test("a toggle group is a named radio group", async ({ page }) => {
+  test("a button group is a named radio group", async ({ page }) => {
     await expect(option(page, "Week")).toBeChecked();
     await expect(option(page, "Day")).not.toBeChecked();
     await expect(
@@ -71,6 +71,7 @@ test.describe("Toggle Group Component Tests", () => {
   }) => {
     await choose(page, "Orientation", "vertical");
     await expect(view(page)).toHaveAttribute("aria-orientation", "vertical");
+    await page.emulateMedia({ reducedMotion: "reduce" });
     const layout = () =>
       view(page).evaluate((group) =>
         [...group.children].map((button) => {
@@ -79,17 +80,16 @@ test.describe("Toggle Group Component Tests", () => {
           return {
             x: Math.round(rect.x),
             width: Math.round(rect.width),
-            top: parseFloat(style.borderTopLeftRadius) > 0,
-            bottom: parseFloat(style.borderBottomLeftRadius) > 0,
+            corners: `${style.borderTopLeftRadius} ${style.borderBottomLeftRadius}`,
           };
         }),
       );
     await expect
       .poll(layout)
       .toEqual([
-        expect.objectContaining({ top: true, bottom: false }),
-        expect.objectContaining({ top: false, bottom: false }),
-        expect.objectContaining({ top: false, bottom: true }),
+        expect.objectContaining({ corners: "20px 8px" }),
+        expect.objectContaining({ corners: "20px 20px" }),
+        expect.objectContaining({ corners: "8px 20px" }),
       ]);
     const buttons = await layout();
     expect(new Set(buttons.map(({ x, width }) => `${x} ${width}`)).size).toBe(
@@ -101,7 +101,19 @@ test.describe("Toggle Group Component Tests", () => {
     await expect(option(page, "Month")).toBeChecked();
   });
 
-  test("the chosen button looks different in every color", async ({ page }) => {
+  test("the chosen button looks different in every variant and color", async ({
+    page,
+  }) => {
+    for (const variant of ["elevated", "filled", "tonal", "outlined"]) {
+      await choose(page, "Variant", variant);
+      await expect
+        .poll(
+          async () =>
+            (await look(option(page, "Week"))) ===
+            (await look(option(page, "Day"))),
+        )
+        .toBe(false);
+    }
     for (const color of [
       "primary",
       "secondary",
@@ -121,26 +133,34 @@ test.describe("Toggle Group Component Tests", () => {
     }
   });
 
-  test("only the chosen button shows a checkmark, in every color", async ({
+  test("the chosen button rounds fully; the rest round only at the ends", async ({
     page,
   }) => {
-    const drawn = (name: string) =>
-      option(page, name)
-        .locator("..")
-        .locator(".check path")
-        .evaluate((path) => getComputedStyle(path).strokeDashoffset === "0px");
-    for (const color of [
-      "primary",
-      "secondary",
-      "tertiary",
-      "error",
-      "plain",
-      "inherit",
-    ]) {
-      await choose(page, "Color", color);
-      await expect.poll(() => drawn("Week")).toBe(true);
-      expect(await drawn("Day")).toBe(false);
-    }
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const corners = () =>
+      view(page).evaluate((group) =>
+        [...group.children].map((button) => {
+          const style = getComputedStyle(button);
+          return `${style.borderTopLeftRadius} ${style.borderTopRightRadius}`;
+        }),
+      );
+    await expect.poll(corners).toEqual(["20px 8px", "20px 20px", "8px 20px"]);
+    await choose(page, "Shape", "none");
+    await expect.poll(corners).toEqual(["0px 8px", "20px 20px", "8px 0px"]);
+    await option(page, "Day").check();
+    await expect.poll(corners).toEqual(["20px 20px", "8px 8px", "8px 0px"]);
+  });
+
+  test("buttons sit 2 pixels apart", async ({ page }) => {
+    const gap = () =>
+      view(page).evaluate((group) => {
+        const [first, second] = group.children;
+        return Math.round(
+          second.getBoundingClientRect().left -
+            first.getBoundingClientRect().right,
+        );
+      });
+    await expect.poll(gap).toBe(2);
   });
 
   test("choosing a button doesn't change any button's width", async ({
@@ -163,7 +183,7 @@ test.describe("Toggle Group Component Tests", () => {
     }
   });
 
-  test("focus draws a 2-pixel outline above the neighboring buttons", async ({
+  test("focus draws a Button's outline above the neighboring buttons", async ({
     page,
   }) => {
     await option(page, "Week").focus();
@@ -177,7 +197,7 @@ test.describe("Toggle Group Component Tests", () => {
           return `${s.outlineStyle} ${s.outlineWidth} ${s.zIndex}`;
         }),
       )
-      .toBe("solid 2px 10");
+      .toBe("solid 3px 10");
   });
 
   test("with a name, the group submits its value", async ({ page }) => {
@@ -201,12 +221,11 @@ test.describe("Toggle Group Component Tests", () => {
     const period = page.getByRole("radiogroup", { name: "Period" });
     await expect
       .poll(async () => {
-        const total = (await widths("Period")).reduce((a, b) => a + b);
+        const buttons = await widths("Period");
+        const gaps = 2 * (buttons.length - 1);
+        const total = buttons.reduce((a, b) => a + b) + gaps;
         const group = (await period.boundingBox())!.width;
-        return [
-          new Set(await widths("Period")).size,
-          Math.abs(total - group) <= 2,
-        ];
+        return [new Set(buttons).size, Math.abs(total - group) <= 2];
       })
       .toEqual([1, true]);
     expect(new Set(await widths("View")).size).toBeGreaterThan(1);

@@ -1,19 +1,24 @@
 <script module lang="ts">
-  import type {
-    ColorProp,
-    OrientationProp,
-    ShapeProp,
-    SizeProp,
+  import {
+    defaultColor,
+    type ColorProp,
+    type OrientationProp,
+    type ShapeProp,
+    type SizeProp,
   } from "#lib/base.js";
-  import { setToggleContext } from "#lib/toggle/toggle-context.js";
+  import {
+    setButtonGroupContext,
+    type ToggleVariant,
+  } from "#lib/button-group/button-group-context.js";
   import { cn, type ClassName } from "#lib/utils.js";
   import type { Snippet } from "svelte";
   import type { HTMLAttributes } from "svelte/elements";
 
-  export type ToggleGroupProps<T> = {
+  export type ButtonGroupProps<T> = {
     value?: T;
     onChange?: (value: T) => void;
     name?: string;
+    variant?: ToggleVariant;
     children: Snippet;
     el?: HTMLDivElement;
   } & ClassName &
@@ -29,27 +34,31 @@
     value = $bindable(),
     onChange,
     name,
+    variant = "filled",
+    color,
     children,
     el = $bindable(),
     class: className,
-    color = "secondary",
     size = "sm",
     shape = "full",
     orientation = "horizontal",
     ...restProps
-  }: ToggleGroupProps<T> = $props();
+  }: ButtonGroupProps<T> = $props();
 
   const id = $props.id();
 
-  setToggleContext({
+  setButtonGroupContext({
     get value() {
       return value;
     },
     get name() {
       return name ?? id;
     },
+    get variant() {
+      return variant;
+    },
     get color() {
-      return color;
+      return color ?? defaultColor(variant);
     },
     get size() {
       return size;
@@ -71,7 +80,11 @@
   bind:this={el}
   role="radiogroup"
   aria-orientation={orientation}
-  class={cn("flex", orientation === "vertical" && "flex-col", className)}
+  class={cn(
+    "flex gap-0.5",
+    orientation === "vertical" && "flex-col",
+    className,
+  )}
   {...restProps}
 >
   {@render children()}

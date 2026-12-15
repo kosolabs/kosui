@@ -5,7 +5,7 @@
     FloatingToolbar,
     Switch,
     ToggleButton,
-    ToggleGroup,
+    ButtonGroup,
   } from "#lib/index.js";
   import { Eraser, Highlighter, Pen, Undo2 } from "@lucide/svelte";
 
@@ -42,7 +42,7 @@
     bind:place={() => place, keep}
   >
     {#snippet children(orientation)}
-      <ToggleGroup bind:value={tool} {orientation} aria-label="Tool">
+      <ButtonGroup bind:value={tool} {orientation} aria-label="Tool">
         <ToggleButton value="pen" aria-label="Pen">
           <Pen size={18} />
         </ToggleButton>
@@ -52,7 +52,7 @@
         <ToggleButton value="eraser" aria-label="Eraser">
           <Eraser size={18} />
         </ToggleButton>
-      </ToggleGroup>
+      </ButtonGroup>
       <Button variant="plain" icon={Undo2} tooltip="Undo" />
     {/snippet}
   </FloatingToolbar>

@@ -136,7 +136,7 @@ async function reset(page: Page) {
 }
 
 /**
- * Picks an option in a docs playground setting, which is a Toggle Group for
+ * Picks an option in a docs playground setting, which is a Button Group for
  * a few options and a Select for more, or on a phone.
  */
 export async function choose(page: Page, setting: string, option: string) {

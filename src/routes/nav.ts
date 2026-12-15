@@ -71,6 +71,12 @@ export const CATEGORIES: NavCategory[] = [
         icon: MousePointerClick,
       },
       {
+        name: "Button Group",
+        href: resolve("/button-group"),
+        description: "Pick one of a few options from connected buttons.",
+        icon: Columns3,
+      },
+      {
         name: "Fab",
         href: resolve("/fab"),
         description: "The main action on a screen, floating above it.",
@@ -82,12 +88,6 @@ export const CATEGORIES: NavCategory[] = [
         description:
           "Tools that float above the page and can be dragged aside.",
         icon: Move,
-      },
-      {
-        name: "Toggle Group",
-        href: resolve("/toggles"),
-        description: "Pick one of a few options from connected buttons.",
-        icon: Columns3,
       },
       {
         name: "Chip",

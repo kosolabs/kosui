@@ -8,7 +8,7 @@
     Surface,
     Switch,
     ToggleButton,
-    ToggleGroup,
+    ButtonGroup,
   } from "#lib/index.js";
   import { Check } from "@lucide/svelte";
 
@@ -53,11 +53,11 @@
   </div>
   <div class="flex flex-col gap-1 text-sm">
     <span id="{id}-priority">Priority</span>
-    <ToggleGroup bind:value={priority} aria-labelledby="{id}-priority">
+    <ButtonGroup bind:value={priority} aria-labelledby="{id}-priority">
       <ToggleButton value="low">Low</ToggleButton>
       <ToggleButton value="medium">Medium</ToggleButton>
       <ToggleButton value="high">High</ToggleButton>
-    </ToggleGroup>
+    </ButtonGroup>
   </div>
   <label class="flex flex-col gap-1 text-sm">
     Estimate: {points} points

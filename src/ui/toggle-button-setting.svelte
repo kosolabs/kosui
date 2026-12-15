@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Select, ToggleButton, ToggleGroup } from "#lib/index.js";
+  import { Select, ToggleButton, ButtonGroup } from "#lib/index.js";
   import { Setting } from "#ui";
 
   const MAX_SEGMENTS = 5;
@@ -18,7 +18,7 @@
 
 <Setting {label}>
   {#if options.length <= MAX_SEGMENTS}
-    <ToggleGroup
+    <ButtonGroup
       class="grid w-full auto-cols-fr grid-flow-col max-sm:hidden"
       aria-label={label}
       bind:value
@@ -26,7 +26,7 @@
       {#each options as value (value)}
         <ToggleButton {value}>{value}</ToggleButton>
       {/each}
-    </ToggleGroup>
+    </ButtonGroup>
   {/if}
   <Select
     id={label}

@@ -1,8 +1,8 @@
 export {
+  default as ButtonGroup,
+  type ButtonGroupProps,
+} from "./button-group.svelte";
+export {
   default as ToggleButton,
   type ToggleButtonProps,
 } from "./toggle-button.svelte";
-export {
-  default as ToggleGroup,
-  type ToggleGroupProps,
-} from "./toggle-group.svelte";

@@ -10,7 +10,7 @@ import themeSource from "./examples/theme.svelte?raw";
 
 export const docs: ComponentDocs = {
   intro:
-    "Toggle groups let people pick one of two to five options, like a view or a mode, from a row of connected buttons, and the choice takes effect right away. For more options, use a [Select](/select). For a choice in a form, or options with longer labels or explanations, use a [Radio Group](/radio-group). To switch between sections of different content, use [Tabs](/tabs).",
+    "Button groups let people pick one of two to five options, like a view or a mode, from a row of connected toggle buttons, and the choice takes effect right away. They follow Material 3's connected button group, which replaces its segmented button. For more options, use a [Select](/select). For a choice in a form, or options with longer labels or explanations, use a [Radio Group](/radio-group). To switch between sections of different content, use [Tabs](/tabs).",
   examples: [
     {
       title: "Icons and labels",
@@ -42,14 +42,14 @@ export const docs: ComponentDocs = {
     },
   ],
   accessibility: [
-    "A toggle group is a `radiogroup` of native radio buttons. Tab moves into the group once, onto the chosen button, and the arrow keys move between buttons and choose them.",
+    "A button group is a `radiogroup` of native radio buttons. Tab moves into the group once, onto the chosen button, and the arrow keys move between buttons and choose them.",
     "Name the group with `aria-label` or `aria-labelledby`. A button is named by its content, or by its own `aria-label` when it shows only an icon.",
-    "The chosen button fills with the container shade of the group's color and shows a checkmark, as in Material 3's segmented buttons, so it stands out by shape as well as color. In a button with an icon, the checkmark takes the icon's place.",
-    "Focus draws a 2-pixel outline in the group's color, above the neighboring buttons.",
+    "The chosen button fills with the group's color and its corners round fully, so it stands out by shape as well as color.",
+    "Focus draws the same outline as a Button, above the neighboring buttons.",
   ],
   api: [
     {
-      name: "ToggleGroup",
+      name: "ButtonGroup",
       rows: [
         {
           name: "value",
@@ -68,11 +68,17 @@ export const docs: ComponentDocs = {
             "The name the value submits under in a form. Without it, the group has a generated name.",
         },
         {
+          name: "variant",
+          type: `"elevated" | "filled" | "tonal" | "outlined"`,
+          default: `"filled"`,
+          description:
+            "How the buttons look until they're chosen, as Material 3's toggle buttons: filled ones sit on a neutral container, the others look like a Button of that variant.",
+        },
+        {
           name: "color",
           type: `"primary" | "secondary" | "tertiary" | "error" | "plain" | "inherit"`,
-          default: `"secondary"`,
           description:
-            "The color of the chosen button and focus. The edges stay neutral, as in Material 3's segmented buttons.",
+            'The color the chosen button fills with, `plain` filling with the inverse surface. Each variant defaults to Material 3\'s: `"secondary"` for tonal, `"plain"` for outlined, and `"primary"` for the rest.',
         },
         {
           name: "size",
@@ -85,7 +91,8 @@ export const docs: ComponentDocs = {
           name: "shape",
           type: `"none" | "xs" | "sm" | "md" | "lg" | "xl" | "full"`,
           default: `"full"`,
-          description: "Corner rounding at the group's two ends.",
+          description:
+            "Corner rounding at the group's two ends. The corners between buttons are small, and the chosen button is always fully round.",
         },
         {
           name: "orientation",
