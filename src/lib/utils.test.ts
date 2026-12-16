@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cn } from "./utils.js";
+import { cn, match } from "./utils.js";
 
 describe("cn", () => {
   it("lets a later shadow replace an elevation level", () => {
@@ -13,5 +13,13 @@ describe("cn", () => {
     expect(cn("shadow-elevation-2", "shadow-m3-shadow/20")).toBe(
       "shadow-elevation-2 shadow-m3-shadow/20",
     );
+  });
+});
+
+describe("match", () => {
+  it("ignores accents in the text and the prefix", () => {
+    expect(match("Humillación", "humillacion")).toBe(true);
+    expect(match("Humillacion", "humillación")).toBe(true);
+    expect(match("La Humillación", "HUMILL")).toBe(true);
   });
 });

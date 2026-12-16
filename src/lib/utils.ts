@@ -91,8 +91,8 @@ export class TypingBuffer {
 }
 
 /**
- * Checks if the given text matches the specified prefix. The match is
- * case-insensitive and can match whole words or prefixes of words.
+ * Checks if the given text matches the specified prefix. The match ignores
+ * case and accents, and can match whole words or prefixes of words.
  *
  * @param text - The text to be checked.
  * @param prefix - The prefix to match against the text.
@@ -100,15 +100,15 @@ export class TypingBuffer {
  */
 export function match(text: string, prefix: string): boolean {
   const TOKEN_SPLITTER = /[-_\s.,!?;:@]/;
-  const textLower = text.toLocaleLowerCase();
-  const prefixLower = prefix.toLocaleLowerCase();
+  const foldedText = fold(text);
+  const foldedPrefix = fold(prefix);
 
-  if (textLower.startsWith(prefixLower)) {
+  if (foldedText.startsWith(foldedPrefix)) {
     return true;
   }
 
-  const words = textLower.split(TOKEN_SPLITTER).filter((w) => w);
-  const prefixWords = prefixLower.split(TOKEN_SPLITTER).filter((w) => w);
+  const words = foldedText.split(TOKEN_SPLITTER).filter((w) => w);
+  const prefixWords = foldedPrefix.split(TOKEN_SPLITTER).filter((w) => w);
   for (const prefixWord of prefixWords) {
     let isPrefix = false;
     for (const word of words) {
@@ -119,4 +119,8 @@ export function match(text: string, prefix: string): boolean {
     if (!isPrefix) return false;
   }
   return true;
+}
+
+function fold(text: string): string {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase();
 }
