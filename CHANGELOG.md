@@ -1,5 +1,21 @@
 # kosui
 
+## [0.15.0](https://github.com/kosolabs/kosui/compare/v0.14.1...v0.15.0) (2026-12-16)
+
+
+### Features
+
+* Command palette search ignores accents ([#374](https://github.com/kosolabs/kosui/issues/374)) ([9cde014](https://github.com/kosolabs/kosui/commit/9cde014b295780973aaf3a9890733353808ce9ca))
+* ListItem rows can be buttons, and take link attributes ([#369](https://github.com/kosolabs/kosui/issues/369)) ([86ccf70](https://github.com/kosolabs/kosui/commit/86ccf7051f00bd631eceed5ab4f1caafd7af2f00))
+* Sheet, TopAppBar and FloatingToolbar keep clear of safe areas ([#370](https://github.com/kosolabs/kosui/issues/370)) ([94d5a8c](https://github.com/kosolabs/kosui/commit/94d5a8c5f8777196fe43eab52245bdb96f220a4a))
+
+
+### Bug Fixes
+
+* A Modal reopened while closing gets focus back ([#376](https://github.com/kosolabs/kosui/issues/376)) ([ca30458](https://github.com/kosolabs/kosui/commit/ca304588194cf7bfbd8e3c15e8057313c2a386e5))
+* A modal Sheet takes focus itself when it opens ([#371](https://github.com/kosolabs/kosui/issues/371)) ([f7cd3d6](https://github.com/kosolabs/kosui/commit/f7cd3d66a93f13d4edfc87a34be51493cedc050d))
+* A plain or text Button keeps its shape when pressed ([#375](https://github.com/kosolabs/kosui/issues/375)) ([555b75d](https://github.com/kosolabs/kosui/commit/555b75dc55fc6ce143a4a8febb399ba45e7886ff))
+
 ## [0.14.1](https://github.com/kosolabs/kosui/compare/v0.14.0...v0.14.1) (2026-12-15)
 
 
