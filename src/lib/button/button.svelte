@@ -6,6 +6,7 @@
     type Shape,
     type Size,
     type SizeProp,
+    type Variant,
     type Variants,
   } from "#lib/base.js";
   import { Badge } from "#lib/badge/index.js";
@@ -68,7 +69,9 @@
   };
 
   // Pressed, a button's corners tighten to Material 3's pressed shape for
-  // its size, springing there and back.
+  // its size, springing there and back. A button without a container shows
+  // no shape at rest, so it keeps its own pressed.
+  const UNCONTAINED: Variant[] = ["plain", "text"];
   const PRESSED: Record<Size, Shape> = {
     xs: "sm",
     sm: "sm",
@@ -93,8 +96,9 @@
   const MORPH =
     "motion-safe:[transition:all_150ms_cubic-bezier(0.4,0,0.2,1),border-radius_350ms_cubic-bezier(0.42,1.67,0.21,0.9)]";
 
-  function pressedCorners(shape: Shape, size: Size) {
+  function pressedCorners(variant: Variant, shape: Shape, size: Size) {
     const pressed = PRESSED[size];
+    if (UNCONTAINED.includes(variant)) return undefined;
     if (SHAPES.indexOf(shape) <= SHAPES.indexOf(pressed)) return undefined;
     return [shape === "full" && ROUND[size], PRESSED_CORNERS[pressed], MORPH];
   }
@@ -136,7 +140,7 @@
       }),
       "inline-flex shrink-0 items-center justify-center font-medium text-nowrap transition-all select-none",
       children ? LABEL_SIZES[size] : ICON_ONLY_SIZES[size],
-      pressedCorners(shape, size),
+      pressedCorners(variant, shape, size),
       className,
     ),
   );
