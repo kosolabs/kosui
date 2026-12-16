@@ -2,7 +2,7 @@
 
 > Search every action and run one from the keyboard.
 
-A command palette searches every action in the app and runs one from the keyboard. Register `Action`s in a `Registry`, and `CommandPalette` lists them and runs their keyboard shortcuts.
+A command palette searches every action in the app and runs one from the keyboard. Register `Action`s in a `Registry`, and `CommandPalette` lists them and runs their keyboard shortcuts. Search matches the start of any word in an action's id, category, name or description, ignoring case and accents.
 
 ## Examples
 
