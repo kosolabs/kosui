@@ -65,10 +65,11 @@
   const toasts = hasToasts() ? getToasts() : undefined;
 
   function isolateKeys(event: KeyboardEvent) {
-    event.stopImmediatePropagation();
+    if (open) event.stopImmediatePropagation();
   }
 
   let pressedBackdrop = false;
+  let focused: HTMLElement | undefined;
 
   function isOnBackdrop(event: MouseEvent) {
     if (!el || event.target !== el) return false;
@@ -100,6 +101,17 @@
     if (pressedBackdrop && isOnBackdrop(event)) dismiss();
   }
 
+  function onfocusin(event: FocusEvent) {
+    if (event.target instanceof HTMLElement) focused = event.target;
+  }
+
+  // Closing makes the dialog inert, which drops focus, so reopening before
+  // it has gone gives focus back.
+  function onintrostart() {
+    el?.removeAttribute("data-closing");
+    if (!el?.contains(document.activeElement)) focused?.focus();
+  }
+
   $effect(() => {
     if (!el) return;
     const layer: Layer = { el, opener: focusedElement() };
@@ -129,7 +141,8 @@
       oncancel,
       onpointerdown,
       onclick,
-      onintrostart: () => el?.removeAttribute("data-closing"),
+      onfocusin,
+      onintrostart,
       onoutrostart: () => el?.setAttribute("data-closing", ""),
     })}
   >
