@@ -91,6 +91,27 @@ test.describe("Command Palette Tests", () => {
     await expect(search(page)).toHaveValue("");
   });
 
+  test("reopening while the palette closes focuses the search", async ({
+    page,
+  }) => {
+    await open(page);
+    await palette(page).evaluate((dialog) =>
+      Promise.allSettled(dialog.getAnimations().map((a) => a.finished)),
+    );
+    await page.evaluate(() => {
+      const animate = Element.prototype.animate;
+      Element.prototype.animate = function (keyframes, options) {
+        const slow = typeof options === "object" ? options : {};
+        const duration = Number(slow.duration ?? options ?? 0) * 20;
+        return animate.call(this, keyframes, { ...slow, duration });
+      };
+    });
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog[data-closing]")).toBeAttached();
+    await page.keyboard.press("Meta+k");
+    await expect(search(page)).toBeFocused();
+  });
+
   test("shortcuts run actions, including one that opens the palette", async ({
     page,
   }) => {
