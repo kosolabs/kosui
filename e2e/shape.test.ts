@@ -91,6 +91,26 @@ test.describe("Shape", () => {
       .toEqual(["4px", "4px", "0px", "0px"]);
   });
 
+  test("a pressed button tightens its corners only if it has a container", async ({
+    page,
+  }) => {
+    await page.goto("/button");
+    const button = preview(page).getByRole("button");
+    for (const [variant, pressed] of [
+      ["tonal", 8],
+      ["outlined", 8],
+      ["plain", FULL],
+      ["text", FULL],
+    ] as const) {
+      await choose(page, "Variant", variant);
+      await button.scrollIntoViewIfNeeded();
+      await button.hover();
+      await page.mouse.down();
+      await expectRadius(button, pressed);
+      await page.mouse.up();
+    }
+  });
+
   test("a rich tooltip has Material 3's medium corners", async ({ page }) => {
     await page.goto("/tooltips");
     await page.getByRole("switch", { name: "Rich" }).check();
