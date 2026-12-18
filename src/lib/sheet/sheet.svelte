@@ -23,7 +23,7 @@
     ShapeProp &
     Omit<HTMLAttributes<HTMLElement>, "class">;
 
-  const compact = new MediaQuery("width < 600px");
+  const compact = new MediaQuery("width < 40rem");
 
   // Transparent borders keep the content clear of the screen's safe areas,
   // leaving the padding to the sheet's class.

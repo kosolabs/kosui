@@ -105,6 +105,26 @@ test.describe("Sheet Component Tests", () => {
       .toEqual([0, 390, 800]);
   });
 
+  test("side sheets move to the bottom below Tailwind's sm breakpoint", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 639, height: 800 });
+    await opener(page).click();
+    await expect
+      .poll(async () => {
+        const box = await sheet(page).boundingBox();
+        return [box!.x, box!.width, Math.round(box!.y + box!.height)];
+      })
+      .toEqual([0, 639, 800]);
+    await page.setViewportSize({ width: 640, height: 800 });
+    await expect
+      .poll(async () => {
+        const box = await sheet(page).boundingBox();
+        return [Math.round(box!.x + box!.width), box!.y, box!.height];
+      })
+      .toEqual([640, 0, 800]);
+  });
+
   test("a standard bottom sheet takes at most half the screen", async ({
     page,
   }) => {
