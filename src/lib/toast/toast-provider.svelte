@@ -35,6 +35,14 @@
     return () => container?.hidePopover();
   });
 
+  // However a toast goes, focus inside it goes back to where it came from.
+  $effect.pre(() => {
+    if (!toasts.open || !toast) return;
+    return () => {
+      if (frame?.contains(document.activeElement)) returnFocus?.focus();
+    };
+  });
+
   $effect(() => {
     if (!toasts.open || !toast || timing.toast === toast) return;
     timing = { toast, remaining: toast.duration ?? DURATION };
@@ -69,11 +77,6 @@
     );
   }
 
-  function settle(acted: boolean) {
-    if (focused && returnFocus?.isConnected) returnFocus.focus();
-    toasts.settle(acted);
-  }
-
   function onfocusin(event: FocusEvent) {
     focused = true;
     const from = event.relatedTarget;
@@ -84,7 +87,7 @@
   function onkeydown(event: KeyboardEvent) {
     if (event.key !== "Escape") return;
     event.preventDefault();
-    settle(false);
+    toasts.settle(false);
   }
 </script>
 
@@ -122,7 +125,7 @@
             variant="plain"
             color="inherit"
             class="shrink-0 font-medium text-m3-inverse-primary"
-            onclick={() => settle(true)}
+            onclick={() => toasts.settle(true)}
           >
             {toast.action}
           </Button>
@@ -133,7 +136,7 @@
           icon={X}
           aria-label="Dismiss"
           class="shrink-0"
-          onclick={() => settle(false)}
+          onclick={() => toasts.settle(false)}
         />
       </div>
     {/if}

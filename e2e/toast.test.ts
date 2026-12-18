@@ -96,6 +96,38 @@ test.describe("Toast Component Tests", () => {
     await expect(archive(page)).toBeFocused();
   });
 
+  test("withdraws toasts when their signal aborts, showing or waiting", async ({
+    page,
+  }) => {
+    const share = page.getByRole("button", { name: "Share as Sam" });
+    await share.click();
+    await share.click();
+    await expect(visible(page, "Sam shared Roadmap.pdf")).toBeVisible();
+    await page.getByRole("button", { name: "Stop sharing" }).click();
+    await expect(region(page).getByRole("button")).toHaveCount(0);
+    await expect(region(page).getByRole("status")).toHaveText("");
+    await expect(page.locator("p[aria-live]", { hasText: /Sam/ })).toHaveText(
+      "Sam stopped sharing Roadmap.pdf",
+    );
+  });
+
+  test("focus goes back when a toast is withdrawn from under it", async ({
+    page,
+  }) => {
+    const share = page.getByRole("button", { name: "Share as Sam" });
+    await share.focus();
+    await page.keyboard.press("Enter");
+    await page.keyboard.press("Tab");
+    await expect(
+      region(page).getByRole("button", { name: "Open" }),
+    ).toBeFocused();
+    await page
+      .getByRole("button", { name: "Stop sharing" })
+      .dispatchEvent("click");
+    await expect(region(page).getByRole("button")).toHaveCount(0);
+    await expect(share).toBeFocused();
+  });
+
   test("a toast shown from a dialog appears in it, and its action works", async ({
     page,
   }) => {

@@ -1,6 +1,8 @@
 import type { ComponentDocs } from "#ui";
 import UndoExample from "./examples/undo.svelte";
 import undoSource from "./examples/undo.svelte?raw";
+import WithdrawExample from "./examples/withdraw.svelte";
+import withdrawSource from "./examples/withdraw.svelte?raw";
 import InADialogExample from "./examples/in-a-dialog.svelte";
 import inADialogSource from "./examples/in-a-dialog.svelte?raw";
 
@@ -14,6 +16,13 @@ export const docs: ComponentDocs = {
         "`show` returns a promise that resolves with `true` if someone chose the action, and `false` if the toast timed out or was dismissed. Do the work right away and undo it if asked, rather than waiting for the toast to go.",
       source: undoSource,
       component: UndoExample,
+    },
+    {
+      title: "Withdraw",
+      description:
+        "When what a toast offers goes away, abort its `signal`. The toast closes, or never shows if it's still waiting, and `show` resolves `false`.",
+      source: withdrawSource,
+      component: WithdrawExample,
     },
     {
       title: "In a dialog",
@@ -66,6 +75,12 @@ export const docs: ComponentDocs = {
           default: "5000",
           description:
             "How long the toast shows, in milliseconds, not counting while the pointer or focus is on it. `Infinity` keeps it until it's dismissed.",
+        },
+        {
+          name: "signal",
+          type: "AbortSignal",
+          description:
+            "Withdraws the toast when aborted, whether it's showing or waiting.",
         },
       ],
     },
