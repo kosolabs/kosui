@@ -2,7 +2,7 @@
 
 > Supporting content beside or below the page.
 
-Sheets hold supporting content, like view settings or details, along the edge of the screen. A standard sheet sits above the page without blocking it, so changes show behind it as they're made. A modal sheet dims the page and keeps focus until it closes. Side sheets become bottom sheets on screens narrower than 600px. When a page sets `viewport-fit=cover`, a sheet reaches the screen's edges and keeps its content clear of the status bar and the home indicator.
+Sheets hold supporting content, like view settings or details, along the edge of the screen. A standard sheet sits above the page without blocking it, so changes show behind it as they're made. A modal sheet dims the page and keeps focus until it closes. Side sheets become bottom sheets on screens narrower than 40rem, Tailwind's `sm` breakpoint. When a page sets `viewport-fit=cover`, a sheet reaches the screen's edges and keeps its content clear of the status bar and the home indicator.
 
 ## Examples
 
@@ -20,12 +20,12 @@ Sheets hold supporting content, like view settings or details, along the edge of
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `open` | `boolean` | `false` | Bindable. Whether the sheet is showing. Escape sets it to false, as does a backdrop click on a modal sheet. |
-| `side` | `"start" \| "end" \| "bottom"` | `"end"` | The edge the sheet sits along. Side sheets move to the bottom on screens narrower than 600px. |
+| `side` | `"start" \| "end" \| "bottom"` | `"end"` | The edge the sheet sits along. Side sheets move to the bottom on screens narrower than 40rem, Tailwind's `sm` breakpoint. |
 | `modal` | `boolean` | `false` | Whether the sheet dims and blocks the page until it closes. |
 | `shape` | `"none" \| "xs" \| "sm" \| "md" \| "lg" \| "xl" \| "full"` | `"lg" at the side, "xl" at the bottom` | The radius of the corners on the open edge. |
 | `onCancel` | `() => void` |  | Called when someone dismisses the sheet with Escape, or a modal sheet with its backdrop or the back gesture. |
 | `el` | `HTMLElement` |  | Bindable. The sheet: a `<div>`, or a `<dialog>` when it's modal. |
-| `class` | `ClassValue` |  | Classes for the sheet, such as its width or padding. A side sheet is 20rem wide. A bottom sheet is as wide as the screen up to 40rem, and up to half its height, so the page stays in view, or up to 4.5rem short of the top when it's modal. |
+| `class` | `ClassValue` |  | Classes for the sheet, such as its width or padding. A side sheet is 20rem wide; size it with `sm:` classes, like `sm:w-1/2`, so they don't apply when it moves to the bottom. A bottom sheet is as wide as the screen up to 40rem, and up to half its height, so the page stays in view, or up to 4.5rem short of the top when it's modal. |
 | `children` | `Snippet` |  | The sheet's content. |
 
 Every other attribute, event handler and attachment passes through to the sheet.
