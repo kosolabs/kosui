@@ -48,6 +48,47 @@ A toast is a brief message at the bottom of the screen about something that just
 </List>
 ```
 
+### Withdraw
+
+When what a toast offers goes away, abort its `signal`. The toast closes, or never shows if it's still waiting, and `show` resolves `false`.
+
+```svelte
+<script lang="ts">
+  import { Button, getToasts } from "kosui";
+
+  const toasts = getToasts();
+  let sharing: AbortController | undefined = $state();
+  let status = $state("Nothing shared yet");
+
+  async function share() {
+    sharing ??= new AbortController();
+    status = "Sam is sharing Roadmap.pdf";
+    const opened = await toasts.show({
+      message: "Sam shared Roadmap.pdf",
+      action: "Open",
+      signal: sharing.signal,
+    });
+    if (opened) status = "Opened Roadmap.pdf";
+  }
+
+  function stopSharing() {
+    sharing?.abort();
+    sharing = undefined;
+    status = "Sam stopped sharing Roadmap.pdf";
+  }
+</script>
+
+<div class="flex flex-col items-center gap-3">
+  <div class="flex gap-2">
+    <Button variant="filled" onclick={share}>Share as Sam</Button>
+    <Button variant="outlined" onclick={stopSharing} disabled={!sharing}>
+      Stop sharing
+    </Button>
+  </div>
+  <p class="text-sm" aria-live="polite">{status}</p>
+</div>
+```
+
 ### In a dialog
 
 A toast shown while a Dialog, Drawer or other Modal is open appears inside it, so its action can still be reached: a modal makes the rest of the page inert.
@@ -126,3 +167,4 @@ Shows a toast, after any already showing or waiting. Returns `Promise<boolean>`:
 | `message` | `string` |  | What happened, in a short sentence. |
 | `action` | `string` |  | The label of a button, like "Undo" or "Retry". |
 | `duration` | `number` | `5000` | How long the toast shows, in milliseconds, not counting while the pointer or focus is on it. `Infinity` keeps it until it's dismissed. |
+| `signal` | `AbortSignal` |  | Withdraws the toast when aborted, whether it's showing or waiting. |
