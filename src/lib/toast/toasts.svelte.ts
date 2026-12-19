@@ -4,6 +4,7 @@ export type ToastOptions = {
   message: string;
   action?: string;
   duration?: number;
+  signal?: AbortSignal;
 };
 
 export type ToastRequest = ToastOptions & {
@@ -20,7 +21,10 @@ export class Toasts {
 
   show(options: ToastOptions): Promise<boolean> {
     return new Promise((resolve) => {
-      this.#queue.push({ ...options, resolve });
+      if (options.signal?.aborted) return resolve(false);
+      const request = { ...options, resolve };
+      this.#queue.push(request);
+      options.signal?.addEventListener("abort", () => this.#withdraw(request));
       if (!this.#active) this.#next();
     });
   }
@@ -34,6 +38,12 @@ export class Toasts {
   settle(acted: boolean) {
     this.#active?.resolve(acted);
     this.#next();
+  }
+
+  #withdraw(request: ToastRequest) {
+    if (request === this.#active) return this.settle(false);
+    this.#queue = this.#queue.filter((queued) => queued !== request);
+    request.resolve(false);
   }
 
   #next() {
