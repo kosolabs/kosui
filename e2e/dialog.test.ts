@@ -124,6 +124,24 @@ test.describe("Dialog Component Tests", () => {
     await expect(status(page)).toHaveText("Project: Quarterly plan · Kept");
   });
 
+  test("a pending question stays above a modal that code opens after it", async ({
+    page,
+  }) => {
+    await press(page, "Delete");
+    const confirm = page.getByRole("dialog", { name: "Delete project?" });
+    const keep = confirm.getByRole("button", { name: "Cancel" });
+    await keep.focus();
+    await button(page, "Discard draft").dispatchEvent("click");
+    const draft = page.getByRole("dialog", { name: "Discard draft?" });
+    await expect(draft).toBeVisible();
+    await expect(keep).toBeFocused();
+    await keep.click();
+    await expect(confirm).toBeHidden();
+    await expect(status(page)).toHaveText("Project: Quarterly plan · Kept");
+    await draft.getByRole("button", { name: "Cancel" }).click();
+    await expect(draft).toBeHidden();
+  });
+
   test("closing nested dialogs together returns focus to the first opener", async ({
     page,
   }) => {

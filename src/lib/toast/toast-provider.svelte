@@ -1,5 +1,6 @@
 <script module lang="ts">
   import { Button } from "#lib/button/index.js";
+  import { topModal } from "#lib/modal/layers.svelte.js";
   import { X } from "@lucide/svelte";
   import type { Snippet } from "svelte";
   import { prefersReducedMotion } from "svelte/motion";
@@ -28,7 +29,7 @@
 
   // A modal makes everything outside it inert, so toasts move into the newest.
   $effect(() => {
-    const host = toasts.modals.at(-1) ?? home;
+    const host = topModal() ?? home;
     if (!host || !container) return;
     host.append(container);
     container.showPopover();

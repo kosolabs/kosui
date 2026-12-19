@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Button } from "#lib/button/index.js";
   import { Input } from "#lib/input/index.js";
+  import { raise, topModal } from "#lib/modal/layers.svelte.js";
   import type { Snippet } from "svelte";
   import Dialog from "./dialog.svelte";
   import { Dialogs, setDialogs } from "./dialogs.svelte.js";
@@ -11,10 +12,23 @@
   const dialogs = setDialogs(new Dialogs());
   const request = $derived(dialogs.current);
   let value = $derived(request?.value ?? "");
+  let el: HTMLDialogElement | undefined = $state();
+  let focused: HTMLElement | undefined;
+
+  // The rest of the page is inert while a question waits for an answer, so a
+  // modal opened since came from code, and goes underneath to keep the
+  // question answerable.
+  $effect(() => {
+    if (dialogs.open && el && topModal() !== el) raise(el, focused);
+  });
 </script>
 
 <Dialog
+  bind:el
   bind:open={dialogs.open}
+  onfocusin={(event) => {
+    if (event.target instanceof HTMLElement) focused = event.target;
+  }}
   icon={request?.icon}
   title={request?.title}
   aria-describedby="{id}-message"

@@ -2,12 +2,12 @@
   import { events } from "#lib/index.js";
   import { baseClasses, type ShapeProp } from "#lib/base.js";
   import { mergeProps } from "#lib/merge-props.js";
-  import { getToasts, hasToasts } from "#lib/toast/toasts.svelte.js";
   import { cn, type ClassName } from "#lib/utils.js";
   import type { Snippet } from "svelte";
   import type { HTMLDialogAttributes } from "svelte/elements";
   import { prefersReducedMotion } from "svelte/motion";
   import { scale, type TransitionConfig } from "svelte/transition";
+  import { closeLayer, openLayer } from "./layers.svelte.js";
 
   export type ModalProps = {
     el?: HTMLDialogElement;
@@ -18,35 +18,11 @@
     ShapeProp &
     Omit<HTMLDialogAttributes, "class">;
 
-  type Layer = { el: HTMLDialogElement; opener?: HTMLElement };
-
-  const layers: Layer[] = [];
-
   function zoom(node: Element) {
     return scale(node, {
       duration: prefersReducedMotion.current ? 0 : 150,
       start: 0.95,
     });
-  }
-
-  function focusedElement() {
-    const active = document.activeElement;
-    return active instanceof HTMLElement && active !== document.body
-      ? active
-      : undefined;
-  }
-
-  function closeLayer(layer: Layer) {
-    const index = layers.indexOf(layer);
-    layers.splice(index, 1);
-    const above = layers[index];
-    if (above) {
-      if (!above.opener?.isConnected || layer.el.contains(above.opener)) {
-        above.opener = layer.opener;
-      }
-    } else if (layer.opener?.isConnected) {
-      layer.opener.focus();
-    }
   }
 </script>
 
@@ -61,8 +37,6 @@
     class: className,
     ...restProps
   }: ModalProps = $props();
-
-  const toasts = hasToasts() ? getToasts() : undefined;
 
   function isolateKeys(event: KeyboardEvent) {
     if (open) event.stopImmediatePropagation();
@@ -114,14 +88,10 @@
 
   $effect(() => {
     if (!el) return;
-    const layer: Layer = { el, opener: focusedElement() };
-    layers.push(layer);
-    if (!el.open) el.showModal();
-    const removeFromToasts = toasts?.addModal(el);
+    const layer = openLayer(el);
     events.on("keydown", isolateKeys);
 
     return () => {
-      removeFromToasts?.();
       events.remove("keydown", isolateKeys);
       closeLayer(layer);
     };
