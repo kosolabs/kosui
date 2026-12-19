@@ -1,5 +1,18 @@
 # kosui
 
+## [0.16.0](https://github.com/kosolabs/kosui/compare/v0.15.0...v0.16.0) (2026-12-19)
+
+
+### Features
+
+* Withdraw a toast by aborting its signal ([#379](https://github.com/kosolabs/kosui/issues/379)) ([b49fd64](https://github.com/kosolabs/kosui/commit/b49fd642e84c7514f89a26ab8611863f4ff228c2))
+
+
+### Bug Fixes
+
+* A pending dialog from DialogProvider stays above modals opened after it ([#380](https://github.com/kosolabs/kosui/issues/380)) ([b71160a](https://github.com/kosolabs/kosui/commit/b71160a84ec6ace0394b9a50b83eca32bac9fd0f))
+* Side sheets move to the bottom at Tailwind's sm breakpoint ([#377](https://github.com/kosolabs/kosui/issues/377)) ([a2f2579](https://github.com/kosolabs/kosui/commit/a2f2579396466e1fd127fc031577c6909a51b3f8))
+
 ## [0.15.0](https://github.com/kosolabs/kosui/compare/v0.14.1...v0.15.0) (2026-12-16)
 
 
