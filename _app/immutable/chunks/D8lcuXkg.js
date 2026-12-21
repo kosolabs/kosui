@@ -1,1 +1,0 @@
-import{bt as e,t,xt as n}from"./DaaopOMg.js";import{t as r}from"./C-RYQuh1.js";function i(i,a){n(a,!0);let o=t(a,`disabled`,15);r(i,{label:`Disabled`,get value(){return o()},set value(e){o(e)}}),e()}export{i as t};

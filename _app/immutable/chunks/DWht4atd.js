@@ -1,0 +1,93 @@
+import{n as e}from"./BLXQ4ufn.js";import{$ as t,B as n,Dt as r,E as i,Et as a,F as o,H as s,K as c,R as l,U as u,_ as d,_t as f,bt as p,dt as m,ht as h,it as g,mt as _,nt as v,p as y,tt as b,w as x,xt as S}from"./DLTnKaJ4.js";import{t as C}from"./DXxQlMcM.js";import{n as w}from"./DKpGR2Ht.js";var T=n(`<div class="flex w-full max-w-sm flex-col gap-1"><label class="text-sm font-medium">Username</label> <!> <p> </p></div>`),E=n(`<form class="flex w-full max-w-sm flex-col gap-1"><label class="text-sm font-medium">Email</label> <!> <p class="text-xs text-m3-on-surface-variant">We'll send the newsletter here.</p> <!> <p class="text-sm" aria-live="polite"> </p></form>`),D=n(`<li> </li>`),O=n(`<li class="text-m3-on-surface-variant">No tasks match.</li>`),k=n(`<div class="flex w-full max-w-sm flex-col gap-3"><!> <ul class="flex flex-col gap-1 text-sm"></ul></div>`),A=e({docs:()=>j}),j={intro:`Inputs let people type a single line of text, like a name, an email address or a search.`,examples:[{title:`Form field`,description:'Name an input with a `<label>`, and connect a hint with `aria-describedby`. Native validation, like `required` and `type="email"`, shows in the error color once someone has edited the field or tried to submit.',source:`<script lang="ts">
+  import { Button, Input } from "#lib/index.js";
+
+  const id = $props.id();
+  let email = $state("");
+  let subscribed = $state("");
+<\/script>
+
+<form
+  class="flex w-full max-w-sm flex-col gap-1"
+  onsubmit={(event) => {
+    event.preventDefault();
+    subscribed = email;
+  }}
+>
+  <label for="{id}-email" class="text-sm font-medium">Email</label>
+  <Input
+    id="{id}-email"
+    type="email"
+    autocomplete="email"
+    required
+    aria-describedby="{id}-hint"
+    bind:value={email}
+  />
+  <p id="{id}-hint" class="text-xs text-m3-on-surface-variant">
+    We'll send the newsletter here.
+  </p>
+  <Button type="submit" variant="filled" class="mt-2 self-start">
+    Subscribe
+  </Button>
+  <p class="text-sm" aria-live="polite">
+    {subscribed ? \`Subscribed \${subscribed}.\` : "Not subscribed yet."}
+  </p>
+</form>
+`,component:function(e){let n=s(),i=h(``),d=h(``);var f=E(),p=t(f),x=v(p,2);C(x,{get id(){return`${n}-email`},type:`email`,autocomplete:`email`,required:!0,get"aria-describedby"(){return`${n}-hint`},get value(){return g(i)},set value(e){_(i,e,!0)}});var S=v(x,2),T=v(S,2);w(T,{type:`submit`,variant:`filled`,class:`mt-2 self-start`,children:(e,t)=>{a();var n=u(`Subscribe`);l(e,n)},$$slots:{default:!0}});var D=v(T,2),O=b(D,!0);r(f),m(()=>{y(p,`for`,`${n}-email`),y(S,`id`,`${n}-hint`),o(O,g(d)?`Subscribed ${g(d)}.`:`Not subscribed yet.`)}),c(`submit`,f,e=>{e.preventDefault(),_(d,g(i),!0)}),l(e,f)}},{title:`Checked by your app`,description:'For errors your app finds, like a username that\'s taken, set `aria-invalid="true"` and point `aria-describedby` at the message.',source:`<script lang="ts">
+  import { Input } from "#lib/index.js";
+
+  const TAKEN = ["ada", "grace", "linus"];
+
+  const id = $props.id();
+  let username = $state("ada");
+  let taken = $derived(TAKEN.includes(username.trim().toLowerCase()));
+<\/script>
+
+<div class="flex w-full max-w-sm flex-col gap-1">
+  <label for="{id}-username" class="text-sm font-medium">Username</label>
+  <Input
+    id="{id}-username"
+    autocomplete="username"
+    aria-invalid={taken}
+    aria-describedby="{id}-message"
+    bind:value={username}
+  />
+  <p
+    id="{id}-message"
+    class={["text-xs", taken ? "text-m3-error" : "text-m3-on-surface-variant"]}
+  >
+    {taken ? \`\${username} is taken. Try another.\` : "Letters and numbers only."}
+  </p>
+</div>
+`,component:function(e,n){let a=s();S(n,!0);let c=[`ada`,`grace`,`linus`],u=h(`ada`),x=f(()=>c.includes(g(u).trim().toLowerCase()));var w=T(),E=t(w),D=v(E,2);C(D,{get id(){return`${a}-username`},autocomplete:`username`,get"aria-invalid"(){return g(x)},get"aria-describedby"(){return`${a}-message`},get value(){return g(u)},set value(e){_(u,e,!0)}});var O=v(D,2),k=b(O,!0);r(w),m(()=>{y(E,`for`,`${a}-username`),y(O,`id`,`${a}-message`),d(O,1,i([`text-xs`,g(x)?`text-m3-error`:`text-m3-on-surface-variant`])),o(k,g(x)?`${g(u)} is taken. Try another.`:`Letters and numbers only.`)}),l(e,w),p()}},{title:`Search`,description:"Without a visible label, name the input with `aria-label`. A placeholder isn't a name: it disappears as soon as someone types.",source:`<script lang="ts">
+  import { Input } from "#lib/index.js";
+
+  const TASKS = [
+    "Write the release notes",
+    "Review the design language",
+    "Fix the flaky badge test",
+    "Plan the input audit",
+  ];
+
+  let query = $state("");
+  let matches = $derived(
+    TASKS.filter((task) => task.toLowerCase().includes(query.toLowerCase())),
+  );
+<\/script>
+
+<div class="flex w-full max-w-sm flex-col gap-3">
+  <Input
+    type="search"
+    variant="filled"
+    aria-label="Search tasks"
+    placeholder="Search tasks"
+    bind:value={query}
+  />
+  <ul class="flex flex-col gap-1 text-sm">
+    {#each matches as task (task)}
+      <li>{task}</li>
+    {:else}
+      <li class="text-m3-on-surface-variant">No tasks match.</li>
+    {/each}
+  </ul>
+</div>
+`,component:function(e,n){S(n,!0);let i=[`Write the release notes`,`Review the design language`,`Fix the flaky badge test`,`Plan the input audit`],a=h(``),s=f(()=>i.filter(e=>e.toLowerCase().includes(g(a).toLowerCase())));var c=k(),u=t(c);C(u,{type:`search`,variant:`filled`,"aria-label":`Search tasks`,placeholder:`Search tasks`,get value(){return g(a)},set value(e){_(a,e,!0)}});var d=v(u,2);x(d,20,()=>g(s),e=>e,(e,t)=>{var n=D(),r=b(n,!0);m(()=>o(r,t)),l(e,n)},e=>{var t=O();l(e,t)}),r(d),r(c),l(e,c),p()}}],accessibility:["Input renders a native `<input>`. Give it a name with a `<label>` or `aria-label`; a placeholder isn't one.",`Focus draws a 2-pixel outline in the input's color, in every variant and color.`,`At rest, the outlined variant's outline and the filled variant's bottom line contrast at least 3:1 with the input's background.`,'Invalid inputs turn the error color: after someone edits a field that fails native validation, or whenever `aria-invalid` is `"true"`. Describe the error in text too, and connect it with `aria-describedby`.'],api:[{rows:[{name:`value`,type:`string | number`,description:`Bindable. The input's value.`},{name:`variant`,type:`"outlined" | "filled" | "plain"`,default:`"outlined"`,description:`An outline, a fill with a bottom line, or no container for inputs that sit in their own surface.`},{name:`color`,type:`"primary" | "secondary" | "tertiary" | "error" | "plain" | "inherit"`,default:`"primary"`,description:`The color of the focus outline.`},{name:`size`,type:`"xs" | "sm" | "md" | "lg" | "xl"`,default:`"md"`,description:"The row height: 32, 40, 48, 56 or 64 pixels. Text is 16 pixels up to `md`, so iOS doesn't zoom in on focus. Inputs line up with buttons of the same size."},{name:`shape`,type:`"none" | "xs" | "sm" | "md" | "lg" | "xl" | "full"`,default:`"xs"`,description:`Corner rounding.`},{name:`el`,type:`HTMLInputElement`,description:"Bindable. The `<input>`."},{name:`class`,type:`ClassValue`,description:`Classes for the input. Your classes override the input's.`}],note:"Every other attribute, event handler and attachment passes through to the `<input>`, including `type`, `required`, `disabled` and `autocomplete`."}]};export{A as n,j as t};
