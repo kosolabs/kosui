@@ -10,6 +10,7 @@
     type Variants,
   } from "#lib/base.js";
   import { Badge } from "#lib/badge/index.js";
+  import { MORPH } from "#lib/button/morph.js";
   import { mergeProps } from "#lib/merge-props.js";
   import { Tooltip, type TooltipTriggerProps } from "#lib/tooltip/index.js";
   import { cn, type ClassName, type ElementRef } from "#lib/utils.js";
@@ -93,8 +94,6 @@
     lg: "rounded-[28px]",
     xl: "rounded-[32px]",
   };
-  const MORPH =
-    "motion-safe:[transition:all_150ms_cubic-bezier(0.4,0,0.2,1),border-radius_350ms_cubic-bezier(0.42,1.67,0.21,0.9)]";
 
   function pressedCorners(variant: Variant, shape: Shape, size: Size) {
     const pressed = PRESSED[size];
@@ -138,7 +137,7 @@
         hover: true,
         focus: true,
       }),
-      "inline-flex shrink-0 items-center justify-center font-medium text-nowrap transition-all select-none",
+      "inline-flex shrink-0 items-center justify-center font-medium text-nowrap transition-[color,background-color,box-shadow,outline-color,outline-offset,opacity] select-none",
       children ? LABEL_SIZES[size] : ICON_ONLY_SIZES[size],
       pressedCorners(variant, shape, size),
       className,

@@ -2,6 +2,7 @@ import {
   test as isolated,
   type Browser,
   type BrowserContextOptions,
+  type Locator,
   type Page,
 } from "@playwright/test";
 
@@ -148,6 +149,24 @@ export async function choose(page: Page, setting: string, option: string) {
   } else {
     await group.getByRole("radio", { name: option, exact: true }).click();
   }
+}
+
+/**
+ * Hides an element's parent and shows it again, and returns the element's own
+ * visibility a frame after each.
+ */
+export function toggleVisibility(element: Locator) {
+  return element.evaluate(async (el) => {
+    const seen = [];
+    for (const visibility of ["hidden", "visible"]) {
+      el.parentElement!.style.visibility = visibility;
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
+      seen.push(getComputedStyle(el).visibility);
+    }
+    return seen;
+  });
 }
 
 /**

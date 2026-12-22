@@ -1,4 +1,11 @@
-import { choose, expect, test, type Locator, type Page } from "./fixtures.js";
+import {
+  choose,
+  expect,
+  test,
+  toggleVisibility,
+  type Locator,
+  type Page,
+} from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -24,6 +31,11 @@ test.describe("Button Group Component Tests", () => {
         .getByRole("radiogroup", { name: "Text alignment" })
         .getByRole("radio", { name: "Center" }),
     ).toBeVisible();
+  });
+
+  test("buttons hide and show with their container", async ({ page }) => {
+    const button = option(page, "Week").locator("..");
+    expect(await toggleVisibility(button)).toEqual(["hidden", "visible"]);
   });
 
   test("arrow keys choose, and the group is one Tab stop", async ({ page }) => {
