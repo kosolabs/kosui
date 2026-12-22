@@ -1,4 +1,10 @@
-import { choose, expect, test, type Page } from "./fixtures.js";
+import {
+  choose,
+  expect,
+  test,
+  toggleVisibility,
+  type Page,
+} from "./fixtures.js";
 
 test.describe.configure({ mode: "parallel" });
 
@@ -60,6 +66,17 @@ test.describe("Button Component Tests", () => {
     await expect(save(page)).toBeVisible();
     await expect(save(page)).not.toContainText("Save");
   });
+
+  // "plain" shows no shape at rest, so only "filled" morphs its corners.
+  for (const variant of ["plain", "filled"]) {
+    test(`${variant} buttons hide and show with their container`, async ({
+      page,
+    }) => {
+      await choose(page, "Variant", variant);
+      await choose(page, "Content", "icon");
+      expect(await toggleVisibility(save(page))).toEqual(["hidden", "visible"]);
+    });
+  }
 
   const HEIGHTS = { xs: 32, sm: 40, md: 48, lg: 56, xl: 64 };
 

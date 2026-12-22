@@ -10,6 +10,7 @@
     getButtonGroupContext,
     type ToggleVariant,
   } from "#lib/button-group/button-group-context.js";
+  import { MORPH } from "#lib/button/morph.js";
   import { mergeProps } from "#lib/merge-props.js";
   import { cn, type ClassName } from "#lib/utils.js";
   import type { Snippet } from "svelte";
@@ -54,9 +55,6 @@
     horizontal: "rounded-s-(--start) rounded-e-(--end)",
     vertical: "rounded-t-(--start) rounded-b-(--end)",
   };
-
-  const MORPH =
-    "motion-safe:[transition:all_150ms_cubic-bezier(0.4,0,0.2,1),border-radius_350ms_cubic-bezier(0.42,1.67,0.21,0.9)]";
 
   const CHOSEN: Record<Color, string> = {
     primary: "has-checked:bg-m3-primary has-checked:text-m3-on-primary",
