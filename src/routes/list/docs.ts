@@ -56,7 +56,7 @@ export const docs: ComponentDocs = {
     "Trailing content isn't part of the link, so buttons and switches there are reached with Tab after it, and never nested inside it.",
     "Icons in leading content are decorative; the headline names the row.",
     'A `reorderable` row\'s handle is a button named "Move" and the row\'s headline, like "Move Size". It comes first or last in the row\'s tab order, depending on the list\'s `handle`. The up and down arrows move the row one place, and the list announces where it went, like "Size moved to position 1 of 5".',
-    "Dragging uses the browser's own drag and drop, so it works with a mouse, a finger or Apple Pencil. On a touchscreen, press and hold the handle to pick the row up.",
+    "Dragging the handle moves the row at once, with a mouse, a finger or Apple Pencil. Touching anywhere else on the row scrolls as usual, and dragging a row to the top or bottom edge scrolls the list.",
   ],
   api: [
     {

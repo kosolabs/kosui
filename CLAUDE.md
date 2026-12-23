@@ -20,7 +20,9 @@ Listen for document-wide keys with `events.on` from `#lib`, not `<svelte:window>
 
 ## Drag and Drop
 
-Drag with the browser's drag and drop (`draggable`, `dragover` and `drop`), not pointer events. It works with touch on iOS and Android, where pressing and holding picks the item up. Accept a drop on `dragenter` as well as `dragover`, and work out where it lands and whether Alt is held from the `drop` event itself: Playwright's WebKit sends `dragover` only when the pointer crosses into another element, and none after a key press. In tests, scroll the target into view before moving the mouse, and press Alt after the drag has started, since Firefox won't start a drag with Alt already held.
+To reorder rows within one list by a grip, use pointer events, with `touch-action: none` on the grip, so a row lifts and follows a finger at once, as in native lists.
+
+For other dragging, like dropping items into other items, use the browser's drag and drop (`draggable`, `dragover` and `drop`). It works with touch on iOS and Android, where pressing and holding picks the item up. Accept a drop on `dragenter` as well as `dragover`, and work out where it lands and whether Alt is held from the `drop` event itself: Playwright's WebKit sends `dragover` only when the pointer crosses into another element, and none after a key press. In tests, scroll the target into view before moving the mouse, and press Alt after the drag has started, since Firefox won't start a drag with Alt already held.
 
 ## Platform Features
 
