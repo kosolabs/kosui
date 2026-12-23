@@ -156,6 +156,95 @@ test.describe("List Component Tests", () => {
       ]);
     });
 
+    test("the row follows the pointer while the others slide aside", async ({
+      page,
+    }) => {
+      const files = page.getByRole("list", { name: "Files" });
+      const rows = files.getByRole("listitem");
+      await handle(files, "Budget").scrollIntoViewIfNeeded();
+      const { height } = await rowBox(files, 0);
+      const grip = (await handle(files, "Budget").boundingBox())!;
+      const x = grip.x + grip.width / 2;
+      const y = grip.y + grip.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x, y + 50);
+      await expect(rows.nth(0)).toHaveCSS("translate", "0px 50px");
+      await expect(rows.nth(1)).toHaveCSS("translate", `0px -${height}px`);
+      await expect(rows.nth(2)).toHaveCSS("translate", "none");
+      await page.mouse.up();
+    });
+
+    test("an interrupted drag leaves the order alone", async ({ page }) => {
+      const list = await openColumns(page);
+      const grip = handle(list, "Name");
+      const last = await rowBox(list, 4);
+      const box = (await grip.boundingBox())!;
+      const x = box.x + box.width / 2;
+      await grip.evaluate((el: HTMLElement) =>
+        el.addEventListener("pointermove", ({ pointerId }) =>
+          el.setAttribute("data-pointer", `${pointerId}`),
+        ),
+      );
+      await page.mouse.move(x, box.y + box.height / 2);
+      await page.mouse.down();
+      await page.mouse.move(x, last.y + last.height, { steps: 5 });
+      await expect(list.getByRole("listitem").last()).not.toHaveCSS(
+        "translate",
+        "none",
+      );
+      const pointerId = Number(await grip.getAttribute("data-pointer"));
+      await grip.dispatchEvent("pointercancel", { pointerId });
+      await expect(list.getByRole("listitem").last()).toHaveCSS(
+        "translate",
+        "none",
+      );
+      await page.mouse.up();
+      await expect(list.getByRole("listitem").first()).toHaveText("Name");
+    });
+
+    for (const scroller of ["dialog", "list"] as const) {
+      test(`holding a row at the edge of a scrolling ${scroller} scrolls it`, async ({
+        page,
+      }) => {
+        const list = await openColumns(page);
+        const box = page.getByRole(scroller, { name: "Columns" });
+        await box.evaluate((el) => {
+          el.style.maxHeight = "160px";
+          el.style.overflowY = "auto";
+        });
+        const scrollTop = () => box.evaluate((el) => el.scrollTop);
+        const end = await box.evaluate(
+          (el) => el.scrollHeight - el.clientHeight,
+        );
+        const { y, height } = (await box.boundingBox())!;
+        const grip = (await handle(list, "Name").boundingBox())!;
+        const x = grip.x + grip.width / 2;
+        await page.mouse.move(x, grip.y + grip.height / 2);
+        await page.mouse.down();
+        await page.mouse.move(x, y + height - 2, { steps: 5 });
+        await expect.poll(scrollTop).toBeGreaterThan(end - 2);
+        await page.mouse.up();
+        await expect(list.getByRole("listitem").last()).toHaveText("Name");
+        expect(await scrollTop()).toBeGreaterThan(end - 2);
+
+        const moved = (await handle(list, "Name").boundingBox())!;
+        await page.mouse.move(x, moved.y + moved.height / 2);
+        await page.mouse.down();
+        await page.mouse.move(x, y + 2, { steps: 5 });
+        await expect.poll(scrollTop).toBeLessThan(2);
+        await page.mouse.up();
+        await expect(list.getByRole("listitem").first()).toHaveText("Name");
+      });
+    }
+
+    test("the handle takes touches for itself, so a drag doesn't scroll", async ({
+      page,
+    }) => {
+      const list = await openColumns(page);
+      await expect(handle(list, "Name")).toHaveCSS("touch-action", "none");
+    });
+
     test("arrow keys move the focused row and announce where it went", async ({
       page,
     }) => {

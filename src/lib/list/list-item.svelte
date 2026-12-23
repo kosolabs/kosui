@@ -86,12 +86,14 @@
     aria-labelledby="{id}-handle {id}-headline"
     aria-keyshortcuts="ArrowUp ArrowDown"
     class={cn(
-      "shrink-0 cursor-grab rounded-full p-2 text-m3-on-surface-variant select-none hover:bg-m3-on-surface/8 focus-visible:outline-3 focus-visible:outline-m3-secondary",
+      "shrink-0 cursor-grab touch-none rounded-full p-2 text-m3-on-surface-variant select-none hover:bg-m3-on-surface/8 focus-visible:outline-3 focus-visible:outline-m3-secondary",
       side === "leading" ? "ms-2" : "me-2",
+      dragged && "cursor-grabbing",
     )}
-    draggable="true"
-    ondragstart={(event) => el && reorder.start(event, el, name())}
-    ondragend={() => reorder.end()}
+    onpointerdown={(event) => el && reorder.start(event, el)}
+    onpointermove={(event) => reorder.move(event)}
+    onpointerup={(event) => reorder.drop(event, name())}
+    onpointercancel={(event) => reorder.cancel(event)}
     {onkeydown}
   >
     <GripVertical size={24} />
@@ -101,11 +103,13 @@
 <li
   bind:this={el}
   class={cn(
-    "flex items-center has-[>a:hover,>button:not([draggable]):hover]:bg-m3-on-surface/8",
+    "flex items-center has-[>a:hover,>button:not([aria-keyshortcuts]):hover]:bg-m3-on-surface/8",
     supporting ? "min-h-18" : "min-h-14",
     reorder?.dragging &&
+      !dragged &&
       "transition-[translate] duration-200 ease-out motion-reduce:transition-none",
-    dragged && "relative z-10 bg-m3-surface-container-highest opacity-50",
+    dragged &&
+      "relative z-10 bg-m3-surface-container-highest shadow-elevation-3",
     className,
   )}
   style:translate={offset ? `0 ${offset}px` : undefined}
