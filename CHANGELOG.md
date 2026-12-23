@@ -1,5 +1,17 @@
 # kosui
 
+## [0.17.0](https://github.com/kosolabs/kosui/compare/v0.16.0...v0.17.0) (2026-12-23)
+
+
+### Features
+
+* List rows lift and follow the pointer when dragged ([#384](https://github.com/kosolabs/kosui/issues/384)) ([8902485](https://github.com/kosolabs/kosui/commit/890248573e13a3de1e3cf51db690247e80ccedb5))
+
+
+### Bug Fixes
+
+* Buttons hide at the same moment as their container ([#383](https://github.com/kosolabs/kosui/issues/383)) ([015a0f5](https://github.com/kosolabs/kosui/commit/015a0f555da49ec564732c7154fe753edb967188))
+
 ## [0.16.0](https://github.com/kosolabs/kosui/compare/v0.15.0...v0.16.0) (2026-12-19)
 
 
