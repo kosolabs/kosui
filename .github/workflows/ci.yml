@@ -26,19 +26,28 @@ jobs:
 
   e2e-browser:
     name: e2e (${{ matrix.browser }})
-    runs-on: ubuntu-26.04
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        # Not WebKit: on Linux it renders in software and stops rendering
-        # frames under load, so tests that wait on a frame fail at random.
-        browser: [chromium, firefox]
+        include:
+          - browser: chromium
+            runner: ubuntu-26.04
+          - browser: firefox
+            runner: ubuntu-26.04
+          # On Linux, WebKit renders in software and stops rendering frames
+          # under load, so tests that wait on a frame fail at random.
+          - browser: webkit
+            runner: ${{ vars.USE_STANDBY_RUNNERS && 'standby-macos' || 'macos-latest' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
       - name: Setup pnpm and node
         uses: ./.github/actions/setup-pnpm
+      - name: Turn on Keyboard navigation, so Tab reaches buttons
+        if: runner.os == 'macOS'
+        run: defaults write -g AppleKeyboardUIMode -int 2
       - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
       - run: pnpm test:e2e --project=${{ matrix.browser }}
         env:
