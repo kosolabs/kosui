@@ -1,0 +1,1 @@
+import{n,r}from"./Cbzvd-rd.js";import{t}from"./sp4MCs4t.js";var e={name:`x`,size:24,node:[[`path`,{d:`M18 6 6 18`}],[`path`,{d:`m6 6 12 12`}]]};e.node;var i=new Set([`$$slots`,`$$events`,`$$legacy`]);function a(a,o){let s=n(o,i);t(a,r(()=>s,{get icon(){return e}}))}export{a as t};
