@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   npm:
-    runs-on: ubuntu-26.04
+    runs-on: ${{ vars.USE_STANDBY_RUNNERS && 'standby-linux' || 'ubuntu-26.04' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7.0.1
@@ -33,9 +33,9 @@ jobs:
       matrix:
         include:
           - browser: chromium
-            runner: ubuntu-26.04
+            runner: ${{ vars.USE_STANDBY_RUNNERS && 'standby-linux' || 'ubuntu-26.04' }}
           - browser: firefox
-            runner: ubuntu-26.04
+            runner: ${{ vars.USE_STANDBY_RUNNERS && 'standby-linux' || 'ubuntu-26.04' }}
           # On Linux, WebKit renders in software and stops rendering frames
           # under load, so tests that wait on a frame fail at random.
           - browser: webkit
