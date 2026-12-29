@@ -4,18 +4,18 @@ import pageActionsSource from "./examples/page-actions.svelte?raw";
 
 export const docs: ComponentDocs = {
   intro:
-    "A command palette searches every action in the app and runs one from the keyboard. Register `Action`s in a `Registry`, and `CommandPalette` lists them and runs their keyboard shortcuts. Search matches the start of any word in an action's id, category, name or description, ignoring case and accents.",
+    "A command palette searches every action in the app and runs one from the keyboard. Register `Action`s in a `Registry`, and `CommandPalette` lists them by category and runs their keyboard shortcuts. Search matches the start of any word in an action's id, category, name or description, ignoring case and accents.",
   examples: [
     {
       title: "Registering actions",
       description:
-        "`register` returns a function that unregisters, so return it from an `$effect` to offer an action only while a component or condition is active. Create one `Registry` for the app and share it through context.",
+        "`register` returns a function that unregisters, so return it from an `$effect` to offer an action only while a component or condition is active. Create one `Registry` for the app and share it through context. `categories` keeps File first, whichever component registers last.",
       source: pageActionsSource,
       component: PageActionsExample,
     },
   ],
   accessibility: [
-    "The palette is a modal dialog named by `label`. Its search field is a `combobox` that controls a `listbox` of actions, and the first match is highlighted.",
+    "The palette is a modal dialog named by `label`. Its search field is a `combobox` that controls a `listbox` of actions, in a labelled `group` for each category, and the first match is highlighted.",
     "Down and Up Arrow move the highlight and wrap, Enter or a click runs it, and Escape closes the palette and returns focus to where it was.",
     "Actions with a `selected` state show a check mark and set `aria-checked`. Disabled actions are left out.",
     "Shortcuts without Ctrl, Alt or Command don't run while someone is typing in a text field, so a shortcut like `?` doesn't interrupt typing.",
@@ -29,6 +29,13 @@ export const docs: ComponentDocs = {
           type: "Registry",
           description:
             "The actions to list. Their shortcuts run whenever the palette is mounted.",
+        },
+        {
+          name: "categories",
+          type: "string[]",
+          default: "[]",
+          description:
+            "Categories to list first, in order. The rest follow in the registry's order, and actions without a category come before them all.",
         },
         {
           name: "open",
@@ -76,7 +83,7 @@ export const docs: ComponentDocs = {
           name: "category",
           type: "string",
           description:
-            "Shown before the name, matched by search, and used to group MenuActions.",
+            "The heading the action is listed under, in the palette and in MenuActions. Matched by search.",
         },
         {
           name: "description",

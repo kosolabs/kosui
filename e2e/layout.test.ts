@@ -107,7 +107,7 @@ test.describe("Docs Layout Tests", () => {
     await page.keyboard.type("inputs");
     await expect(palette.getByRole("option")).toHaveCount(9);
     await search.fill("slider");
-    await expect(palette.getByRole("option")).toHaveText(["Inputs: Slider"]);
+    await expect(palette.getByRole("option")).toHaveText(["Slider"]);
     await page.keyboard.press("Enter");
     await expect(palette).toBeHidden();
     await expect(page).toHaveURL(/\/slider$/);
@@ -128,15 +128,15 @@ test.describe("Docs Layout Tests", () => {
     await page.keyboard.press("Enter");
     await page.keyboard.type("theme");
     await expect(palette.getByRole("option")).toHaveText([
-      "Guides: Theme Generator",
-      "Theme: Light",
-      "Theme: Dark",
-      "Theme: System",
+      "Theme Generator",
+      "Light",
+      "Dark",
+      "System",
     ]);
     await expect(
-      palette.getByRole("option", { name: "Theme: System" }),
+      palette.getByRole("option", { name: "System" }),
     ).toHaveAttribute("aria-checked", "true");
-    await palette.getByRole("option", { name: "Theme: Dark" }).click();
+    await palette.getByRole("option", { name: "Dark" }).click();
     await expect(palette).toBeHidden();
     await expect(opener).toBeFocused();
     await expect(html).toHaveClass(/dark/);

@@ -1,5 +1,6 @@
 <script module lang="ts">
   import { events } from "#lib/index.js";
+  import { MenuGroup } from "#lib/menu/index.js";
   import { Modal } from "#lib/modal/index.js";
   import { Shortcut, ShortcutHint } from "#lib/shortcut/index.js";
   import { match } from "#lib/utils.js";
@@ -8,6 +9,7 @@
 
   export type CommandPaletteProps = {
     registry: Registry;
+    categories?: string[];
     open?: boolean;
     query?: string;
     label?: string;
@@ -26,6 +28,7 @@
 <script lang="ts">
   let {
     registry,
+    categories = [],
     open = $bindable(false),
     query = $bindable(""),
     label = "Command palette",
@@ -35,16 +38,39 @@
   const id = $props.id();
   let active = $state(0);
 
-  const actions = $derived(
-    registry.actions.filter(
-      (action) =>
-        action.enabled() &&
-        (match(action.id, query) ||
-          (action.category && match(action.category, query)) ||
-          match(action.name, query) ||
-          match(action.description, query)),
+  const matches = $derived(
+    Map.groupBy(
+      registry.actions.filter(
+        (action) =>
+          action.enabled() &&
+          (match(action.id, query) ||
+            (action.category && match(action.category, query)) ||
+            match(action.name, query) ||
+            match(action.description, query)),
+      ),
+      (action) => action.category,
     ),
   );
+  // Uncategorized actions have no heading, so below a group they'd look like
+  // part of it.
+  const order = $derived([
+    ...new Set([
+      "",
+      ...categories,
+      ...registry.actions.map((action) => action.category),
+    ]),
+  ]);
+  const groups = $derived.by(() => {
+    let start = 0;
+    return order.flatMap((category) => {
+      const actions = matches.get(category);
+      if (!actions) return [];
+      const group = { category, actions, start };
+      start += actions.length;
+      return [group];
+    });
+  });
+  const actions = $derived(groups.flatMap((group) => group.actions));
   const current = $derived(Math.min(active, actions.length - 1));
 
   function run(action: Action) {
@@ -90,6 +116,34 @@
   });
 </script>
 
+{#snippet options(actions: Action[], start: number)}
+  {#each actions as action, offset (action.id)}
+    {@const index = start + offset}
+    <!-- svelte-ignore a11y_click_events_have_key_events -->
+    <div
+      id="{id}-{index}"
+      role="option"
+      tabindex="-1"
+      aria-selected={index === current}
+      aria-checked={action.selected?.()}
+      title={action.description}
+      class="flex min-h-12 cursor-pointer scroll-mt-9 items-center gap-3 rounded-sm px-4 text-sm aria-selected:bg-m3-on-surface/10"
+      onmousedown={(event) => event.preventDefault()}
+      onpointermove={() => (active = index)}
+      onclick={() => run(action)}
+    >
+      <action.icon size={20} class="shrink-0 text-m3-on-surface-variant" />
+      <span class="grow">{action.name}</span>
+      {#if action.selected?.()}
+        <Check size={20} class="shrink-0 text-m3-primary" />
+      {/if}
+      {#if action.shortcut}
+        <ShortcutHint shortcut={action.shortcut} />
+      {/if}
+    </div>
+  {/each}
+{/snippet}
+
 <Modal
   bind:open
   aria-label={label}
@@ -124,34 +178,14 @@
     aria-label={label}
     class="grow overflow-y-auto p-2"
   >
-    {#each actions as action, index (action.id)}
-      <!-- svelte-ignore a11y_click_events_have_key_events -->
-      <div
-        id="{id}-{index}"
-        role="option"
-        tabindex="-1"
-        aria-selected={index === current}
-        aria-checked={action.selected?.()}
-        title={action.description}
-        class="flex min-h-12 cursor-pointer items-center gap-3 rounded-sm px-3 text-sm aria-selected:bg-m3-on-surface/10"
-        onmousedown={(event) => event.preventDefault()}
-        onpointermove={() => (active = index)}
-        onclick={() => run(action)}
-      >
-        <action.icon size={20} class="shrink-0 text-m3-on-surface-variant" />
-        <span class="grow">
-          {#if action.category}
-            <span class="text-m3-on-surface-variant">{action.category}:</span>
-          {/if}
-          {action.name}
-        </span>
-        {#if action.selected?.()}
-          <Check size={20} class="shrink-0 text-m3-primary" />
-        {/if}
-        {#if action.shortcut}
-          <ShortcutHint shortcut={action.shortcut} />
-        {/if}
-      </div>
+    {#each groups as { category, actions, start } (category)}
+      {#if category}
+        <MenuGroup label={category}>
+          {@render options(actions, start)}
+        </MenuGroup>
+      {:else}
+        {@render options(actions, start)}
+      {/if}
     {/each}
   </div>
   <p

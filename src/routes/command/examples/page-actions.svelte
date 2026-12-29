@@ -10,18 +10,18 @@
   $effect(() =>
     registry.register(
       new Action({
-        id: "new-file",
-        category: "File",
-        name: "New file",
-        icon: FilePlus,
-        callback: () => (log = "Created a file"),
-      }),
-      new Action({
         id: "find",
         category: "Edit",
         name: "Find",
         icon: Search,
         callback: () => (log = "Finding"),
+      }),
+      new Action({
+        id: "new-file",
+        category: "File",
+        name: "New file",
+        icon: FilePlus,
+        callback: () => (log = "Created a file"),
       }),
     ),
   );
@@ -50,4 +50,4 @@
   <p class="text-sm" aria-live="polite">{log}</p>
 </div>
 
-<CommandPalette bind:open {registry} />
+<CommandPalette bind:open {registry} categories={["File", "Edit"]} />
