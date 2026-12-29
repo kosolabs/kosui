@@ -94,7 +94,6 @@ test.describe("Badge Component Tests", () => {
   test("the badge stays on its element in a block container", async ({
     page,
   }) => {
-    await page.waitForLoadState("networkidle");
     const wrapper = badge(page).locator("..");
     await wrapper.evaluate((el) => {
       const block = document.createElement("div");
