@@ -2,13 +2,13 @@
 
 > Search every action and run one from the keyboard.
 
-A command palette searches every action in the app and runs one from the keyboard. Register `Action`s in a `Registry`, and `CommandPalette` lists them and runs their keyboard shortcuts. Search matches the start of any word in an action's id, category, name or description, ignoring case and accents.
+A command palette searches every action in the app and runs one from the keyboard. Register `Action`s in a `Registry`, and `CommandPalette` lists them by category and runs their keyboard shortcuts. Search matches the start of any word in an action's id, category, name or description, ignoring case and accents.
 
 ## Examples
 
 ### Registering actions
 
-`register` returns a function that unregisters, so return it from an `$effect` to offer an action only while a component or condition is active. Create one `Registry` for the app and share it through context.
+`register` returns a function that unregisters, so return it from an `$effect` to offer an action only while a component or condition is active. Create one `Registry` for the app and share it through context. `categories` keeps File first, whichever component registers last.
 
 ```svelte
 <script lang="ts">
@@ -23,18 +23,18 @@ A command palette searches every action in the app and runs one from the keyboar
   $effect(() =>
     registry.register(
       new Action({
-        id: "new-file",
-        category: "File",
-        name: "New file",
-        icon: FilePlus,
-        callback: () => (log = "Created a file"),
-      }),
-      new Action({
         id: "find",
         category: "Edit",
         name: "Find",
         icon: Search,
         callback: () => (log = "Finding"),
+      }),
+      new Action({
+        id: "new-file",
+        category: "File",
+        name: "New file",
+        icon: FilePlus,
+        callback: () => (log = "Created a file"),
       }),
     ),
   );
@@ -63,12 +63,12 @@ A command palette searches every action in the app and runs one from the keyboar
   <p class="text-sm" aria-live="polite">{log}</p>
 </div>
 
-<CommandPalette bind:open {registry} />
+<CommandPalette bind:open {registry} categories={["File", "Edit"]} />
 ```
 
 ## Accessibility
 
-- The palette is a modal dialog named by `label`. Its search field is a `combobox` that controls a `listbox` of actions, and the first match is highlighted.
+- The palette is a modal dialog named by `label`. Its search field is a `combobox` that controls a `listbox` of actions, in a labelled `group` for each category, and the first match is highlighted.
 - Down and Up Arrow move the highlight and wrap, Enter or a click runs it, and Escape closes the palette and returns focus to where it was.
 - Actions with a `selected` state show a check mark and set `aria-checked`. Disabled actions are left out.
 - Shortcuts without Ctrl, Alt or Command don't run while someone is typing in a text field, so a shortcut like `?` doesn't interrupt typing.
@@ -80,6 +80,7 @@ A command palette searches every action in the app and runs one from the keyboar
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `registry` | `Registry` |  | The actions to list. Their shortcuts run whenever the palette is mounted. |
+| `categories` | `string[]` | `[]` | Categories to list first, in order. The rest follow in the registry's order, and actions without a category come before them all. |
 | `open` | `boolean` | `false` | Bindable. Whether the palette is showing. |
 | `query` | `string` | `""` | Bindable. The search text, cleared when the palette closes. |
 | `label` | `string` | `"Command palette"` | The dialog's accessible name. |
@@ -92,7 +93,7 @@ A command palette searches every action in the app and runs one from the keyboar
 | `id` | `string` |  | Unique id. |
 | `callback` | `() => void` |  | Runs the action, after the palette closes. |
 | `name` | `string` | `id` | The label in the palette and menus. |
-| `category` | `string` |  | Shown before the name, matched by search, and used to group MenuActions. |
+| `category` | `string` |  | The heading the action is listed under, in the palette and in MenuActions. Matched by search. |
 | `description` | `string` | `name` | Matched by search and shown as a tooltip. |
 | `icon` | `LucideIcon` | `CircleSlash` | Shown before the name. |
 | `shortcut` | `Shortcut` |  | A key combination that runs the action. |
