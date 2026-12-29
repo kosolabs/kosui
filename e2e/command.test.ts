@@ -39,11 +39,19 @@ test.describe("Command Palette Tests", () => {
       - dialog "Command palette":
         - combobox "Search commands" [expanded]
         - listbox "Command palette":
-          - 'option "View: Command palette Command+K" [selected]'
-          - 'option "Share: Copy link Option+L"'
-          - 'option "Help: Keyboard shortcuts Shift+?"'
-          - 'option "Theme: Light" [checked]'
-          - 'option "Theme: Dark"'
+          - group "View":
+            - text: View
+            - option "Command palette Command+K" [selected]
+          - group "Share":
+            - text: Share
+            - option "Copy link Option+L"
+          - group "Help":
+            - text: Help
+            - option "Keyboard shortcuts Shift+?"
+          - group "Theme":
+            - text: Theme
+            - option "Light" [checked]
+            - option "Dark"
     `);
   });
 
@@ -60,11 +68,11 @@ test.describe("Command Palette Tests", () => {
     await open(page);
     await page.keyboard.type("theme");
     await expect(page.getByRole("option")).toHaveCount(2);
-    await expect(await highlighted(page)).toHaveText("Theme: Light");
+    await expect(await highlighted(page)).toHaveText("Light");
     await page.keyboard.press("ArrowDown");
-    await expect(await highlighted(page)).toHaveText("Theme: Dark");
+    await expect(await highlighted(page)).toHaveText("Dark");
     await page.keyboard.press("ArrowDown");
-    await expect(await highlighted(page)).toHaveText("Theme: Light");
+    await expect(await highlighted(page)).toHaveText("Light");
     await page.keyboard.press("ArrowUp");
     await page.keyboard.press("Enter");
     await expect(palette(page)).toBeHidden();
@@ -143,25 +151,39 @@ test.describe("Command Palette Tests", () => {
     await expect(status(page)).toHaveText("Theme: light · Copied link");
   });
 
-  test("actions registered in an effect come and go with it", async ({
+  test("actions registered in an effect join their category's group and leave with it", async ({
     page,
   }) => {
-    await page.getByRole("button", { name: "Show archive" }).click();
-    await page.getByRole("button", { name: "Commands", exact: true }).click();
     const dialog = page.getByRole("dialog", { name: "Command palette" });
-    await expect(dialog.getByRole("option")).toHaveText([
-      "File: Archive",
-      "File: New file",
-      "Edit: Find",
-    ]);
+    const commands = page.getByRole("button", {
+      name: "Commands",
+      exact: true,
+    });
+    await page.getByRole("button", { name: "Show archive" }).click();
+    await commands.click();
+    await expect(
+      dialog.getByRole("group", { name: "File" }).getByRole("option"),
+    ).toHaveText(["Archive", "New file"]);
     await page.keyboard.type("arch");
+    await expect(dialog.getByRole("group")).toHaveCount(1);
     await page.keyboard.press("Enter");
     await expect(page.getByText("Archived", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Hide archive" }).click();
+    await commands.click();
+    await expect(dialog.getByRole("option")).toHaveText(["New file", "Find"]);
+  });
+
+  test("groups follow `categories`, and the arrow keys follow the groups", async ({
+    page,
+  }) => {
     await page.getByRole("button", { name: "Commands", exact: true }).click();
-    await expect(dialog.getByRole("option")).toHaveText([
-      "File: New file",
-      "Edit: Find",
-    ]);
+    await expect(
+      palette(page).getByRole("group").getByRole("option"),
+    ).toHaveText(["New file", "Find"]);
+    await expect(await highlighted(page)).toHaveText("New file");
+    await page.keyboard.press("ArrowDown");
+    await expect(await highlighted(page)).toHaveText("Find");
+    await page.keyboard.press("Enter");
+    await expect(page.getByText("Finding", { exact: true })).toBeVisible();
   });
 });
