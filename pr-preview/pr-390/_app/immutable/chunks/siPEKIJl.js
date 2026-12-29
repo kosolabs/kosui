@@ -1,0 +1,60 @@
+import{n as e}from"./BLXQ4ufn.js";import{$,Dt as c,E as de,Et as i,G,L,O,P,Q,U as t,W,_,_t as p,a,bt as h,d,et as f,j,mt as y,n as b,nt as x,pt as S,r,rt as w,t as T,tt as E,u,ut as s,wt as k,xt as A,z as n}from"./Cbzvd-rd.js";import{C,n as N,v}from"./BggvQJ47.js";import{t as F}from"./sp4MCs4t.js";import{t as ee}from"./B2GvhzsC.js";import{t as I}from"./DGORHkK4.js";import{n as o,t as R}from"./D82oZw_s.js";var z={name:`eraser`,size:24,node:[[`path`,{d:`M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21`}],[`path`,{d:`m5.082 11.09 8.828 8.828`}]]};z.node;var B=new Set([`$$slots`,`$$events`,`$$legacy`]);function V(e,t){let n=b(t,B);F(e,r(()=>n,{get icon(){return z}}))}var H={name:`grip-horizontal`,size:24,node:[[`circle`,{cx:`12`,cy:`9`,r:`1`}],[`circle`,{cx:`19`,cy:`9`,r:`1`}],[`circle`,{cx:`5`,cy:`9`,r:`1`}],[`circle`,{cx:`12`,cy:`15`,r:`1`}],[`circle`,{cx:`19`,cy:`15`,r:`1`}],[`circle`,{cx:`5`,cy:`15`,r:`1`}]]};H.node;var U=new Set([`$$slots`,`$$events`,`$$legacy`]),g={name:`highlighter`,size:24,node:[[`path`,{d:`m9 11-6 6v3h9l3-3`}],[`path`,{d:`m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4`}]]};g.node;var m=new Set([`$$slots`,`$$events`,`$$legacy`]);function K(e,t){let n=b(t,m);F(e,r(()=>n,{get icon(){return g}}))}var q={name:`pen`,size:24,node:[[`path`,{d:`M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z`}]],aliases:[`edit-2`]};q.node;var te=new Set([`$$slots`,`$$events`,`$$legacy`]);function ne(e,t){let n=b(t,te);F(e,r(()=>n,{get icon(){return q}}))}var J={name:`undo-2`,size:24,node:[[`path`,{d:`M9 14 4 9l5-5`}],[`path`,{d:`M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11`}]]};J.node;var re=new Set([`$$slots`,`$$events`,`$$legacy`]);function Y(e,t){let n=b(t,re);F(e,r(()=>n,{get icon(){return J}}))}var X=[{x:0,y:0},{x:.5,y:0},{x:1,y:0},{x:0,y:.5},{x:1,y:.5},{x:0,y:1},{x:.5,y:1},{x:1,y:1}],ie=.1,ae={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};function Z(e,t){return t>0?Math.min(Math.max(e/t,0),1):0}var oe=new Set([`$$slots`,`$$events`,`$$legacy`,`place`,`snaps`,`shape`,`orientation`,`el`,`class`,`children`]),se=n(`<div class="pointer-events-none fixed top-[calc(1rem+env(safe-area-inset-top))] right-[calc(1rem+env(safe-area-inset-right))] bottom-[calc(1rem+env(safe-area-inset-bottom))] left-[calc(1rem+env(safe-area-inset-left))] z-10"><div><button type="button" aria-label="Move toolbar" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight"><!></button> <!></div></div>`);function l(e,t){A(t,!0);let n=T(t,`place`,31,()=>x({x:.5,y:1})),M=T(t,`snaps`,3,X),i=T(t,`shape`,3,`full`),P=T(t,`orientation`,3,`horizontal`),$=T(t,`el`,15),f=b(t,oe),k=y(void 0),N=y(void 0),I=p(()=>w(N)?.place??n()),o=p(()=>P()===`auto`?function(e){return Math.abs(e.x-.5)>.25?`vertical`:`horizontal`}(n()):P());var R=se(),z=Q(R);d(z,e=>({role:`toolbar`,"aria-orientation":w(o),class:e,...f,[u]:{left:`${100*w(I).x}%`,top:`${100*w(I).y}%`,translate:`${-100*w(I).x}% ${-100*w(I).y}%`}}),[()=>C(`pointer-events-auto absolute flex items-center gap-1 bg-m3-surface-container p-1 shadow-elevation-3`,v({shape:i()}),w(o)===`vertical`&&`flex-col`,!w(N)&&`transition-[left,top,translate] duration-200 ease-out motion-reduce:transition-none`,t.class)]);var B=Q(z),V=Q(B),g=e=>{{let t=b({size:20},U);F(e,r(()=>t,{get icon(){return H}}))}},m=e=>{ee(e,{size:20})};O(V,e=>{w(o)===`vertical`?e(g):e(m,-1)}),c(B);var K=E(B,2);j(K,()=>t.children,()=>w(o)),c(z),a(z,e=>$(e),()=>$()),c(R),a(R,e=>S(k,e),()=>w(k)),s(e=>_(B,1,e),[()=>de(C(`cursor-grab touch-none p-1 text-m3-on-surface-variant focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-m3-secondary`,v({shape:i()}),w(N)&&`cursor-grabbing`))]),W(`pointerdown`,B,function(e){if(w(N)||e.button!==0||!$()||!w(k))return;e.currentTarget.setPointerCapture(e.pointerId);let t=$().getBoundingClientRect(),M=w(k).getBoundingClientRect();S(N,{pointerId:e.pointerId,grab:{x:e.clientX-t.left,y:e.clientY-t.top},area:M,room:{x:Math.max(M.width-t.width,0),y:Math.max(M.height-t.height,0)},place:n()},!0)}),W(`pointermove`,B,function(e){e.pointerId===w(N)?.pointerId&&(w(N).place={x:Z(e.clientX-w(N).grab.x-w(N).area.left,w(N).room.x),y:Z(e.clientY-w(N).grab.y-w(N).area.top,w(N).room.y)})}),W(`pointerup`,B,function(e){if(e.pointerId!==w(N)?.pointerId)return;let t=document.documentElement;n(function(e,t,n){let M=t=>Math.hypot((t.x-e.x)*n.x,(t.y-e.y)*n.y);return{...t.reduce((e,t)=>!e||M(t)<M(e)?t:e,void 0)??e}}(w(N).place,M(),{x:t.clientWidth,y:t.clientHeight})),S(N,void 0)}),G(`pointercancel`,B,function(e){e.pointerId===w(N)?.pointerId&&S(N,void 0)}),W(`keydown`,B,function(e){let t=ae[e.key];t&&(e.preventDefault(),n(function(e,t,n,M){if(t.length===0){let t=(e,t)=>Math.min(Math.max(e+t*ie,0),1);return{x:t(e.x,n),y:t(e.y,M)}}let i=t=>(t.x-e.x)*n+(t.y-e.y)*M,G=t=>i(t)+2*(Math.abs((t.x-e.x)*M)+Math.abs((t.y-e.y)*n));return{...t.filter(e=>i(e)>1e-6).reduce((e,t)=>!e||G(t)<G(e)?t:e,void 0)??e}}(n(),M(),...t)))}),L(e,R),h()}t([`pointerdown`,`pointermove`,`pointerup`,`keydown`]);var ce=n(`<!> <!> <!>`,1),le=n(`<!> <!>`,1),ue=n(`<div class="flex flex-col items-center gap-4"><label class="flex items-center gap-3 text-sm"><!> Show the palette</label> <p class="text-sm" aria-live="polite"> </p></div> <!>`,1),M=e({docs:()=>D}),D={intro:"A floating toolbar holds an app's tools above its content, like the pens in a drawing app. It's Material 3's floating toolbar, and like the tool palette on an iPad, people can drag it by its grip. When they let go, it snaps to the nearest corner or the middle of an edge, so it doesn't settle over their work. The app can choose other places to snap to, or turn snapping off. It stays 16 pixels inside the window, and keeps its corner when the window changes shape, like when a tablet turns. When a page sets `viewport-fit=cover`, it stays clear of the notch and the home indicator.",examples:[{title:`An ink palette`,description:"`place` is where the toolbar sits, from 0 to 1 across and down the room the window leaves it, so `{ x: 0.5, y: 1 }` is the bottom center. It changes when a drag ends or an arrow key moves the toolbar, not on every move, so bind it with a getter and setter to save it, here in `localStorage`. To show or hide the toolbar, render it or don't. This palette leaves out the snaps along the top, so it never covers the site's header. With `orientation=\"auto\"`, it's vertical anywhere on the left or right side. The `children` snippet receives the orientation, so the Button Group inside can turn with it.",source:`<script lang="ts">
+  import {
+    Button,
+    FLOATING_TOOLBAR_SNAPS,
+    FloatingToolbar,
+    Switch,
+    ToggleButton,
+    ButtonGroup,
+  } from "#lib/index.js";
+  import { Eraser, Highlighter, Pen, Undo2 } from "@lucide/svelte";
+
+  const KEY = "kosui-example.palette";
+  const BELOW_THE_HEADER = FLOATING_TOOLBAR_SNAPS.filter(({ y }) => y > 0);
+
+  let place = $state(
+    JSON.parse(localStorage.getItem(KEY) ?? "null") ?? { x: 1, y: 0.5 },
+  );
+  let shown = $state(false);
+  let tool = $state("pen");
+
+  function keep(to: { x: number; y: number }) {
+    place = to;
+    localStorage.setItem(KEY, JSON.stringify(to));
+  }
+<\/script>
+
+<div class="flex flex-col items-center gap-4">
+  <label class="flex items-center gap-3 text-sm">
+    <Switch bind:checked={shown} />
+    Show the palette
+  </label>
+  <p class="text-sm" aria-live="polite">
+    Kept place: x {place.x}, y {place.y}
+  </p>
+</div>
+
+{#if shown}
+  <FloatingToolbar
+    aria-label="Palette"
+    orientation="auto"
+    snaps={BELOW_THE_HEADER}
+    bind:place={() => place, keep}
+  >
+    {#snippet children(orientation)}
+      <ButtonGroup bind:value={tool} {orientation} aria-label="Tool">
+        <ToggleButton value="pen" aria-label="Pen">
+          <Pen size={18} />
+        </ToggleButton>
+        <ToggleButton value="highlighter" aria-label="Highlighter">
+          <Highlighter size={18} />
+        </ToggleButton>
+        <ToggleButton value="eraser" aria-label="Eraser">
+          <Eraser size={18} />
+        </ToggleButton>
+      </ButtonGroup>
+      <Button variant="plain" icon={Undo2} tooltip="Undo" />
+    {/snippet}
+  </FloatingToolbar>
+{/if}
+`,component:function(e,t){A(t,!0);let n=`kosui-example.palette`,M=X.filter(({y:e})=>e>0),G=y(x(JSON.parse(localStorage.getItem(n)??`null`)??{x:1,y:.5})),W=y(!1),_=y(`pen`);function p(e){S(G,e,!0),localStorage.setItem(n,JSON.stringify(e))}var a=ue(),d=$(a),j=Q(d),b=Q(j);I(b,{get checked(){return w(W)},set checked(e){S(W,e,!0)}}),i(),c(j);var r=E(j,2),T=f(r);c(d);var u=E(d,2),C=e=>{var t=p;l(e,{"aria-label":`Palette`,orientation:`auto`,get snaps(){return M},get place(){return w(G)},set place(e){t(e)},children:(e,t=k)=>{var n=le(),M=$(n);o(M,{get orientation(){return t()},"aria-label":`Tool`,get value(){return w(_)},set value(e){S(_,e,!0)},children:(e,t)=>{var n=ce(),M=$(n);R(M,{value:`pen`,"aria-label":`Pen`,children:(e,t)=>{ne(e,{size:18})},$$slots:{default:!0}});var i=E(M,2);R(i,{value:`highlighter`,"aria-label":`Highlighter`,children:(e,t)=>{K(e,{size:18})},$$slots:{default:!0}});var G=E(i,2);R(G,{value:`eraser`,"aria-label":`Eraser`,children:(e,t)=>{V(e,{size:18})},$$slots:{default:!0}}),L(e,n)},$$slots:{default:!0}});var i=E(M,2);N(i,{variant:`plain`,get icon(){return Y},tooltip:`Undo`}),L(e,n)},$$slots:{default:!0}})};O(u,e=>{w(W)&&e(C)}),s(()=>P(T,`Kept place: x ${w(G).x??``}, y ${w(G).y??``}`)),L(e,a),h()}}],accessibility:['FloatingToolbar is a `role="toolbar"`. Give it a name with `aria-label`, like "Ink" or "Formatting".',`The grip is a button named "Move toolbar". With it focused, the arrow keys move the toolbar to the next snap in that direction, or a tenth of the way across without snaps, so it can be moved without a mouse.`,`Tab moves to the grip and then to each control in order.`,"The toolbar's `aria-orientation` says whether it's a row or a column, including when `auto` turns it.",`Only the grip drags the toolbar, and only with the pointer that pressed it, so a pen or another finger keeps working on the page underneath.`,`With reduced motion, the toolbar snaps into place without sliding.`],api:[{rows:[{name:`children`,type:`Snippet<[orientation]>`,description:'The toolbar\'s controls, after the grip. It receives the toolbar\'s orientation, `"horizontal"` or `"vertical"`, to pass to controls like Button Group.'},{name:`place`,type:`{ x: number; y: number }`,default:`{ x: 0.5, y: 1 }`,description:`Bindable. Where the toolbar sits, from 0 to 1 across and down the room the window leaves it. Dragging and the arrow keys set it.`},{name:`snaps`,type:`{ x: number; y: number }[]`,default:`FLOATING_TOOLBAR_SNAPS`,description:"The places the toolbar snaps to when it's dropped, as `place` values. The default, exported as `FLOATING_TOOLBAR_SNAPS`, is the four corners and the middle of each edge; filter it to keep the toolbar off something. Pass `[]` to turn snapping off, so the toolbar stays where it's dropped."},{name:`shape`,type:`"none" | "xs" | "sm" | "md" | "lg" | "xl" | "full"`,default:`"full"`,description:`The toolbar's corner radius. The default is Material 3's floating toolbar shape.`},{name:`orientation`,type:`"horizontal" | "vertical" | "auto"`,default:`"horizontal"`,description:"Whether the controls sit in a row or a column. With `auto`, the toolbar is a column on the left and right sides, corners included, and a row in the middle of the top and bottom. It turns when it's dropped or moved, not while it's dragged."},{name:`el`,type:`HTMLElement`,description:"Bindable. The toolbar's `<div>`."},{name:`class`,type:`ClassValue`,description:"Classes for the toolbar's `<div>`."}],note:"Every other attribute, event handler and attachment passes through to the toolbar's `<div>`."}]};export{Y as a,X as i,M as n,l as r,D as t};
