@@ -26,9 +26,11 @@ For other dragging, like dropping items into other items, use the browser's drag
 
 ## Platform Features
 
-Before you hand-roll something the platform might do, or say that a browser can't do something, look the feature up with `pnpm baseline <words>`, which searches [web-features](https://github.com/web-platform-dx/web-features). If it's Baseline, use it. Baseline means every core browser has the feature, not that it works well with touch, so still try it on a phone.
+Before you hand-roll something the platform might do, or say that a browser can't do something, look the feature up with `pnpm baseline <words>`, which searches [web-features](https://github.com/web-platform-dx/web-features). If it's Baseline, use it. Baseline means the current version of every core browser has the feature, not that it works well with touch, so still try it on a phone, nor that the oldest Safari we support has it, so compare the Safari version `pnpm baseline` prints with the one in the README's Design Philosophy.
 
-When you do hand-roll something because a feature isn't Baseline, add it to `WORKAROUNDS` in `src/workarounds.test.ts` with its web-features id. The test fails once the feature becomes Baseline, so we know to adopt it.
+When that Safari lacks a feature and the component doesn't work without it, polyfill it as an attachment on the component's own element, which does nothing in browsers with the feature. Don't patch globals, since apps share them. Playwright's browsers all have the feature, so test the polyfill by hiding the feature from its check, as `e2e/popover.test.ts` does, and try it in an iOS 18 simulator.
+
+Add anything you hand-roll or polyfill to `WORKAROUNDS` in `src/workarounds.test.ts` with its web-features id. The test fails when it's time to change it: once the feature becomes Baseline for something hand-rolled, and once the oldest Safari we support has it for a polyfill.
 
 ## Dropdown Lists
 

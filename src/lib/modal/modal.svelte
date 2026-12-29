@@ -7,6 +7,7 @@
   import type { HTMLDialogAttributes } from "svelte/elements";
   import { prefersReducedMotion } from "svelte/motion";
   import { scale, type TransitionConfig } from "svelte/transition";
+  import { polyfillClosedBy } from "./closed-by.js";
   import { closeLayer, openLayer } from "./layers.svelte.js";
 
   export type ModalProps = {
@@ -42,19 +43,7 @@
     if (open) event.stopImmediatePropagation();
   }
 
-  let pressedBackdrop = false;
   let focused: HTMLElement | undefined;
-
-  function isOnBackdrop(event: MouseEvent) {
-    if (!el || event.target !== el) return false;
-    const rect = el.getBoundingClientRect();
-    return (
-      event.clientX < rect.left ||
-      event.clientX > rect.right ||
-      event.clientY < rect.top ||
-      event.clientY > rect.bottom
-    );
-  }
 
   function dismiss() {
     if (!open) return;
@@ -65,14 +54,6 @@
   function oncancel(event: Event) {
     event.preventDefault();
     dismiss();
-  }
-
-  function onpointerdown(event: PointerEvent) {
-    pressedBackdrop = isOnBackdrop(event);
-  }
-
-  function onclick(event: MouseEvent) {
-    if (pressedBackdrop && isOnBackdrop(event)) dismiss();
   }
 
   function onfocusin(event: FocusEvent) {
@@ -106,11 +87,11 @@
       baseClasses({ shape }),
       className,
     )}
+    closedby="any"
     transition:transition
+    {@attach polyfillClosedBy}
     {...mergeProps(restProps, {
       oncancel,
-      onpointerdown,
-      onclick,
       onfocusin,
       onintrostart,
       onoutrostart: () => el?.setAttribute("data-closing", ""),

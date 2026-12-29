@@ -27,7 +27,7 @@
   bind:this={el}
   class={cn(
     "sticky top-0 z-10 box-content flex h-16 shrink-0 items-center gap-1 bg-m3-surface px-2 pt-[env(safe-area-inset-top)] pr-[calc(0.5rem+env(safe-area-inset-right))] pl-[calc(0.5rem+env(safe-area-inset-left))] text-m3-on-surface",
-    "[animation-duration:auto] [animation-fill-mode:both] [animation-name:m3-scrolled-under] [animation-range:0_1rem] [animation-timeline:scroll()] [animation-timing-function:linear]",
+    "[animation-duration:auto] [animation-fill-mode:both] [animation-range:0_1rem] [animation-timeline:scroll()] [animation-timing-function:linear] supports-[animation-timeline:scroll()]:[animation-name:m3-scrolled-under]",
     className,
   )}
   {...restProps}
