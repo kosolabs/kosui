@@ -37,7 +37,7 @@
   <thead>
     <tr>
       {#each COLUMNS as column (column.key)}
-        {@const Arrow = sort.ascending ? ArrowUp : ArrowDown}
+        {const Arrow = $derived(sort.ascending ? ArrowUp : ArrowDown)}
         <th
           scope="col"
           aria-sort={sort.by === column.key

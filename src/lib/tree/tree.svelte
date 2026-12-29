@@ -94,7 +94,7 @@
   })}
 >
   {#each tree.rows as row, index (row.key)}
-    {@const line = tree.dropLine(index)}
+    {const line = $derived(tree.dropLine(index))}
     <li
       role="treeitem"
       aria-level={row.level}

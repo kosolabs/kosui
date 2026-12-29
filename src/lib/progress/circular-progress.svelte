@@ -57,8 +57,13 @@
   aria-valuenow={fraction === undefined
     ? undefined
     : Math.round(fraction * 100)}
-  class={cn("shrink-0", SIZES[size], baseClasses({ color }), className)}
-  class:spin={fraction === undefined}
+  class={cn(
+    "shrink-0",
+    SIZES[size],
+    baseClasses({ color }),
+    fraction === undefined && "spin",
+    className,
+  )}
   {...restProps}
 >
   <circle
