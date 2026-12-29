@@ -1,0 +1,75 @@
+import{n as e}from"./BLXQ4ufn.js";import{$ as t,B as n,Dt as r,Et as i,F as a,H as o,K as s,M as c,R as l,U as u,_t as d,a as f,bt as p,d as m,dt as h,et as g,ht as _,it as v,mt as y,n as b,nt as x,p as S,t as C,tt as w,vt as T,w as E,xt as D}from"./DLTnKaJ4.js";import{C as O,n as k,x as A}from"./r7CXi_Cf.js";var[j,M]=T(),N={xs:`size-4`,sm:`size-5`,md:`size-5.5`,lg:`size-6.5`,xl:`size-7.5`},P={primary:`text-m3-primary`,secondary:`text-m3-secondary`,tertiary:`text-m3-tertiary`,error:`text-m3-error ring-current`,plain:`text-m3-on-surface`,inherit:`ring-current`},F=new Set([`$$slots`,`$$events`,`$$legacy`,`value`,`el`,`class`]),I=n(`<input/>`);function L(e,t){D(t,!0);let n=C(t,`el`,15),r=b(t,F),i=j();var a=I();m(a,(e,n,r)=>({type:`radio`,name:i.name,value:e,checked:i.value===t.value,class:n,...r}),[()=>String(t.value),()=>O(`relative inline-block shrink-0 cursor-pointer appearance-none rounded-full align-middle ring-2 ring-m3-on-surface-variant ring-inset before:absolute before:inset-1/4 before:scale-0 before:rounded-full before:bg-current checked:ring-current checked:before:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current disabled:cursor-not-allowed disabled:opacity-38 motion-safe:checked:before:transition-transform motion-safe:checked:before:duration-300 motion-safe:checked:before:ease-out`,P[i.color],N[i.size],t.class),()=>A(r,{onchange:()=>i.select(t.value)})],void 0,void 0,void 0,!0),f(a,e=>n(e),()=>n()),l(e,a),p()}var R=new Set([`$$slots`,`$$events`,`$$legacy`,`value`,`onChange`,`name`,`children`,`el`,`class`,`color`,`size`]),z=n(`<fieldset><!></fieldset>`);function B(e,n){let i=o();D(n,!0);let a=C(n,`value`,15),s=C(n,`el`,15),u=C(n,`color`,3,`primary`),d=C(n,`size`,3,`sm`),h=b(n,R);M({get value(){return a()},get name(){return n.name??i},get color(){return u()},get size(){return d()},select(e){a(e),n.onChange?.(e)}});var g=z();m(g,e=>({role:`radiogroup`,class:e,...h}),[()=>O(`flex flex-col gap-3`,n.class)]);var _=t(g);c(_,()=>n.children),r(g),f(g,e=>s(e),()=>s()),l(e,g),p()}var V=n(`<label class="flex items-center gap-3 text-sm"><!> </label>`),H=n(`<legend class="mb-3 text-sm font-medium">Size (required)</legend> <!>`,1),U=n(`<form class="flex w-full max-w-sm flex-col gap-3"><!> <!> <p class="text-sm" aria-live="polite"> </p></form>`),W=n(`<div class="flex items-start gap-3"><!> <div><label class="block text-sm font-medium"> </label> <p class="text-xs text-m3-on-surface-variant"> </p></div></div>`),G=n(`<legend class="mb-3 text-sm font-medium">Plan</legend> <!> <p class="text-sm" aria-live="polite"> </p>`,1),K=e({docs:()=>q}),q={intro:`Radio groups pick one option from a list, usually in a form, where options can have longer labels and explanations. For a few short options that take effect right away, like a view or a mode, use a [Button Group](/button-group).`,examples:[{title:`Options with explanations`,description:"Name each radio with a `<label>` and connect its explanation with `aria-describedby`.",source:`<script lang="ts">
+  import { Radio, RadioGroup } from "#lib/index.js";
+
+  const PLANS = [
+    { value: "free", label: "Free", hint: "Up to three projects." },
+    {
+      value: "pro",
+      label: "Pro",
+      hint: "Unlimited projects and history, $8 a month.",
+    },
+    {
+      value: "team",
+      label: "Team",
+      hint: "Everything in Pro, plus shared billing, $20 a month.",
+    },
+  ];
+
+  const id = $props.id();
+  let plan = $state("free");
+<\/script>
+
+<RadioGroup bind:value={plan} class="w-full max-w-sm">
+  <legend class="mb-3 text-sm font-medium">Plan</legend>
+  {#each PLANS as option (option.value)}
+    <div class="flex items-start gap-3">
+      <Radio
+        value={option.value}
+        id="{id}-{option.value}"
+        aria-describedby="{id}-{option.value}-hint"
+      />
+      <div>
+        <label for="{id}-{option.value}" class="block text-sm font-medium">
+          {option.label}
+        </label>
+        <p
+          id="{id}-{option.value}-hint"
+          class="text-xs text-m3-on-surface-variant"
+        >
+          {option.hint}
+        </p>
+      </div>
+    </div>
+  {/each}
+  <p class="text-sm" aria-live="polite">Plan: {plan}</p>
+</RadioGroup>
+`,component:function(e){let n=o(),i=[{value:`free`,label:`Free`,hint:`Up to three projects.`},{value:`pro`,label:`Pro`,hint:`Unlimited projects and history, $8 a month.`},{value:`team`,label:`Team`,hint:`Everything in Pro, plus shared billing, $20 a month.`}],s=_(`free`);B(e,{class:`w-full max-w-sm`,get value(){return v(s)},set value(e){y(s,e,!0)},children:(e,o)=>{var c=G(),u=x(g(c),2);E(u,17,()=>i,e=>e.value,(e,i)=>{var o=W(),s=t(o);L(s,{get value(){return v(i).value},get id(){return`${n}-${v(i).value??``}`},get"aria-describedby"(){return`${n}-${v(i).value??``}-hint`}});var c=x(s,2),u=t(c),d=w(u,!0),f=x(u,2),p=w(f,!0);r(c),r(o),h(()=>{S(u,`for`,`${n}-${v(i).value??``}`),a(d,v(i).label),S(f,`id`,`${n}-${v(i).value??``}-hint`),a(p,v(i).hint)}),l(e,o)});var d=x(u,2),f=w(d);h(()=>a(f,`Plan: ${v(s)??``}`)),l(e,c)},$$slots:{default:!0}})}},{title:`In a form`,description:"With a `name`, the group submits its value with a form. Put `required` on its radios to make choosing one required.",source:`<script lang="ts">
+  import { Button, Radio, RadioGroup } from "#lib/index.js";
+
+  const SIZES = ["Small", "Medium", "Large"];
+
+  let submitted: string | undefined = $state();
+<\/script>
+
+<form
+  class="flex w-full max-w-sm flex-col gap-3"
+  onsubmit={(event) => {
+    event.preventDefault();
+    submitted = new FormData(event.currentTarget).get("size")?.toString();
+  }}
+>
+  <RadioGroup name="size">
+    <legend class="mb-3 text-sm font-medium">Size (required)</legend>
+    {#each SIZES as size (size)}
+      <label class="flex items-center gap-3 text-sm">
+        <Radio value={size.toLowerCase()} required />
+        {size}
+      </label>
+    {/each}
+  </RadioGroup>
+  <Button type="submit" variant="filled" class="self-start">Add to cart</Button>
+  <p class="text-sm" aria-live="polite">
+    {submitted ? \`Submitted size=\${submitted}\` : "Not submitted yet"}
+  </p>
+</form>
+`,component:function(e,n){D(n,!0);let o=[`Small`,`Medium`,`Large`],c=_(void 0);var f=U(),m=t(f);B(m,{name:`size`,children:(e,n)=>{var i=H(),s=x(g(i),2);E(s,16,()=>o,e=>e,(e,n)=>{var i=V(),o=t(i);{let e=d(()=>n.toLowerCase());L(o,{get value(){return v(e)},required:!0})}var s=x(o);r(i),h(()=>a(s,` ${n??``}`)),l(e,i)}),l(e,i)},$$slots:{default:!0}});var b=x(m,2);k(b,{type:`submit`,variant:`filled`,class:`self-start`,children:(e,t)=>{i();var n=u(`Add to cart`);l(e,n)},$$slots:{default:!0}});var S=x(b,2),C=w(S,!0);r(f),h(()=>a(C,v(c)?`Submitted size=${v(c)}`:`Not submitted yet`)),s(`submit`,f,e=>{e.preventDefault(),y(c,new FormData(e.currentTarget).get(`size`)?.toString(),!0)}),l(e,f),p()}}],accessibility:["A radio group is a `<fieldset>` with the `radiogroup` role, holding native radio buttons. Tab moves into the group once, onto the chosen radio, and the arrow keys move between radios and choose them.","Name the group with a `<legend>` as its first child, and each radio with a `<label>`. Wrap the radio and its text in the `<label>`, so clicking the text chooses it too and the target is bigger than the circle.",`Unchosen, the ring contrasts at least 3:1 with the page; chosen, it takes the group's color and gains a dot, so it doesn't rely on color alone.`,"`disabled` on the group disables every radio in it, as it does on any `<fieldset>`."],api:[{name:`RadioGroup`,rows:[{name:`value`,type:`T`,description:`Bindable. The chosen radio's value.`},{name:`onChange`,type:`(value: T) => void`,description:`Called when someone chooses a radio.`},{name:`name`,type:`string`,description:`The name the value submits under in a form. Without it, the group has a generated name.`},{name:`color`,type:`"primary" | "secondary" | "tertiary" | "error" | "plain" | "inherit"`,default:`"primary"`,description:`The color of the chosen radio. Error and inherit color the unchosen rings too. Plain uses your theme's neutral text color, and inherit the surrounding text color.`},{name:`size`,type:`"xs" | "sm" | "md" | "lg" | "xl"`,default:`"sm"`,description:`Each radio, 16, 20, 22, 26 or 30 pixels across, sits inside the shared row of the same size.`},{name:`el`,type:`HTMLFieldSetElement`,description:"Bindable. The group's `<fieldset>`."},{name:`class`,type:`ClassValue`,description:"Classes for the group, a column by default. Use `flex-row` to lay the radios out in a row."}],note:"Every other attribute, event handler and attachment passes through to the `<fieldset>`, including `disabled`."},{name:`Radio`,rows:[{name:`value`,type:`T`,description:`The value the group takes when this radio is chosen.`},{name:`el`,type:`HTMLInputElement`,description:"Bindable. The radio `<input>`."},{name:`class`,type:`ClassValue`,description:`Classes for the radio. Your classes override the radio's.`}],note:"Every other attribute, event handler and attachment passes through to the `<input>`, including `required`, `disabled` and `aria-describedby`."}]};export{L as i,K as n,B as r,q as t};
