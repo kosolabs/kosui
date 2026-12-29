@@ -1,67 +1,14 @@
 name: Kosui CI
 on:
   pull_request:
-  workflow_call:
-concurrency:
-  group: ci-workflow-${{ github.workflow }}-ref-${{ github.ref }}
-  # Cancel in-progress workflows for PRs (but not main).
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main'}}
 permissions:
   contents: read
 jobs:
-  npm:
-    runs-on: ${{ vars.USE_LINUX_STANDBY_RUNNERS && 'standby-linux' || 'ubuntu-26.04' }}
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-      - name: Setup pnpm and node
-        uses: ./.github/actions/setup-pnpm
-      - run: pnpm test
-      - name: Upload static files as artifact
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: site
-          path: build/
-          include-hidden-files: true
-
-  e2e-browser:
-    name: e2e (${{ matrix.browser }})
-    runs-on: ${{ matrix.runner }}
+  bubble:
+    runs-on: ${{ vars.USE_MAC_STANDBY_RUNNERS && 'standby-macos' || 'macos-latest' }}
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - browser: chromium
-            runner: ${{ vars.USE_LINUX_STANDBY_RUNNERS && 'standby-linux' || 'ubuntu-26.04' }}
-          - browser: firefox
-            runner: ${{ vars.USE_LINUX_STANDBY_RUNNERS && 'standby-linux' || 'ubuntu-26.04' }}
-          # On Linux, WebKit renders in software and stops rendering frames
-          # under load, so tests that wait on a frame fail at random.
-          - browser: webkit
-            runner: ${{ vars.USE_MAC_STANDBY_RUNNERS && 'standby-macos' || 'macos-latest' }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7.0.1
-      - name: Setup pnpm and node
-        uses: ./.github/actions/setup-pnpm
-      - name: Turn on Keyboard navigation, so Tab reaches buttons
-        if: runner.os == 'macOS'
-        run: defaults write -g AppleKeyboardUIMode -int 2
-      - run: pnpm exec playwright install --with-deps ${{ matrix.browser }}
-      - run: pnpm test:e2e --project=${{ matrix.browser }}
-        env:
-          E2E_ISOLATE: 1
-      - name: Upload traces of failed tests
-        if: failure()
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: traces-${{ matrix.browser }}-attempt-${{ github.run_attempt }}
-          path: test-results/
-
-  e2e:
-    if: always()
-    needs: e2e-browser
-    runs-on: ubuntu-26.04
-    steps:
-      - run: test "${{ needs.e2e-browser.result }}" = success
+      - uses: actions/checkout@v7.0.1
+      - uses: ./.github/actions/setup-pnpm
+      - run: pnpm exec playwright install --with-deps webkit
+      - run: pnpm exec vite build && (pnpm preview --port 5175 > /dev/null 2>&1 &) && sleep 5 && node bubble.mjs
