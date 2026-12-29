@@ -110,7 +110,7 @@
   placement="bottom-start"
   id="{id}-listbox"
   role="listbox"
-  class="m3-menu min-w-[anchor-size(width)]"
+  class="m3-menu min-w-[var(--anchor-width,anchor-size(width))]"
 >
   {#each options as option, index (index)}
     <!-- svelte-ignore a11y_click_events_have_key_events -->

@@ -11,6 +11,11 @@
   import { prefersReducedMotion } from "svelte/motion";
   import type { HTMLAttributes } from "svelte/elements";
   import { scale } from "svelte/transition";
+  import {
+    polyfillAnchor,
+    supportsAnchorPositioning,
+    type Align,
+  } from "./anchor.js";
 
   type Side = "top" | "right" | "bottom" | "left";
   export type PopoverPlacement = Side | `${Side}-start` | `${Side}-end`;
@@ -38,6 +43,21 @@
     right: "right span-all",
     "right-start": "right span-bottom",
     "right-end": "right span-top",
+  };
+
+  const ALIGNS: Record<PopoverPlacement, [x: Align, y: Align]> = {
+    top: ["center", "before"],
+    "top-start": ["start", "before"],
+    "top-end": ["end", "before"],
+    bottom: ["center", "after"],
+    "bottom-start": ["start", "after"],
+    "bottom-end": ["end", "after"],
+    left: ["before", "center"],
+    "left-start": ["before", "start"],
+    "left-end": ["before", "end"],
+    right: ["after", "center"],
+    "right-start": ["after", "start"],
+    "right-end": ["after", "end"],
   };
 
   // As on iOS, macOS and Android, a tap outside a popover only dismisses it:
@@ -82,6 +102,9 @@
   let side = $derived(placement.split("-")[0] as Side);
   let vertical = $derived(side === "top" || side === "bottom");
   let centered = $derived(!placement.includes("-"));
+  let cssAnchor = $derived(
+    anchorEl && supportsAnchorPositioning() ? anchorEl : undefined,
+  );
 
   function handleEscape(event: KeyboardEvent) {
     if (popoverEl && Shortcut.ESCAPE.matches(event)) {
@@ -137,19 +160,23 @@
     bind:this={popoverEl}
     popover="manual"
     class={cn(className)}
-    style:position-area={anchorEl && AREAS[placement]}
-    style:position-try-fallbacks={anchorEl &&
+    style:position-area={cssAnchor && AREAS[placement]}
+    style:position-try-fallbacks={cssAnchor &&
       (vertical
         ? "flip-block, flip-inline, flip-block flip-inline"
         : "flip-inline, flip-block, flip-block flip-inline")}
-    style:inset={anchorEl && "auto"}
-    style:margin={anchorEl && (centered ? "6px" : vertical ? "6px 0" : "0 6px")}
-    style:justify-self={anchorEl && vertical && centered
+    style:inset={cssAnchor && "auto"}
+    style:margin={cssAnchor &&
+      (centered ? "6px" : vertical ? "6px 0" : "0 6px")}
+    style:justify-self={cssAnchor && vertical && centered
       ? "anchor-center"
       : undefined}
-    style:align-self={anchorEl && !vertical && centered
+    style:align-self={cssAnchor && !vertical && centered
       ? "anchor-center"
       : undefined}
+    {@attach anchorEl &&
+      !cssAnchor &&
+      polyfillAnchor(anchorEl, ...ALIGNS[placement])}
     transition:scale={{
       duration: prefersReducedMotion.current ? 0 : 150,
       start: 0.95,

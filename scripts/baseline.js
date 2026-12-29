@@ -1,5 +1,5 @@
 // Lists the web-features whose id or name has every word given, with whether
-// each is Baseline: pnpm baseline drag drop
+// each is Baseline and the first Safari on iOS with it: pnpm baseline drag drop
 import { features } from "web-features";
 
 const words = process.argv.slice(2).map((word) => word.toLowerCase());
@@ -23,6 +23,9 @@ const found = Object.entries(features).filter(([id, feature]) => {
   return feature.kind === "feature" && words.every((w) => text.includes(w));
 });
 for (const [id, feature] of found) {
-  console.log(`${id}: ${feature.name}, ${status(feature.status)}`);
+  const safari = feature.status.support.safari_ios ?? "none";
+  console.log(
+    `${id}: ${feature.name}, ${status(feature.status)}, iOS Safari: ${safari}`,
+  );
 }
 if (!found.length) console.log("No matching features.");
