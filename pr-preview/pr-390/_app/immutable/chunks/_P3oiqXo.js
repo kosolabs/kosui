@@ -1,1 +1,0 @@
-import{n,r}from"./Cbzvd-rd.js";import{t}from"./sp4MCs4t.js";var e={name:`chevron-right`,size:24,node:[[`path`,{d:`m9 18 6-6-6-6`}]]};e.node;var i=new Set([`$$slots`,`$$events`,`$$legacy`]);function a(a,o){let s=n(o,i);t(a,r(()=>s,{get icon(){return e}}))}export{a as t};
