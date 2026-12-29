@@ -24,7 +24,7 @@ These principles are listed in order of priority. When they conflict, the higher
 
 **Minimal Dependencies** — As few external dependencies as possible. Every dependency is a maintenance burden and a potential breaking change. A little copied, well-understood code beats a large transitive dependency graph.
 
-**Modern Baseline** — Target current, evergreen browsers. Dropping legacy browser support is acceptable in exchange for simpler code.
+**Latest Tech, Polyfilled Back** — Build on the latest platform features as soon as they're Baseline, and polyfill them back to the oldest browser people can't reasonably update past. That's set by the device, not by usage share. Firefox and Chromium update whatever the age of the hardware, so expect their latest versions. Safari comes with the operating system, so support the newest version that older devices can get: today that's Safari on the last release of iOS 18, where the iPhone XS and XR stop. Keep a polyfill small and separate, so removing it leaves only the native code, and skip it where the feature is an enhancement that can go missing without harm.
 
 ## Shared vocabulary
 
