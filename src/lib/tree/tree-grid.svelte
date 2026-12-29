@@ -131,8 +131,8 @@
   {/if}
   <tbody bind:this={body}>
     {#each tree.rows as row, index (row.key)}
-      {@const line = tree.dropLine(index)}
-      {@const box = line ? lineBox(body?.rows[index], line.level) : {}}
+      {const line = $derived(tree.dropLine(index))}
+      {const box = $derived(line ? lineBox(body?.rows[index], line.level) : {})}
       <tr
         aria-level={row.level}
         aria-setsize={row.siblings}

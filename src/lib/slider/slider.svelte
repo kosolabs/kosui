@@ -119,8 +119,10 @@
       {#each marks as mark (mark.value)}
         {#if mark.value !== current}
           <span
-            class="at dot absolute top-[calc(var(--height)/2)] size-1 -translate-1/2 rounded-full"
-            class:filled={mark.value <= current}
+            class={[
+              "at dot absolute top-[calc(var(--height)/2)] size-1 -translate-1/2 rounded-full",
+              mark.value <= current && "filled",
+            ]}
             style:--at={fractionOf(mark.value)}
           ></span>
         {/if}

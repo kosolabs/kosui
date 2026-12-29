@@ -75,16 +75,18 @@
 </script>
 
 {#snippet item(to: number, label: string, disabled: boolean, Icon?: LucideIcon)}
-  {@const current = !Icon && to === page}
-  {@const classes = cn(
-    slot,
-    "transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-m3-secondary",
-    current
-      ? CURRENT[color]
-      : [
-          color !== "inherit" && "text-m3-on-surface",
-          "hover:bg-current/10 disabled:cursor-not-allowed disabled:opacity-38 aria-disabled:cursor-not-allowed aria-disabled:opacity-38 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent",
-        ],
+  {const current = $derived(!Icon && to === page)}
+  {const classes = $derived(
+    cn(
+      slot,
+      "transition-colors focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-m3-secondary",
+      current
+        ? CURRENT[color]
+        : [
+            color !== "inherit" && "text-m3-on-surface",
+            "hover:bg-current/10 disabled:cursor-not-allowed disabled:opacity-38 aria-disabled:cursor-not-allowed aria-disabled:opacity-38 disabled:hover:bg-transparent aria-disabled:hover:bg-transparent",
+          ],
+    ),
   )}
   {#snippet content()}
     {#if Icon}

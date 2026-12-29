@@ -33,7 +33,7 @@
 <nav bind:this={el} aria-label={ariaLabel} {...restProps}>
   <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
     {#each path as { title, href }, index (index)}
-      {@const current = index === path.length - 1}
+      {const current = $derived(index === path.length - 1)}
       <li class="flex items-center gap-2">
         {#if index !== 0}
           <span aria-hidden="true">

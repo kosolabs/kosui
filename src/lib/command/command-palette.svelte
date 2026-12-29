@@ -118,7 +118,7 @@
 
 {#snippet options(actions: Action[], start: number)}
   {#each actions as action, offset (action.id)}
-    {@const index = start + offset}
+    {const index = $derived(start + offset)}
     <!-- svelte-ignore a11y_click_events_have_key_events -->
     <div
       id="{id}-{index}"

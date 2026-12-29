@@ -70,7 +70,7 @@
   <Section title="Preview">
     <div class="grid gap-4 lg:grid-cols-2">
       {#each [false, true] as dark (dark)}
-        {@const name = dark ? "Dark" : "Light"}
+        {const name = $derived(dark ? "Dark" : "Light")}
         <section
           aria-label={name}
           class="flex flex-col items-center gap-6 rounded-xl border bg-m3-surface p-6 text-m3-on-surface"
