@@ -52,14 +52,14 @@ jobs:
       name: kosuinpm
       url: https://www.npmjs.com/package/kosui
     steps:
-      - uses: actions/create-github-app-token@v3.4.0
+      - uses: actions/create-github-app-token@v3.5.0
         id: releaser-token
         with:
           client-id: Iv23liXdlxbyAb7jyk9P
           private-key: ${{ secrets.RELEASER_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
-      - uses: googleapis/release-please-action@v5.0.3
+      - uses: googleapis/release-please-action@v5.0.4
         id: release
         with:
           token: ${{ steps.releaser-token.outputs.token }}
