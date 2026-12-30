@@ -57,7 +57,7 @@ export const docs: ComponentDocs = {
     {
       title: "Diagrams",
       description:
-        "This plugin draws `mermaid` code blocks as diagrams, and loads Mermaid only when there's one to draw.",
+        "This plugin draws `mermaid` code blocks as diagrams, and loads Mermaid only when there's one to draw. A plugin can also add its own syntax, as in [Markdown Editor](/markdown-editor), which takes the same plugins.",
       source: diagramsSource,
       component: DiagramsExample,
     },
@@ -135,6 +135,17 @@ export const docs: ComponentDocs = {
           name: "fences",
           type: "Record<string, Snippet>",
           description: "Renders fenced code blocks, by language.",
+        },
+        {
+          name: "editor.classes",
+          type: "Record<string, string>",
+          description: "In MarkdownEditor, classes for a node's text, by name.",
+        },
+        {
+          name: "editor.lineClasses",
+          type: "Record<string, string>",
+          description:
+            "In MarkdownEditor, classes for every line a node is on, by name.",
         },
       ],
       note: "`parseMarkdown(value, { plugins })` returns the tokens without rendering them, to look something up in the text.",

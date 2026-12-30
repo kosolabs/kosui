@@ -65,4 +65,11 @@ export type MarkdownPlugin = {
   nodes?: Record<string, MarkdownSnippet<"node">>;
   /** Renders fenced code blocks, by language. */
   fences?: Record<string, MarkdownSnippet<"code">>;
+  /** How MarkdownEditor shows the grammar's nodes. */
+  editor?: {
+    /** Classes for the text of a node, by name. */
+    classes?: Record<string, string>;
+    /** Classes for every line a node is on, by name. */
+    lineClasses?: Record<string, string>;
+  };
 };

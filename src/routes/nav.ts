@@ -46,6 +46,7 @@ import {
   ToggleRight,
   Columns3,
   type LucideIcon,
+  FilePenLine,
 } from "@lucide/svelte";
 
 export type NavItem = {
@@ -318,6 +319,12 @@ export const CATEGORIES: NavCategory[] = [
         href: resolve("/markdown"),
         description: "Markdown that people write, rendered safely.",
         icon: TextQuote,
+      },
+      {
+        name: "Markdown Editor",
+        href: resolve("/markdown-editor"),
+        description: "Markdown that renders as you write it.",
+        icon: FilePenLine,
       },
       {
         name: "Shortcut",
