@@ -81,6 +81,8 @@ const RENDERED_BLOCKS = new Set([
   "Table",
 ]);
 
+const URL_PARENTS = new Set(["Autolink", "Image", "Link", "LinkReference"]);
+
 const setFocused = StateEffect.define<boolean>();
 const setPointerDown = StateEffect.define<boolean>();
 
@@ -301,14 +303,13 @@ class Decorator {
       case "Escape":
         return !this.#isEdited(from, to) && this.#hide(from, from + 1);
       case "Autolink":
-        if (!this.#isEdited(from, to)) {
-          this.#hide(from, from + 1);
-          this.#hide(to - 1, to);
-        }
-        return false;
       case "Link":
-        this.#hideTarget(node);
-        return false;
+      case "URL":
+        return (
+          this.#isLink(node) &&
+          !this.#isEdited(from, to) &&
+          this.#render(node, from, to, false)
+        );
       case "ListMark":
         return this.#replaceListMark(node);
       case "TaskMarker":
@@ -318,16 +319,12 @@ class Decorator {
     }
   }
 
-  #hideTarget(node: SyntaxNode) {
-    const { from, to } = node;
-    if (this.#isEdited(from, to) || !this.#target(node)) return;
-    const text = linkText(node, this.#source);
-    if (text.from === text.to) return;
-    this.#hide(from, text.from);
-    // A link's target can continue on the next line, which only blocks may hide.
-    if (!this.#source.slice(text.to, to).includes("\n")) {
-      this.#hide(text.to, to);
-    }
+  /** Whether a node is a link with text to show, not part of another node. */
+  #isLink(node: SyntaxNode): boolean {
+    if (node.name === "URL") return !URL_PARENTS.has(node.parent?.name ?? "");
+    if (node.name === "Autolink") return true;
+    const { from, to } = linkText(node, this.#source);
+    return from < to && !!this.#target(node);
   }
 
   #replaceListMark(node: SyntaxNode): boolean {
