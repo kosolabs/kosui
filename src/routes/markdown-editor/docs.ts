@@ -1,9 +1,11 @@
 import type { ComponentDocs } from "#ui";
 import ChordsExample from "./examples/chords.svelte";
 import DiagramsExample from "./examples/diagrams.svelte";
+import DialogExample from "./examples/dialog.svelte";
 import HighlightingExample from "./examples/highlighting.svelte";
 import chordsSource from "./examples/chords.svelte?raw";
 import diagramsSource from "./examples/diagrams.svelte?raw";
+import dialogSource from "./examples/dialog.svelte?raw";
 import highlightingSource from "./examples/highlighting.svelte?raw";
 
 export const docs: ComponentDocs = {
@@ -30,6 +32,13 @@ export const docs: ComponentDocs = {
         "A snippet in `fences` draws code blocks in one language. Mermaid is large, so load it the first time there's a diagram to draw.",
       source: diagramsSource,
       component: DiagramsExample,
+    },
+    {
+      title: "In a dialog",
+      description:
+        "A minimum height leaves room to write, and a maximum height makes long text scroll instead of growing the dialog.",
+      source: dialogSource,
+      component: DialogExample,
     },
   ],
   accessibility: [
