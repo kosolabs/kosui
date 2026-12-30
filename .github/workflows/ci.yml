@@ -1,11 +1,9 @@
 name: Kosui CI
 on:
   pull_request:
-  workflow_call:
 concurrency:
   group: ci-workflow-${{ github.workflow }}-ref-${{ github.ref }}
-  # Cancel in-progress workflows for PRs (but not main).
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main'}}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -17,12 +15,6 @@ jobs:
       - name: Setup pnpm and node
         uses: ./.github/actions/setup-pnpm
       - run: pnpm test
-      - name: Upload static files as artifact
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: site
-          path: build/
-          include-hidden-files: true
 
   e2e-browser:
     name: e2e (${{ matrix.browser }})
