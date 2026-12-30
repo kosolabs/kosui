@@ -24,7 +24,7 @@ Here's **bold** text and a [safe link](https://svelte.dev).`;
 
 ### Changing how elements render
 
-Each element has a snippet that receives its marked `token` and its rendered `children`. Here, headings move down two levels so they fit under the section's heading, and links open in a new tab. Use `class` to set the text size.
+Each element has a snippet that receives its `token` and its rendered `children`. Here, headings move down two levels so they fit under the section's heading, and links open in a new tab. Use `class` to set the text size.
 
 ```svelte
 <script lang="ts">
@@ -59,6 +59,104 @@ This release adds **dark mode**. Read the [announcement](https://svelte.dev/blog
 </section>
 ```
 
+### Syntax highlighting
+
+A plugin changes how Markdown is read and rendered. Snippets in its `fences` draw code blocks, by language. This one names the language and colors the code with [highlight.js](https://highlightjs.org), loading only the languages it needs. Import one of its themes for the colors. Other languages show as plain code.
+
+```svelte
+<script lang="ts">
+  import {
+    Markdown,
+    type MarkdownPlugin,
+    type MarkdownSnippetProps,
+    type MarkdownTokens,
+  } from "kosui";
+  import hljs from "highlight.js/lib/core";
+  import css from "highlight.js/lib/languages/css";
+  import typescript from "highlight.js/lib/languages/typescript";
+
+  hljs.registerLanguage("css", css);
+  hljs.registerLanguage("ts", typescript);
+
+  const highlighting: MarkdownPlugin = {
+    fences: { css: highlighted, ts: highlighted },
+  };
+
+  const value = `Greet people by **name**:
+
+\`\`\`ts
+// Falls back when there's no name
+function greet(name?: string) {
+  return "Hello, " + (name ?? "you");
+}
+\`\`\`
+
+\`\`\`css
+.greeting {
+  color: rebeccapurple;
+}
+\`\`\``;
+</script>
+
+{#snippet highlighted({ token }: MarkdownSnippetProps<MarkdownTokens["code"]>)}
+  {const { value: html } = $derived(
+    hljs.highlight(token.text, { language: token.lang }),
+  )}
+  <div class="flex gap-3 rounded-md bg-m3-surface-container p-3 text-sm">
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -- highlight.js escapes the code -->
+    <pre class="min-w-0 flex-1 overflow-x-auto"><code>{@html html}</code></pre>
+    <span class="text-xs text-m3-on-surface-variant">
+      {hljs.getLanguage(token.lang)?.name}
+    </span>
+  </div>
+{/snippet}
+
+<Markdown {value} plugins={[highlighting]} class="w-full max-w-md" />
+```
+
+### Diagrams
+
+This plugin draws `mermaid` code blocks as diagrams, and loads Mermaid only when there's one to draw.
+
+```svelte
+<script lang="ts">
+  import {
+    Markdown,
+    type MarkdownPlugin,
+    type MarkdownSnippetProps,
+    type MarkdownTokens,
+  } from "kosui";
+
+  const diagrams: MarkdownPlugin = { fences: { mermaid: diagram } };
+
+  async function draw(source: string) {
+    const { default: mermaid } = await import("mermaid");
+    mermaid.initialize({ startOnLoad: false, theme: "neutral" });
+    return mermaid.render(`diagram-${crypto.randomUUID()}`, source);
+  }
+
+  const value = `The build has **three** steps:
+
+\`\`\`mermaid
+flowchart LR
+  Write --> Test --> Ship
+\`\`\``;
+</script>
+
+{#snippet diagram({ token }: MarkdownSnippetProps<MarkdownTokens["code"]>)}
+  {#await draw(token.text)}
+    <p>Drawing the diagram…</p>
+  {:then { svg }}
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -- Mermaid sanitizes it -->
+    <div class="rounded-md bg-white p-3">{@html svg}</div>
+  {:catch error}
+    <p class="text-m3-error">This diagram has a mistake: {error.message}</p>
+  {/await}
+{/snippet}
+
+<Markdown {value} plugins={[diagrams]} class="w-full max-w-md" />
+```
+
 ## Accessibility
 
 - Markdown renders semantic HTML: headings, lists, tables with header cells, quotes and emphasis keep their meaning for assistive technology.
@@ -73,31 +171,44 @@ This release adds **dark mode**. Read the [announcement](https://svelte.dev/blog
 | `value` | `string` |  | The Markdown to render. |
 | `gfm` | `boolean` | `true` | GitHub Flavored Markdown: tables, task lists, strikethrough and bare URLs as links. |
 | `breaks` | `boolean` | `false` | Turns single line breaks into `<br>`, as in chat apps. |
+| `plugins` | `MarkdownPlugin[]` | `[]` | Adds syntax and changes how it renders. Later plugins win. |
 | `el` | `HTMLElement` |  | Bindable. The outer `<div>`. |
 
 Other attributes, like `class`, are passed to the outer `<div>`, which stacks blocks with a gap and inherits its text size and color.
 
 ### Snippets
 
-Each snippet replaces how one kind of element renders. It receives `{ token, children }`: the marked token, whose type is listed below, and a snippet that renders the element's content. Link and image URLs in tokens are already cleaned.
+Each snippet replaces how one kind of element renders. It receives `{ token, children }`: the token, with its `type`, `text` and nested `tokens`, and a snippet that renders the element's content. Link and image URLs in tokens are already cleaned.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `blockquote` | `Tokens.Blockquote` |  | > quotes |
-| `br` | `Tokens.Br` |  | Line breaks |
-| `code` | `Tokens.Code` |  | Fenced and indented code blocks |
-| `codespan` | `Tokens.Codespan` |  | `inline code` |
-| `del` | `Tokens.Del` |  | ~~strikethrough~~ |
-| `em` | `Tokens.Em` |  | *emphasis* |
-| `heading` | `Tokens.Heading` |  | # headings, with depth 1 to 6 |
-| `hr` | `Tokens.Hr` |  | --- rules |
-| `html` | `Tokens.HTML \| Tokens.Tag` |  | Raw HTML, shown as text by default |
-| `image` | `Tokens.Image` |  | ![alt](url) images |
-| `link` | `Tokens.Link` |  | [text](url) links and bare URLs |
-| `list` | `Tokens.List` |  | Ordered and unordered lists |
-| `listItem` | `Tokens.ListItem` |  | List items, including tasks |
-| `paragraph` | `Tokens.Paragraph` |  | Paragraphs |
-| `strong` | `Tokens.Strong` |  | **strong** text |
-| `table` | `Tokens.Table` |  | Tables; children renders the head and body |
-| `tableCell` | `Tokens.TableCell` |  | Header and body cells, with align |
-| `text` | `Tokens.Text` |  | Plain text |
+| `blockquote` | `MarkdownTokens["blockquote"]` |  | > quotes |
+| `br` | `MarkdownTokens["br"]` |  | Line breaks |
+| `code` | `MarkdownTokens["code"]` |  | Fenced and indented code blocks, with `lang` |
+| `codespan` | `MarkdownTokens["codespan"]` |  | `inline code` |
+| `del` | `MarkdownTokens["del"]` |  | ~~strikethrough~~ |
+| `em` | `MarkdownTokens["em"]` |  | *emphasis* |
+| `heading` | `MarkdownTokens["heading"]` |  | # headings, with `depth` 1 to 6 |
+| `hr` | `MarkdownTokens["hr"]` |  | --- rules |
+| `html` | `MarkdownTokens["html"]` |  | Raw HTML, shown as text by default |
+| `image` | `MarkdownTokens["image"]` |  | ![alt](url) images, with `href` and `title`; `text` is the alt |
+| `link` | `MarkdownTokens["link"]` |  | [text](url) links and bare URLs, with `href` and `title` |
+| `list` | `MarkdownTokens["list"]` |  | Lists, with `ordered` and `start` |
+| `listItem` | `MarkdownTokens["listItem"]` |  | List items, with `task` and `checked` |
+| `paragraph` | `MarkdownTokens["paragraph"]` |  | Paragraphs |
+| `strong` | `MarkdownTokens["strong"]` |  | **strong** text |
+| `table` | `MarkdownTokens["table"]` |  | Tables; children renders the head and body |
+| `tableCell` | `MarkdownTokens["tableCell"]` |  | Header and body cells, with `header` and `align` |
+| `text` | `MarkdownTokens["text"]` |  | Plain text |
+
+### MarkdownPlugin
+
+Keep a plugin outside the component that uses it, or in a `const`, so it isn't made again on every change.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `grammar` | `MarkdownExtension` |  | New syntax, as an extension of [Lezer's Markdown parser](https://github.com/lezer-parser/markdown). |
+| `nodes` | `Record<string, Snippet>` |  | Renders the grammar's nodes, by name. A node without a snippet renders what's inside it. |
+| `fences` | `Record<string, Snippet>` |  | Renders fenced code blocks, by language. |
+
+`parseMarkdown(value, { plugins })` returns the tokens without rendering them, to look something up in the text.

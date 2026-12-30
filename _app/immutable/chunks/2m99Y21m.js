@@ -1,0 +1,54 @@
+import{n as e}from"./BLXQ4ufn.js";import{C,Dt as _,Et as r,G as i,H as a,L as o,P as s,Q as c,et as l,mt as u,nt as d,pt as f,rt as p,tt as m,ut as h,z as g}from"./BfAz6tnD.js";import{n}from"./gkDgEVcP.js";import{t}from"./r4tFmN4O.js";import{t as y}from"./UkrMudID.js";var b=g(`<form class="flex w-full max-w-md flex-col gap-3"><!> <div class="flex flex-wrap gap-2" aria-label="Recipients" role="group"></div> <!> <p class="text-sm" aria-live="polite"> </p></form>`),x=g(`<div class="flex flex-wrap gap-2"><!> <!> <!></div>`),S=e({docs:()=>v}),v={intro:`Chips show short pieces of information, like tags or the recipients of a message. They can be clicked, removed, or both.`,examples:[{title:`Recipients`,description:`Removable chips work inside forms without submitting them. Each remove button is named after its chip, and Backspace or Delete removes a focused chip.`,source:`<script lang="ts">
+  import { Button, Chip, Input } from "#lib/index.js";
+
+  let recipients = $state(["ada@example.com", "grace@example.com"]);
+  let draft = $state("");
+  let sent = $state("");
+
+  function add(event: KeyboardEvent) {
+    if (event.key === "Enter" && draft.trim()) {
+      event.preventDefault();
+      recipients.push(draft.trim());
+      draft = "";
+    }
+  }
+<\/script>
+
+<form
+  class="flex w-full max-w-md flex-col gap-3"
+  onsubmit={(event) => {
+    event.preventDefault();
+    sent = \`Sent to \${recipients.length}\`;
+  }}
+>
+  <Input
+    bind:value={draft}
+    placeholder="Add a recipient and press Enter"
+    aria-label="Add a recipient"
+    onkeydown={add}
+  />
+  <div class="flex flex-wrap gap-2" aria-label="Recipients" role="group">
+    {#each recipients as recipient (recipient)}
+      <Chip
+        variant="tonal"
+        color="secondary"
+        shape="full"
+        onDelete={() => recipients.splice(recipients.indexOf(recipient), 1)}
+      >
+        {recipient}
+      </Chip>
+    {/each}
+  </div>
+  <Button type="submit" variant="filled" class="self-start">Send</Button>
+  <p class="text-sm" aria-live="polite">{sent || "Not sent yet"}</p>
+</form>
+`,component:function(e){let g=d([`ada@example.com`,`grace@example.com`]),x=u(``),S=u(``);var v=b(),w=c(v);y(w,{placeholder:`Add a recipient and press Enter`,"aria-label":`Add a recipient`,onkeydown:function(e){e.key===`Enter`&&p(x).trim()&&(e.preventDefault(),g.push(p(x).trim()),f(x,``))},get value(){return p(x)},set value(e){f(x,e,!0)}});var T=m(w,2);C(T,20,()=>g,e=>e,(e,C)=>{t(e,{variant:`tonal`,color:`secondary`,shape:`full`,onDelete:()=>g.splice(g.indexOf(C),1),children:(e,_)=>{r();var i=a();h(()=>s(i,C)),o(e,i)},$$slots:{default:!0}})}),_(T);var E=m(T,2);n(E,{type:`submit`,variant:`filled`,class:`self-start`,children:(e,C)=>{r();var _=a(`Send`);o(e,_)},$$slots:{default:!0}});var D=m(E,2),O=l(D,!0);_(v),h(()=>s(O,p(S)||`Not sent yet`)),i(`submit`,v,e=>{e.preventDefault(),f(S,`Sent to ${g.length}`)}),o(e,v)}},{title:`Tags`,description:"Without `onClick` or `onDelete`, a chip is plain text and stays out of the tab order. A `title` adds a hover hint.",source:`<script lang="ts">
+  import { Chip } from "#lib/index.js";
+<\/script>
+
+<div class="flex flex-wrap gap-2">
+  <Chip color="tertiary" title="Due this week">Urgent</Chip>
+  <Chip color="secondary" title="Owned by the design team">Design</Chip>
+  <Chip variant="outlined" title="Waiting on review">In review</Chip>
+</div>
+`,component:function(e){var C=x(),i=c(C);t(i,{color:`tertiary`,title:`Due this week`,children:(e,C)=>{r();var _=a(`Urgent`);o(e,_)},$$slots:{default:!0}});var s=m(i,2);t(s,{color:`secondary`,title:`Owned by the design team`,children:(e,C)=>{r();var _=a(`Design`);o(e,_)},$$slots:{default:!0}});var l=m(s,2);t(l,{variant:`outlined`,title:`Waiting on review`,children:(e,C)=>{r();var _=a(`In review`);o(e,_)},$$slots:{default:!0}}),_(C),o(e,C)}}],accessibility:["With `onClick`, the label is a native `<button>`; without it, the label is text.",`The remove button is named "Remove" plus the chip's label, like "Remove ada@example.com", and is at least 24 pixels square.`,"Backspace or Delete on a focused chip calls `onDelete`.",'Chip\'s buttons have `type="button"`, so they never submit a form.'],api:[{rows:[{name:`onClick`,type:`(event: MouseEvent | KeyboardEvent) => void`,description:`Makes the label a button that calls this.`},{name:`onDelete`,type:`(event: MouseEvent | KeyboardEvent) => void`,description:`Adds a remove button, and Backspace or Delete on the focused chip, that call this.`},{name:`title`,type:`string`,description:`A hover hint for the label.`},{name:`variant`,type:`"elevated" | "filled" | "tonal" | "outlined" | "plain" | "text"`,default:`"outlined"`,description:`How much attention the chip draws.`},{name:`color`,type:`"primary" | "secondary" | "tertiary" | "error" | "plain" | "inherit"`,description:`The theme color the chip uses. Without one, each variant takes Material 3's color for it, as on Button.`},{name:`shape`,type:`"none" | "xs" | "sm" | "md" | "lg" | "xl" | "full"`,default:`"sm"`,description:`Corner rounding.`},{name:`size`,type:`"xs" | "sm" | "md" | "lg" | "xl"`,default:`"xs"`,description:`The row height: 32, 40, 48, 56 or 64 pixels. The remove button grows with it.`},{name:`el`,type:`HTMLElement`,description:"Bindable. The chip's `<div>`."},{name:`class`,type:`ClassValue`,description:`Classes for the chip. Your classes override the chip's.`},{name:`children`,type:`Snippet`,description:`The label.`}],note:"Every other attribute, event handler and attachment passes through to the chip's `<div>`. A native `onclick` there fires for the whole chip, including its remove button; use `onClick` for the chip's own action."}]};export{S as n,v as t};
