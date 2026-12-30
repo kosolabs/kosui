@@ -116,7 +116,7 @@ function greet(name?: string) {
 
 ### Diagrams
 
-This plugin draws `mermaid` code blocks as diagrams, and loads Mermaid only when there's one to draw.
+This plugin draws `mermaid` code blocks as diagrams, and loads Mermaid only when there's one to draw. A plugin can also add its own syntax, as in [Markdown Editor](https://kosui.kosolabs.com/markdown-editor.md), which takes the same plugins.
 
 ```svelte
 <script lang="ts">
@@ -210,5 +210,7 @@ Keep a plugin outside the component that uses it, or in a `const`, so it isn't m
 | `grammar` | `MarkdownExtension` |  | New syntax, as an extension of [Lezer's Markdown parser](https://github.com/lezer-parser/markdown). |
 | `nodes` | `Record<string, Snippet>` |  | Renders the grammar's nodes, by name. A node without a snippet renders what's inside it. |
 | `fences` | `Record<string, Snippet>` |  | Renders fenced code blocks, by language. |
+| `editor.classes` | `Record<string, string>` |  | In MarkdownEditor, classes for a node's text, by name. |
+| `editor.lineClasses` | `Record<string, string>` |  | In MarkdownEditor, classes for every line a node is on, by name. |
 
 `parseMarkdown(value, { plugins })` returns the tokens without rendering them, to look something up in the text.
