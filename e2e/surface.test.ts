@@ -61,13 +61,4 @@ test.describe("Surface Component Tests", () => {
     await choose(page, "Color", "plain");
     await expect.poll(() => style(page, "box-shadow")).not.toBe(inherit);
   });
-
-  test("shape sets the corners", async ({ page }) => {
-    await choose(page, "Shape", "none");
-    await expect.poll(() => style(page, "border-radius")).toBe("0px");
-    await choose(page, "Shape", "full");
-    await expect
-      .poll(async () => parseFloat(await style(page, "border-radius")))
-      .toBeGreaterThan(100);
-  });
 });

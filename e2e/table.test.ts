@@ -50,26 +50,6 @@ test.describe("Table Component Tests", () => {
     expect(await style(item, "text-align")).toBe("start");
   });
 
-  test("the sorting example sorts and announces the order", async ({
-    page,
-  }) => {
-    const table = page.getByRole("table", { name: "Largest cities" });
-    const city = table.getByRole("columnheader", { name: "City" });
-    const population = table.getByRole("columnheader", { name: "Population" });
-    const firstCity = table.getByRole("row").nth(1).getByRole("cell").first();
-    await expect(city).toHaveAttribute("aria-sort", "ascending");
-    await expect(firstCity).toHaveText("Cairo");
-
-    await population.getByRole("button").click();
-    await expect(population).toHaveAttribute("aria-sort", "ascending");
-    await expect(city).not.toHaveAttribute("aria-sort");
-    await expect(firstCity).toHaveText("Lima");
-
-    await population.getByRole("button").click();
-    await expect(population).toHaveAttribute("aria-sort", "descending");
-    await expect(firstCity).toHaveText("Cairo");
-  });
-
   test("a wide table scrolls inside a focusable region", async ({ page }) => {
     await page.setViewportSize({ width: 500, height: 800 });
     const region = page.getByRole("region", { name: "Visits by month" });

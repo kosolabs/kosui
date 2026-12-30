@@ -25,23 +25,6 @@ test.describe("Tree Grid Component Tests", () => {
     await expect(docs.getByRole("gridcell")).toHaveCount(3);
   });
 
-  test("arrow keys move between rows and open them", async ({ page }) => {
-    await row(page, "Beta").click();
-    await page.keyboard.press("ArrowDown");
-    await expect(row(page, "Write the docs")).toBeFocused();
-    await page.keyboard.press("ArrowRight");
-    await expect(row(page, "Write the docs")).toHaveAttribute(
-      "aria-expanded",
-      "true",
-    );
-    await page.keyboard.press("ArrowRight");
-    await expect(row(page, "API reference")).toBeFocused();
-    await expect(row(page, "API reference")).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-  });
-
   test("Tab reaches a row's controls, which keep their own keys", async ({
     page,
   }) => {

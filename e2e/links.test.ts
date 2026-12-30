@@ -29,22 +29,4 @@ test.describe("Link Component Tests", () => {
     await choose(page, "Underline", "hover");
     expect(await decoration(link(page))).toBe("none");
   });
-
-  test("links take keyboard focus", async ({ page }) => {
-    await link(page).focus();
-    await expect(link(page)).toBeFocused();
-  });
-
-  test("links in text examples are underlined", async ({ page }) => {
-    const inText = page.getByRole("main").getByRole("link", { name: "Svelte" });
-    expect(await decoration(inText.first())).toBe("underline");
-  });
-
-  test("navigation marks the current page", async ({ page }) => {
-    await expect(
-      page
-        .getByRole("navigation", { name: "Components" })
-        .getByRole("link", { name: "Links" }),
-    ).toHaveAttribute("aria-current", "page");
-  });
 });

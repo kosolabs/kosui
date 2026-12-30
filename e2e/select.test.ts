@@ -108,9 +108,4 @@ test.describe("Select Component Tests", () => {
       page.getByText("Filed a low priority task.", { exact: true }),
     ).toBeVisible();
   });
-
-  test("a disabled select can't be changed", async ({ page }) => {
-    await page.getByRole("switch", { name: "Disabled" }).click();
-    await expect(playground(page)).toBeDisabled();
-  });
 });

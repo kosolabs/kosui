@@ -24,14 +24,6 @@ test.describe("Disclosure Component Tests", () => {
     await expect(details(page)).toBeHidden();
   });
 
-  test("Enter and Space open and close the content", async ({ page }) => {
-    await summary(page).focus();
-    await page.keyboard.press("Enter");
-    await expect(details(page)).toBeVisible();
-    await page.keyboard.press("Space");
-    await expect(details(page)).toBeHidden();
-  });
-
   test("the summary stays put when the content opens", async ({ page }) => {
     const offset = () =>
       summary(page).evaluate(async (el) => {

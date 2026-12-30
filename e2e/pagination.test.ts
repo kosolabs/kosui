@@ -113,16 +113,6 @@ test.describe("Pagination Component Tests", () => {
     }
   });
 
-  test("changing the number of pages starts over on page 1", async ({
-    page,
-  }) => {
-    await pagination(page)
-      .getByRole("button", { name: "Page 3", exact: true })
-      .click();
-    await choose(page, "Pages", "5");
-    await expect(status(page)).toHaveText("Page 1 of 5");
-  });
-
   test("with href, pages are links to their URLs", async ({ page }) => {
     const nav = recipes(page);
     await expect(

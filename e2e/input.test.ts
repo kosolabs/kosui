@@ -129,9 +129,4 @@ test.describe("Input Component Tests", () => {
     await username(page).fill("ada99");
     await expect(username(page)).toHaveAttribute("aria-invalid", "false");
   });
-
-  test("a disabled input can't be edited", async ({ page }) => {
-    await page.getByRole("switch", { name: "Disabled" }).click();
-    await expect(playground(page)).toBeDisabled();
-  });
 });

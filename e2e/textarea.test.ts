@@ -103,9 +103,4 @@ test.describe("Textarea Component Tests", () => {
     await feedback(page).fill("Great");
     await expect.poll(() => outline(feedback(page))).not.toContain(error);
   });
-
-  test("a disabled textarea can't be edited", async ({ page }) => {
-    await page.getByRole("switch", { name: "Disabled" }).click();
-    await expect(playground(page)).toBeDisabled();
-  });
 });

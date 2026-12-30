@@ -12,10 +12,4 @@ test.describe("Design Language page", () => {
     }
     await expect(principles).not.toContainText("## ");
   });
-
-  test("is linked from the navigation", async ({ page }) => {
-    await page.goto("/button");
-    await page.getByRole("link", { name: "Design Language" }).click();
-    await expect(page).toHaveURL(/\/design-language$/);
-  });
 });

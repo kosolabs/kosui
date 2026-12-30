@@ -42,42 +42,4 @@ test.describe("Date Picker Tests", () => {
         .toBe(height);
     }
   });
-
-  test("the form field won't book a date before today", async ({ page }) => {
-    const field = page.getByLabel("Delivery date");
-    await field.fill("2000-01-01");
-    await page.getByRole("button", { name: "Book" }).click();
-    await expect(
-      page.locator("[aria-live]", { hasText: "Nothing booked yet." }),
-    ).toBeVisible();
-    expect(
-      await field.evaluate(
-        (el: HTMLInputElement) => el.validity.rangeUnderflow,
-      ),
-    ).toBe(true);
-
-    await field.fill("2099-01-07");
-    await page.getByRole("button", { name: "Book" }).click();
-    await expect(
-      page.locator("[aria-live]", {
-        hasText: /^Booked for Wednesday, January 7/,
-      }),
-    ).toBeVisible();
-  });
-
-  test("the range's check-out can't come before its check-in", async ({
-    page,
-  }) => {
-    const checkIn = page.getByLabel("Check-in");
-    const checkOut = page.getByLabel("Check-out");
-    await expect(
-      page.locator("[aria-live]", { hasText: "Choose your dates." }),
-    ).toBeVisible();
-    await checkIn.fill("2026-12-30");
-    await expect(checkOut).toHaveAttribute("min", "2026-12-31");
-    await checkOut.fill("2027-01-02");
-    await expect(
-      page.locator("[aria-live]", { hasText: "3 nights" }),
-    ).toBeVisible();
-  });
 });

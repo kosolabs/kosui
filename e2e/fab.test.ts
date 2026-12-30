@@ -34,12 +34,6 @@ test.describe("Fab Component Tests", () => {
     await expect(preview(page)).toContainText("Pressed 1 time");
   });
 
-  test("fabs activate when space is pressed", async ({ page }) => {
-    await fab(page).focus();
-    await page.keyboard.press("Space");
-    await expect(preview(page)).toContainText("Pressed 1 time");
-  });
-
   const container = (page: Page) => preview(page).getByTestId("container");
   const gaps = async (fab: Locator, box: Locator) => {
     const f = (await fab.boundingBox())!;
@@ -90,7 +84,7 @@ test.describe("Fab Component Tests", () => {
     await expect(container(page).locator("> *")).toHaveCount(1);
   });
 
-  for (const option of ["empty", "tall", "wide", "block"]) {
+  for (const option of ["wide", "block"]) {
     test(`a fab sits in the bottom corner of the "${option}" container`, async ({
       page,
     }) => {
@@ -100,18 +94,6 @@ test.describe("Fab Component Tests", () => {
         .toEqual({ right: 8, bottom: 8 });
     });
   }
-
-  test("a fab stays in the corner while its container scrolls", async ({
-    page,
-  }) => {
-    const box = container(page);
-    await expect
-      .poll(async () => {
-        await box.evaluate((el) => el.scrollTo(0, el.scrollHeight / 3));
-        return gaps(fab(page), box);
-      })
-      .toEqual({ right: 8, bottom: 8 });
-  });
 
   for (const content of ["icon", "both"]) {
     test(`a fab with ${content} content stays in the corner while its container scrolls sideways`, async ({

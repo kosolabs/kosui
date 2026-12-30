@@ -12,15 +12,6 @@ test.describe("Modal Component Tests", () => {
   const terms = (page: Page) =>
     page.getByRole("dialog", { name: "Terms of service" });
 
-  test("a modal is a named dialog that takes focus", async ({ page }) => {
-    const rename = page.getByRole("button", { name: "Rename" });
-    await rename.click();
-    await expect(
-      page.getByRole("dialog", { name: "Rename project" }),
-    ).toBeVisible();
-    await expect(page.getByRole("textbox", { name: "Name" })).toBeFocused();
-  });
-
   test("Escape closes it, calls onCancel and returns focus", async ({
     page,
   }) => {

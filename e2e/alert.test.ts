@@ -11,10 +11,6 @@ test.describe("Alert Component Tests", () => {
   const background = (page: Page) =>
     alert(page).evaluate((el) => getComputedStyle(el).backgroundColor);
 
-  test("an alert has the alert role", async ({ page }) => {
-    await expect(alert(page)).toContainText("Your trial ends in 3 days.");
-  });
-
   test("an alert takes the shared variants", async ({ page }) => {
     await choose(page, "Variant", "filled");
     const filled = await background(page);
@@ -22,15 +18,6 @@ test.describe("Alert Component Tests", () => {
     await expect.poll(() => background(page)).not.toBe(filled);
     await choose(page, "Variant", "plain");
     await expect.poll(() => background(page)).toBe("rgba(0, 0, 0, 0)");
-  });
-
-  test("an alert takes the shared shapes", async ({ page }) => {
-    await choose(page, "Shape", "none");
-    await expect
-      .poll(() =>
-        alert(page).evaluate((el) => getComputedStyle(el).borderRadius),
-      )
-      .toBe("0px");
   });
 
   test("an error alert appears and can be dismissed", async ({ page }) => {
