@@ -1,28 +1,32 @@
 import type { ComponentDocs } from "#ui";
 import EmbeddedExample from "./examples/embedded.svelte";
+import DiagramsExample from "./examples/diagrams.svelte";
+import HighlightingExample from "./examples/highlighting.svelte";
 import UserContentExample from "./examples/user-content.svelte";
 import embeddedSource from "./examples/embedded.svelte?raw";
+import diagramsSource from "./examples/diagrams.svelte?raw";
+import highlightingSource from "./examples/highlighting.svelte?raw";
 import userContentSource from "./examples/user-content.svelte?raw";
 
 const SNIPPETS = [
-  ["blockquote", "Blockquote", "> quotes"],
-  ["br", "Br", "Line breaks"],
-  ["code", "Code", "Fenced and indented code blocks"],
-  ["codespan", "Codespan", "`inline code`"],
-  ["del", "Del", "~~strikethrough~~"],
-  ["em", "Em", "*emphasis*"],
-  ["heading", "Heading", "# headings, with depth 1 to 6"],
-  ["hr", "Hr", "--- rules"],
-  ["html", "HTML | Tokens.Tag", "Raw HTML, shown as text by default"],
-  ["image", "Image", "![alt](url) images"],
-  ["link", "Link", "[text](url) links and bare URLs"],
-  ["list", "List", "Ordered and unordered lists"],
-  ["listItem", "ListItem", "List items, including tasks"],
-  ["paragraph", "Paragraph", "Paragraphs"],
-  ["strong", "Strong", "**strong** text"],
-  ["table", "Table", "Tables; children renders the head and body"],
-  ["tableCell", "TableCell", "Header and body cells, with align"],
-  ["text", "Text", "Plain text"],
+  ["blockquote", "> quotes"],
+  ["br", "Line breaks"],
+  ["code", "Fenced and indented code blocks, with `lang`"],
+  ["codespan", "`inline code`"],
+  ["del", "~~strikethrough~~"],
+  ["em", "*emphasis*"],
+  ["heading", "# headings, with `depth` 1 to 6"],
+  ["hr", "--- rules"],
+  ["html", "Raw HTML, shown as text by default"],
+  ["image", "![alt](url) images, with `href` and `title`; `text` is the alt"],
+  ["link", "[text](url) links and bare URLs, with `href` and `title`"],
+  ["list", "Lists, with `ordered` and `start`"],
+  ["listItem", "List items, with `task` and `checked`"],
+  ["paragraph", "Paragraphs"],
+  ["strong", "**strong** text"],
+  ["table", "Tables; children renders the head and body"],
+  ["tableCell", "Header and body cells, with `header` and `align`"],
+  ["text", "Plain text"],
 ];
 
 export const docs: ComponentDocs = {
@@ -39,9 +43,23 @@ export const docs: ComponentDocs = {
     {
       title: "Changing how elements render",
       description:
-        "Each element has a snippet that receives its marked `token` and its rendered `children`. Here, headings move down two levels so they fit under the section's heading, and links open in a new tab. Use `class` to set the text size.",
+        "Each element has a snippet that receives its `token` and its rendered `children`. Here, headings move down two levels so they fit under the section's heading, and links open in a new tab. Use `class` to set the text size.",
       source: embeddedSource,
       component: EmbeddedExample,
+    },
+    {
+      title: "Syntax highlighting",
+      description:
+        "A plugin changes how Markdown is read and rendered. Snippets in its `fences` draw code blocks, by language. This one names the language and colors the code with [highlight.js](https://highlightjs.org), loading only the languages it needs. Import one of its themes for the colors. Other languages show as plain code.",
+      source: highlightingSource,
+      component: HighlightingExample,
+    },
+    {
+      title: "Diagrams",
+      description:
+        "This plugin draws `mermaid` code blocks as diagrams, and loads Mermaid only when there's one to draw.",
+      source: diagramsSource,
+      component: DiagramsExample,
     },
   ],
   accessibility: [
@@ -72,6 +90,13 @@ export const docs: ComponentDocs = {
           description: "Turns single line breaks into `<br>`, as in chat apps.",
         },
         {
+          name: "plugins",
+          type: "MarkdownPlugin[]",
+          default: "[]",
+          description:
+            "Adds syntax and changes how it renders. Later plugins win.",
+        },
+        {
           name: "el",
           type: "HTMLElement",
           description: "Bindable. The outer `<div>`.",
@@ -82,12 +107,37 @@ export const docs: ComponentDocs = {
     {
       name: "Snippets",
       description:
-        "Each snippet replaces how one kind of element renders. It receives `{ token, children }`: the marked token, whose type is listed below, and a snippet that renders the element's content. Link and image URLs in tokens are already cleaned.",
-      rows: SNIPPETS.map(([name, token, description]) => ({
+        "Each snippet replaces how one kind of element renders. It receives `{ token, children }`: the token, with its `type`, `text` and nested `tokens`, and a snippet that renders the element's content. Link and image URLs in tokens are already cleaned.",
+      rows: SNIPPETS.map(([name, description]) => ({
         name,
-        type: `Tokens.${token}`,
+        type: `MarkdownTokens["${name}"]`,
         description,
       })),
+    },
+    {
+      name: "MarkdownPlugin",
+      description:
+        "Keep a plugin outside the component that uses it, or in a `const`, so it isn't made again on every change.",
+      rows: [
+        {
+          name: "grammar",
+          type: "MarkdownExtension",
+          description:
+            "New syntax, as an extension of [Lezer's Markdown parser](https://github.com/lezer-parser/markdown).",
+        },
+        {
+          name: "nodes",
+          type: "Record<string, Snippet>",
+          description:
+            "Renders the grammar's nodes, by name. A node without a snippet renders what's inside it.",
+        },
+        {
+          name: "fences",
+          type: "Record<string, Snippet>",
+          description: "Renders fenced code blocks, by language.",
+        },
+      ],
+      note: "`parseMarkdown(value, { plugins })` returns the tokens without rendering them, to look something up in the text.",
     },
   ],
 };
