@@ -127,7 +127,6 @@ test.describe("Radio Group Component Tests", () => {
     const submitted = page.getByText(/^Submitted size=/);
     await addToCart.click();
     await expect(submitted).toHaveCount(0);
-    // Firefox's validation bubble opens below Small and swallows clicks on Medium.
     await page
       .getByRole("radiogroup", { name: "Size (required)" })
       .getByRole("radio", { name: "Small" })

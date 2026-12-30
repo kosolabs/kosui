@@ -51,6 +51,7 @@ test.describe("Theme Generator Tests", () => {
           "--md-sys-color-primary",
         ),
       );
+    await expect.poll(site).not.toBe("");
     const kosui = await site();
     const reset = page.getByRole("button", { name: "Reset to Kosui's colors" });
     await expect(reset).toBeDisabled();
