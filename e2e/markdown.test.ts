@@ -167,4 +167,9 @@ test.describe("Markdown Component Tests", () => {
       section.getByRole("link", { name: "announcement" }),
     ).toHaveAttribute("target", "_blank");
   });
+
+  test("a plugin draws code blocks in its language", async ({ page }) => {
+    const example = page.getByTestId("example").filter({ hasText: "steps" });
+    await expect(example.locator("svg").first()).toContainText("Test");
+  });
 });

@@ -2,14 +2,13 @@
   import { cn, type ClassName, type ElementRef } from "#lib/utils.js";
   import type { HTMLAttributes } from "svelte/elements";
   import MarkdownTokens from "./markdown-tokens.svelte";
-  import { parse } from "./parse.js";
+  import { parseMarkdown, type MarkdownOptions } from "./parse.js";
   import type { MarkdownRenderers } from "./types.js";
 
   export type MarkdownProps = {
     value: string;
-    gfm?: boolean;
-    breaks?: boolean;
-  } & MarkdownRenderers &
+  } & MarkdownOptions &
+    MarkdownRenderers &
     ElementRef &
     ClassName &
     Omit<HTMLAttributes<HTMLDivElement>, "children">;
@@ -20,6 +19,7 @@
     value,
     gfm = true,
     breaks = false,
+    plugins = [],
     el = $bindable(),
     class: className,
     blockquote,
@@ -43,7 +43,7 @@
     ...restProps
   }: MarkdownProps = $props();
 
-  const tokens = $derived(parse(value, { gfm, breaks }));
+  const tokens = $derived(parseMarkdown(value, { gfm, breaks, plugins }));
   const renderers: MarkdownRenderers = $derived({
     blockquote,
     br,
@@ -71,5 +71,5 @@
   class={cn("flex flex-col gap-3 wrap-break-word", className)}
   {...restProps}
 >
-  <MarkdownTokens {tokens} {renderers} />
+  <MarkdownTokens {tokens} {plugins} {renderers} />
 </div>
