@@ -78,7 +78,11 @@
     ".cm-scroller": { fontFamily: "inherit", lineHeight: "inherit" },
     ".cm-content": { caretColor: "currentColor", padding: "0.75rem 0" },
     ".cm-line": { padding: "0 1rem" },
-    ".cm-placeholder": { color: "var(--md-sys-color-on-surface-variant)" },
+    ".cm-placeholder": {
+      color: "var(--md-sys-color-on-surface-variant)",
+      // As an inline block, one that wraps makes the caret as tall as itself.
+      display: "inline",
+    },
   });
 
   const languageData = defineLanguageFacet();
