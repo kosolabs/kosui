@@ -1,5 +1,20 @@
 # kosui
 
+## [0.17.0](https://github.com/kosolabs/kosui/compare/v0.16.0...v0.17.0) (2026-12-30)
+
+
+### Features
+
+* CommandPalette groups actions under category headings ([#392](https://github.com/kosolabs/kosui/issues/392)) ([779e6b8](https://github.com/kosolabs/kosui/commit/779e6b80a11169dcd9eda97b7f1e85c34e77b3fe))
+* List rows lift and follow the pointer when dragged ([#384](https://github.com/kosolabs/kosui/issues/384)) ([8902485](https://github.com/kosolabs/kosui/commit/890248573e13a3de1e3cf51db690247e80ccedb5))
+* Support Safari on iOS 18 with polyfills ([#394](https://github.com/kosolabs/kosui/issues/394)) ([ea4f620](https://github.com/kosolabs/kosui/commit/ea4f6206d4b52a55bf76ff3e7c637d09dca72a1a))
+
+
+### Bug Fixes
+
+* Buttons hide at the same moment as their container ([#383](https://github.com/kosolabs/kosui/issues/383)) ([015a0f5](https://github.com/kosolabs/kosui/commit/015a0f555da49ec564732c7154fe753edb967188))
+* Require Svelte 5.56.5 and replace syntax Svelte deprecated ([#396](https://github.com/kosolabs/kosui/issues/396)) ([a949b36](https://github.com/kosolabs/kosui/commit/a949b3619ff797d2285a124d9ac6cb6f2ae172fa))
+
 ## [0.16.0](https://github.com/kosolabs/kosui/compare/v0.15.0...v0.16.0) (2026-12-19)
 
 
