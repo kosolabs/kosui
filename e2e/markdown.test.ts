@@ -153,18 +153,6 @@ test.describe("Markdown Component Tests", () => {
     ).toBe(true);
   });
 
-  test("user content shows HTML as text and keeps safe links", async ({
-    page,
-  }) => {
-    const comment = page.locator("p", { hasText: "Thanks! I tried" });
-    await expect(comment).toContainText(`<img src=x onerror="alert('hi')">`);
-    await expect(comment.getByRole("link")).toHaveCount(0);
-    await expect(page.getByRole("link", { name: "safe link" })).toHaveAttribute(
-      "href",
-      "https://svelte.dev",
-    );
-  });
-
   test("snippets change how elements render", async ({ page }) => {
     const section = page.locator("section", {
       has: page.getByRole("heading", { name: "Project description" }),

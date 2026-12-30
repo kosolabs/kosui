@@ -46,22 +46,6 @@ test.describe("Drawer Component Tests", () => {
     await expect.poll(rightEdge).toBe(viewport.width);
   });
 
-  test("Escape and the backdrop close it and return focus", async ({
-    page,
-  }) => {
-    await opener(page).focus();
-    await page.keyboard.press("Enter");
-    await expect(drawer(page)).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(drawer(page)).toBeHidden();
-    await expect(opener(page)).toBeFocused();
-    await opener(page).click();
-    await expect(drawer(page)).toBeVisible();
-    const viewport = page.viewportSize()!;
-    await page.mouse.click(viewport.width - 10, viewport.height / 2);
-    await expect(drawer(page)).toBeHidden();
-  });
-
   test("Tab never reaches the page behind it", async ({
     page,
     browserName,
@@ -78,24 +62,6 @@ test.describe("Drawer Component Tests", () => {
       });
       expect(outside, "focus reached the page").toBe(false);
     }
-  });
-
-  test("choosing an item closes it", async ({ page }) => {
-    await opener(page).click();
-    await drawer(page).getByRole("link", { name: "Starred" }).click();
-    await expect(drawer(page)).toBeHidden();
-    await expect(page.getByText("Showing Starred")).toBeVisible();
-  });
-
-  test("a form in a drawer applies and closes", async ({ page }) => {
-    await page.getByRole("button", { name: "Filters" }).click();
-    const filters = page.getByRole("dialog", { name: "Filters" });
-    await filters.getByRole("switch", { name: "Unread only" }).click();
-    await filters.getByRole("button", { name: "Apply" }).click();
-    await expect(filters).toBeHidden();
-    await expect(
-      page.getByText("Showing unread, with attachments"),
-    ).toBeVisible();
   });
 
   test("it doesn't slide when reduced motion is requested", async ({

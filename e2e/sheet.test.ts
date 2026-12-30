@@ -94,17 +94,6 @@ test.describe("Sheet Component Tests", () => {
     await expect(opener(page)).toBeFocused();
   });
 
-  test("a side sheet becomes a bottom sheet on a phone", async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 800 });
-    await opener(page).click();
-    await expect
-      .poll(async () => {
-        const box = await sheet(page).boundingBox();
-        return [box!.x, box!.width, Math.round(box!.y + box!.height)];
-      })
-      .toEqual([0, 390, 800]);
-  });
-
   test("side sheets move to the bottom below Tailwind's sm breakpoint", async ({
     page,
   }) => {

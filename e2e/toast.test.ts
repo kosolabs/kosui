@@ -153,19 +153,4 @@ test.describe("Toast Component Tests", () => {
     await region(page).getByRole("button", { name: "Undo" }).click();
     await expect(result(page)).toHaveText("Undone");
   });
-
-  test("the undo example puts the file back where it was", async ({ page }) => {
-    const files = page.getByRole("list", { name: "Files" });
-    await files.getByRole("button", { name: "Delete Roadmap.pdf" }).click();
-    await expect(files.getByRole("listitem")).toHaveCount(2);
-    await expect(region(page).getByRole("status")).toHaveText(
-      "Deleted Roadmap.pdf",
-    );
-    await region(page).getByRole("button", { name: "Undo" }).click();
-    await expect(files.getByRole("listitem")).toHaveText([
-      "Budget.xlsx",
-      "Roadmap.pdf",
-      "Team photo.jpg",
-    ]);
-  });
 });

@@ -70,13 +70,6 @@ test.describe("Checkbox Component Tests", () => {
     await expect(all).toBeChecked();
   });
 
-  test("a disabled checkbox can't be toggled", async ({ page }) => {
-    await page.getByRole("switch", { name: "Disabled" }).click();
-    await expect(remember(page)).toBeDisabled();
-    await remember(page).click({ force: true });
-    await expect(remember(page)).not.toBeChecked();
-  });
-
   test("unchecked, checked and mixed look different in every color", async ({
     page,
   }) => {

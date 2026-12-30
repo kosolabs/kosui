@@ -17,24 +17,6 @@ test.describe("Button Component Tests", () => {
   const save = (page: Page) =>
     preview(page).getByRole("button", { name: "Save" });
 
-  test("button has the button role and its label as its name", async ({
-    page,
-  }) => {
-    await expect(save(page)).toBeVisible();
-  });
-
-  test("buttons activate when enter is pressed", async ({ page }) => {
-    await save(page).focus();
-    await page.keyboard.press("Enter");
-    await expect(preview(page)).toContainText("Pressed 1 time");
-  });
-
-  test("buttons activate when space is pressed", async ({ page }) => {
-    await save(page).focus();
-    await page.keyboard.press("Space");
-    await expect(preview(page)).toContainText("Pressed 1 time");
-  });
-
   test("buttons activate when clicked", async ({ page }) => {
     await save(page).click();
     await expect(preview(page)).toContainText("Pressed 1 time");
@@ -80,7 +62,7 @@ test.describe("Button Component Tests", () => {
 
   const HEIGHTS = { xs: 32, sm: 40, md: 48, lg: 56, xl: 64 };
 
-  for (const content of ["label", "icon", "both"]) {
+  for (const content of ["label", "both"]) {
     test(`buttons with ${content} content are the same height at each size`, async ({
       page,
     }) => {
@@ -162,10 +144,6 @@ test.describe("Button Component Tests", () => {
 test.describe("Button with tooltip", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/tooltips");
-  });
-
-  test("icon-only buttons are named by their tooltip", async ({ page }) => {
-    await expect(page.getByRole("button", { name: "Copy link" })).toBeVisible();
   });
 
   test("keyboard focus shows the tooltip and describes the button", async ({

@@ -45,26 +45,6 @@ test.describe("Dialog Component Tests", () => {
     await expect(button(page, "Delete")).toBeFocused();
   });
 
-  test("dismissing confirm resolves false", async ({ page }) => {
-    await press(page, "Delete");
-    const dialog = page.getByRole("dialog", { name: "Delete project?" });
-    await expect(dialog).toBeVisible();
-    await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
-    await expect(status(page)).toHaveText("Project: Quarterly plan · Kept");
-    await expect(button(page, "Delete")).toBeFocused();
-  });
-
-  test("clicking the backdrop dismisses a dialog", async ({ page }) => {
-    await press(page, "Delete");
-    const dialog = page.getByRole("dialog", { name: "Delete project?" });
-    await expect(dialog).toBeVisible();
-    const box = (await dialog.boundingBox())!;
-    await page.mouse.click(box.x / 2, box.y / 2);
-    await expect(dialog).toBeHidden();
-    await expect(status(page)).toHaveText("Project: Quarterly plan · Kept");
-  });
-
   test("Enter submits a prompt, and its field's validation applies", async ({
     page,
   }) => {

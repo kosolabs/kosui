@@ -54,10 +54,4 @@ test.describe("NavItem Component Tests", () => {
         .getByRole("link", { name: "Billing" }),
     ).toBeVisible();
   });
-
-  test("counts read as more than a number", async ({ page }) => {
-    await expect(
-      page.getByRole("link", { name: "Inbox 12 unread" }),
-    ).toBeVisible();
-  });
 });

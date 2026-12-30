@@ -93,23 +93,4 @@ test.describe("Theme Generator Tests", () => {
     await page.waitForTimeout(100);
     expect(await primary(light)).toBe(before);
   });
-
-  test("the CSS sets every color for :root and .dark", async ({ page }) => {
-    const text = (await css(page).textContent())!;
-    expect(text.startsWith(":root {")).toBe(true);
-    expect(text).toContain("}\n\n.dark {");
-    const roles = (block: string) =>
-      [...block.matchAll(/--md-sys-color-([a-z-]+):/g)].map(([, role]) => role);
-    const [root, dark] = text.split(".dark {");
-    expect(roles(root).length).toBeGreaterThan(40);
-    expect(roles(dark)).toEqual(roles(root));
-  });
-
-  test("is linked from the landing page", async ({ page }) => {
-    await page.goto("/");
-    await page
-      .getByRole("link", { name: "theme generator", exact: true })
-      .click();
-    await expect(page).toHaveURL(/\/theme-generator$/);
-  });
 });

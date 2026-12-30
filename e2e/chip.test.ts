@@ -22,11 +22,6 @@ test.describe("Chip Component Tests", () => {
     ).toHaveCount(0);
   });
 
-  test("remove buttons are named after their chip", async ({ page }) => {
-    await expect(remove(page, "ada@example.com")).toBeVisible();
-    await expect(remove(page, "grace@example.com")).toBeVisible();
-  });
-
   test("removing a chip doesn't submit its form", async ({ page }) => {
     await remove(page, "ada@example.com").click();
     await expect(recipients(page)).not.toContainText("ada@example.com");

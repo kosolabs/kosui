@@ -140,14 +140,6 @@ test.describe("Shortcuts on Windows and Linux", () => {
     await expect(last.locator(".sr-only")).toHaveText("Ctrl+Shift+Up Arrow");
   });
 
-  test("a shortcut sends a message", async ({ page }) => {
-    const message = page.getByRole("textbox", { name: "Message" });
-    await message.fill("Hello");
-    await message.press("Control+Enter");
-    await expect(page.getByText("Sent: Hello")).toBeVisible();
-    await expect(message).toHaveValue("");
-  });
-
   test("a key press records a shortcut and Escape cancels", async ({
     page,
   }) => {

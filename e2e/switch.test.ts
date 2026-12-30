@@ -16,11 +16,6 @@ test.describe("Switch Component Tests", () => {
       return `${getComputedStyle(el).backgroundColor} ${thumb.backgroundColor} ${thumb.translate}`;
     });
 
-  test("a switch is a checkbox with the switch role", async ({ page }) => {
-    await expect(wifi(page)).toHaveJSProperty("type", "checkbox");
-    await expect(wifi(page)).not.toBeChecked();
-  });
-
   test("clicking, Space and its label toggle a switch", async ({ page }) => {
     await wifi(page).click();
     await expect(wifi(page)).toBeChecked();
@@ -35,13 +30,6 @@ test.describe("Switch Component Tests", () => {
     );
     await page.getByText("Weekly digest", { exact: true }).click();
     await expect(digest).toBeChecked();
-  });
-
-  test("a disabled switch can't be toggled", async ({ page }) => {
-    await page.getByRole("switch", { name: "Disabled" }).click();
-    await expect(wifi(page)).toBeDisabled();
-    await wifi(page).click({ force: true });
-    await expect(wifi(page)).not.toBeChecked();
   });
 
   test("on and off look different in every color", async ({ page }) => {

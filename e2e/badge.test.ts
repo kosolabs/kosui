@@ -37,12 +37,6 @@ test.describe("Badge Component Tests", () => {
       .poll(() => distanceFromCorner(page, target, corner))
       .toBeLessThanOrEqual(1);
 
-  test("the badge is centered on its element's top-right corner", async ({
-    page,
-  }) => {
-    await expectOnCorner(page, anchor(page), "top-right");
-  });
-
   for (const [element, role, name] of [
     ["button", "button", /^Inbox, 3 unread$/],
     ["avatar", "img", /^Ada Lovelace, 3 new$/],

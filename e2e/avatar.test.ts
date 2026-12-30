@@ -11,14 +11,12 @@ test.describe("Avatar Component Tests", () => {
   const avatar = (page: Page) =>
     preview(page).getByRole("img", { name: "Ada Lovelace" });
 
-  for (const content of ["image", "initials", "icon", "broken image"]) {
-    test(`an avatar showing ${content} is an image named by alt`, async ({
-      page,
-    }) => {
-      await choose(page, "Content", content);
-      await expect(avatar(page)).toBeVisible();
-    });
-  }
+  test("an avatar showing an icon is an image named by alt", async ({
+    page,
+  }) => {
+    await choose(page, "Content", "icon");
+    await expect(avatar(page)).toBeVisible();
+  });
 
   test("a picture fills the avatar, cropped to its shape", async ({ page }) => {
     const img = avatar(page).locator("img");
@@ -33,15 +31,12 @@ test.describe("Avatar Component Tests", () => {
     await expect(img).toHaveCSS("object-fit", "cover");
   });
 
-  test("a broken picture falls back to the initials", async ({ page }) => {
+  test("a broken picture falls back to the initials until a new one loads", async ({
+    page,
+  }) => {
     await choose(page, "Content", "broken image");
     await expect(avatar(page)).toHaveText("AL");
     await expect(avatar(page).locator("img")).toHaveCount(0);
-  });
-
-  test("a new picture loads after a broken one", async ({ page }) => {
-    await choose(page, "Content", "broken image");
-    await expect(avatar(page)).toHaveText("AL");
     await choose(page, "Content", "image");
     await expect(avatar(page).locator("img")).toBeVisible();
   });
