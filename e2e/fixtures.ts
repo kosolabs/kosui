@@ -1,6 +1,7 @@
 import {
   test as isolated,
   type Browser,
+  type BrowserContext,
   type BrowserContextOptions,
   type Locator,
   type Page,
@@ -44,13 +45,33 @@ const shared = isolated.extend<object, { pages: Map<string, SharedPage> }>({
   },
 });
 
-export const test = process.env.E2E_ISOLATE ? isolated : shared;
+const loaded = isolated.extend({
+  context: async ({ context }, use) => {
+    await hideValidationBubbles(context);
+    await use(context);
+  },
+});
+
+export const test = process.env.E2E_ISOLATE ? loaded : shared;
+
+/**
+ * The bubble a browser shows on an invalid field can cover what a test clicks
+ * next, and WebKit on CI's Macs freezes the page while it opens. The field
+ * still becomes invalid without it.
+ */
+function hideValidationBubbles(context: BrowserContext) {
+  return context.addInitScript(() =>
+    addEventListener("invalid", (event) => event.preventDefault(), true),
+  );
+}
 
 async function openSharedPage(
   browser: Browser,
   options: BrowserContextOptions,
 ): Promise<SharedPage> {
-  const page = await (await browser.newContext(options)).newPage();
+  const context = await browser.newContext(options);
+  await hideValidationBubbles(context);
+  const page = await context.newPage();
   const entry: SharedPage = { page, spent: false };
   const load = page.goto.bind(page);
 
