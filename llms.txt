@@ -81,6 +81,7 @@ The full documentation in one file is at https://kosui.kosolabs.com/llms-full.tx
 - [Disclosure](https://kosui.kosolabs.com/disclosure.md): Content that opens under a summary, like an accordion.
 - [List](https://kosui.kosolabs.com/list.md): Rows of related items, like files or people.
 - [Markdown](https://kosui.kosolabs.com/markdown.md): Markdown that people write, rendered safely.
+- [Markdown Editor](https://kosui.kosolabs.com/markdown-editor.md): Markdown that renders as you write it.
 - [Shortcut](https://kosui.kosolabs.com/shortcuts.md): Keyboard shortcuts that work on every platform.
 - [Table](https://kosui.kosolabs.com/table.md): Rows and columns of data.
 - [Tree](https://kosui.kosolabs.com/tree.md): Items inside other items, like folders, opened and closed.
