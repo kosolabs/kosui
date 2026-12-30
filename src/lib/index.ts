@@ -32,6 +32,7 @@ export * from "./fab/index.js";
 export * from "./input/index.js";
 export * from "./link/index.js";
 export * from "./list/index.js";
+export * from "./markdown-editor/index.js";
 export * from "./markdown/index.js";
 export * from "./menu/index.js";
 export * from "./modal/index.js";
