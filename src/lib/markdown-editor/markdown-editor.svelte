@@ -74,7 +74,6 @@
     /^(?:aria-.*|autocapitalize|autocorrect|enterkeyhint|id|inputmode|lang|spellcheck|tabindex|translate)$/;
 
   const theme = EditorView.theme({
-    "&": { flex: "1 1 auto", minHeight: "0", width: "100%" },
     "&.cm-focused": { outline: "none" },
     ".cm-scroller": { fontFamily: "inherit", lineHeight: "inherit" },
     ".cm-content": { caretColor: "currentColor", padding: "0.75rem 0" },
@@ -183,6 +182,8 @@
           ],
         }),
       });
+      // Focusable by CodeMirror's tabindex, so a dialog would focus it on opening.
+      editor.scrollDOM.addEventListener("focus", () => editor.focus());
       view = editor;
       return () => {
         editor.destroy();
@@ -227,7 +228,7 @@
 <div
   bind:this={el}
   class={cn(
-    "flex min-w-0 flex-col overflow-hidden text-base wrap-break-word has-focus-visible:outline-2",
+    "grid min-w-0 grid-cols-1 grid-rows-1 overflow-hidden text-base wrap-break-word has-focus-visible:outline-2",
     VARIANTS[variant],
     OUTLINES[color],
     "has-aria-invalid:border-m3-error has-aria-invalid:outline-m3-error",

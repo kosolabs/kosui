@@ -145,3 +145,40 @@ test("a plugin draws a code block until it's clicked", async ({ page }) => {
   await expect(editor.locator("svg")).toHaveCount(0);
   await expect(editor).toContainText("Write --> Test --> Ship");
 });
+
+async function openNote(page: Page) {
+  await page.getByRole("button", { name: "Write a note" }).click();
+  const dialog = page.getByRole("dialog", { name: "Note" });
+  const note = dialog.getByRole("textbox");
+  await expect(note).toBeFocused();
+  return { dialog, note };
+}
+
+test("typing works as soon as a dialog with an editor opens", async ({
+  page,
+}) => {
+  const { note } = await openNote(page);
+  await page.keyboard.type("Hello");
+  await expect(note).toHaveText("Hello");
+});
+
+test("clicking below the text of a tall editor puts the cursor in it", async ({
+  page,
+}) => {
+  const { dialog, note } = await openNote(page);
+  await page.keyboard.type("Hello");
+  const { x, y } = (await note.boundingBox())!;
+  await dialog.getByRole("button", { name: "Cancel" }).focus();
+  await page.mouse.click(x + 100, y + 190);
+  await expect(note).toBeFocused();
+  await page.keyboard.type("!");
+  await expect(note).toHaveText("Hello!");
+});
+
+test("text taller than the editor scrolls", async ({ page }) => {
+  const { dialog, note } = await openNote(page);
+  for (let line = 0; line < 40; line++) await page.keyboard.press("Enter");
+  await page.keyboard.type("The end");
+  await expect(note.getByText("The end")).toBeInViewport();
+  await expect(dialog.getByRole("button", { name: "Save" })).toBeInViewport();
+});
