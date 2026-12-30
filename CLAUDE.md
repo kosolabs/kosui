@@ -14,6 +14,8 @@ Once Shad is happy with it, and before pushing, run the lint, the build and the 
 
 Import `test` and `expect` from `e2e/fixtures.ts`, not `@playwright/test`, so tests share a loaded page locally. Change global state, like `<html>` attributes or document listeners, only through `page.evaluate`: the fixture then gives the next test a fresh page. `locator.evaluate` is for the elements under test.
 
+When a CI failure turns out to be a flake, add a comment to [#397](https://github.com/kosolabs/kosui/issues/397) before re-running the job, with the test, browser, run link, symptom and evidence. If the same test or symptom is already there, find the cause instead of only re-running.
+
 ## Keyboard Listeners
 
 Listen for document-wide keys with `events.on` from `#lib`, not `<svelte:window>` or `<svelte:document>`. `events` runs the newest listener first, so a page or an open dialog can claim a key with `stopImmediatePropagation()` before the docs site's own shortcuts, like the command palette's ⌘K, see it.
