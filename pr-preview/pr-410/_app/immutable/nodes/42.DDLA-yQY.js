@@ -1,8 +1,0 @@
-import{$ as e,B as m,C,P as r,R as i,dt as a,et as o,ht as s,it as c,kt as l,mt as u,nt as d,tt as f,vt as p}from"../chunks/DJf6i8BK.js";import{h}from"../chunks/_iRIJbyT.js";import{t}from"../chunks/DOugdUny.js";import{t as g}from"../chunks/DLs_O_zo.js";import{n,t as v}from"../chunks/BXkFiz9_.js";import{t as y}from"../chunks/1AIfn0CT.js";import{t as b}from"../chunks/Bmi3rCeL.js";var x=m(`<tr><td> </td><td> </td><td> </td></tr>`),S=m(`<thead><tr><th>Task</th><th>Owner</th><th>Status</th></tr></thead> <tbody></tbody>`,1);function _(m){let _=[{name:`Write the release notes`,owner:`Ada`,status:`In progress`},{name:`Fix the login redirect`,owner:`Grace`,status:`Done`},{name:`Review the new icons`,owner:`Alan`,status:`To do`}],w=s(`lg`);v(m,{get docs(){return b},playground:m=>{n(m,{component:m=>{t(m,{get size(){return c(w)},"aria-label":`Tasks`,children:(m,s)=>{var u=S(),p=d(o(u),2);C(p,21,()=>_,e=>e.name,(m,C)=>{var o=x(),s=e(o),u=f(s,!0),p=d(s),h=f(p,!0),t=d(p),g=f(t,!0);l(o),a(()=>{r(u,c(C).name),r(h,c(C).owner),r(g,c(C).status)}),i(m,o)}),l(p),i(m,u)},$$slots:{default:!0}})},controls:e=>{{let m=p(()=>[...h]);y(e,{get options(){return c(m)},label:`Size`,get value(){return c(w)},set value(e){u(w,e,!0)}})}},code:e=>{{let m=p(()=>({size:c(w),"aria-label":`Tasks`}));g(e,{component:`Table`,defaults:{size:`lg`},get values(){return c(m)},children:`<thead>
-  <tr><th>Task</th><th>Owner</th><th>Status</th></tr>
-</thead>
-<tbody>
-  <tr><td>Write the release notes</td><td>Ada</td><td>In progress</td></tr>
-  <tr><td>Fix the login redirect</td><td>Grace</td><td>Done</td></tr>
-  <tr><td>Review the new icons</td><td>Alan</td><td>To do</td></tr>
-</tbody>`})}},$$slots:{component:!0,controls:!0,code:!0}})},$$slots:{playground:!0}})}export{_ as component};
