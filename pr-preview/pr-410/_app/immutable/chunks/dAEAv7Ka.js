@@ -1,0 +1,1 @@
+export{i as load_css,r as start}from"./DS5_MP1k.js";
