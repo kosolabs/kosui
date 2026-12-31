@@ -2,7 +2,7 @@
 
 > Markdown that renders as you write it.
 
-MarkdownEditor edits Markdown as text and renders it in place. Marks like `**` show only around the cursor, and tables, code blocks, images and diagrams turn back into their source when you click them. What you write is never reformatted.
+MarkdownEditor edits Markdown as text and renders it in place. Marks like `**` show only around the cursor, and tables, code blocks, images and diagrams turn back into their source when you click them. Links open when you click them, and turn back into their source when you put the cursor beside them. What you write is never reformatted.
 
 It's built on [CodeMirror](https://codemirror.net), which only adds to your app's bundle if you use the editor.
 
@@ -223,8 +223,9 @@ A minimum height leaves room to write, and a maximum height makes long text scro
 ## Accessibility
 
 - The editor is a multiline text box. Name it with `aria-label` or `aria-labelledby`: a `<label>` can't name it, and a placeholder isn't a name.
-- Tab moves focus out of the editor, as in any text box. Ctrl+] and Ctrl+[ indent lines, or ⌘] and ⌘[ on a Mac.
-- Arrow keys step into rendered tables, code blocks, images and diagrams, so all of the source can be reached without a mouse.
+- Tab doesn't indent: it moves focus on, as in any text box. Ctrl+] and Ctrl+[ indent lines, or ⌘] and ⌘[ on a Mac.
+- Tab also stops at each rendered link, and Enter opens it. Safari needs Option+Tab, as for any link, and Firefox skips links in editable text.
+- Arrow keys step into rendered links, tables, code blocks, images and diagrams, so all of the source can be reached without a mouse.
 - Ctrl+B and Ctrl+I, or ⌘B and ⌘I, make text bold and italic. Enter continues a list, and ends it on an empty item.
 - Task list checkboxes can be ticked, and are named after their task.
 
