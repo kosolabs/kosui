@@ -91,6 +91,45 @@ test("Enter continues a list, and ends it on an empty item", async ({
   ]);
 });
 
+test("clicking a link opens it", async ({ page }) => {
+  await replace(page, "see [the *docs*](/markdown) now");
+  await update(page).getByRole("link", { name: "the docs" }).click();
+  await expect(page).toHaveURL(/\/markdown$/);
+});
+
+test("Enter opens a focused link", async ({ page, browserName }) => {
+  test.skip(
+    browserName === "firefox",
+    "Firefox can't focus a link in editable text",
+  );
+  await replace(page, "see [docs](/markdown) now");
+  await update(page).getByRole("link").press("Enter");
+  await expect(page).toHaveURL(/\/markdown$/);
+});
+
+test("clicking beside a link shows its source to edit", async ({ page }) => {
+  await replace(page, "[docs](/markdown)");
+  await page.keyboard.press("Enter");
+  const link = update(page).getByRole("link", { name: "docs" });
+  const { x, y, width, height } = (await link.boundingBox())!;
+  await page.mouse.click(x + width + 40, y + height / 2);
+  await expect(link).toHaveCount(0);
+  await update(page).getByText("/markdown").click();
+  await expect(update(page)).toContainText("[docs](/markdown)");
+  await expect(page).toHaveURL(/\/markdown-editor$/);
+});
+
+test("bare URLs, autolinks and links across lines are links", async ({
+  page,
+}) => {
+  await replace(page, "https://a.example <b@b.example> [c");
+  await page.keyboard.press("Enter");
+  await page.keyboard.type("d](https://c.example) end");
+  const links = update(page).getByRole("link");
+  await expect(links).toHaveText(["https://a.example", "b@b.example", /c\s+d/]);
+  await expect(links.nth(1)).toHaveAttribute("href", "mailto:b@b.example");
+});
+
 test("ticking a task changes its source", async ({ page }) => {
   await update(page).getByRole("checkbox", { name: "Update the docs" }).check();
   await page.getByRole("switch", { name: "Preview" }).click();
