@@ -1,4 +1,4 @@
-import{B as e,R as l,et as u,ht as c,it as i,mt as a,nt as o,vt as s}from"../chunks/DJf6i8BK.js";import{r,t}from"../chunks/DIB9_aiJ.js";import{f,m}from"../chunks/_iRIJbyT.js";import{n}from"../chunks/Cg0KRjx8.js";import{t as p}from"../chunks/DLs_O_zo.js";import{n as d,t as h}from"../chunks/BXkFiz9_.js";import{t as g}from"../chunks/CAH0-SVB.js";import{t as _}from"../chunks/1AIfn0CT.js";var v=e(`<!> <!> <!> <!> <!> <!>`,1);function y(e){let y=c(`# Weekly update
+import{B as e,R as l,et as u,ht as c,it as i,mt as a,nt as o,vt as s}from"../chunks/DJf6i8BK.js";import{r,t}from"../chunks/BzLnu8Mp.js";import{f,m}from"../chunks/_iRIJbyT.js";import{n}from"../chunks/Cg0KRjx8.js";import{t as p}from"../chunks/DLs_O_zo.js";import{n as d,t as h}from"../chunks/BXkFiz9_.js";import{t as g}from"../chunks/CAH0-SVB.js";import{t as _}from"../chunks/1AIfn0CT.js";var v=e(`<!> <!> <!> <!> <!> <!>`,1);function y(e){let y=c(`# Weekly update
 
 The new editor shipped with **bold**, *italic*, ~~strikethrough~~ and \`inline code\`.
 

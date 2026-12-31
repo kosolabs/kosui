@@ -225,6 +225,7 @@ A minimum height leaves room to write, and a maximum height makes long text scro
 - The editor is a multiline text box. Name it with `aria-label` or `aria-labelledby`: a `<label>` can't name it, and a placeholder isn't a name.
 - Tab doesn't indent: it moves focus on, as in any text box. Ctrl+] and Ctrl+[ indent lines, or ⌘] and ⌘[ on a Mac.
 - Tab also stops at each rendered link, and Enter opens it. Safari needs Option+Tab, as for any link, and Firefox skips links in editable text.
+- Ctrl+Enter, or ⌘Enter on a Mac, opens the link at the cursor in a new tab.
 - Arrow keys step into rendered links, tables, code blocks, images and diagrams, so all of the source can be reached without a mouse.
 - Ctrl+B and Ctrl+I, or ⌘B and ⌘I, make text bold and italic. Enter continues a list, and ends it on an empty item.
 - Task list checkboxes can be ticked, and are named after their task.
