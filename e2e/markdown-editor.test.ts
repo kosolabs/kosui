@@ -107,6 +107,18 @@ test("Enter opens a focused link", async ({ page, browserName }) => {
   await expect(page).toHaveURL(/\/markdown$/);
 });
 
+test("a shortcut opens the link at the cursor in a new tab", async ({
+  page,
+}) => {
+  await replace(page, "[docs](/markdown)");
+  const opened = page.context().waitForEvent("page");
+  await page.keyboard.press("ControlOrMeta+Enter");
+  const tab = await opened;
+  await expect(tab).toHaveURL(/\/markdown$/);
+  await tab.close();
+  await expect(update(page)).toHaveText("[docs](/markdown)");
+});
+
 test("clicking beside a link shows its source to edit", async ({ page }) => {
   await replace(page, "[docs](/markdown)");
   await page.keyboard.press("Enter");

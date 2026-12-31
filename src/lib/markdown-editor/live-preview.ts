@@ -16,6 +16,7 @@ import {
 import {
   Decoration,
   EditorView,
+  keymap,
   ViewPlugin,
   type DecorationSet,
   type WidgetType,
@@ -132,6 +133,7 @@ export function livePreview(options: LivePreviewOptions): Extension {
     EditorView.focusChangeEffect.of((_, focused) => setFocused.of(focused)),
     trackPointer,
     enterBlocks(field),
+    keymap.of([{ key: "Mod-Enter", run: (view) => openLink(view, options) }]),
   ];
 }
 
@@ -200,6 +202,24 @@ function enterBlocks(field: StateField<Preview>): Extension {
       return false;
     },
   });
+}
+
+/** Opens the link at the cursor in a new tab, as the key does on a link. */
+function openLink({ state }: EditorView, { read }: LivePreviewOptions) {
+  const { head } = state.selection.main;
+  const source = state.doc.toString();
+  const targets = linkTargets(syntaxTree(state), source);
+  for (const side of [-1, 1] as const) {
+    let node: SyntaxNode | null = syntaxTree(state).resolveInner(head, side);
+    for (; node; node = node.parent) {
+      if (!isLinkNode(node)) continue;
+      const [token] = read(node, source, targets);
+      if (token?.type !== "link" || !token.href) continue;
+      window.open(token.href, "_blank", "noopener");
+      return true;
+    }
+  }
+  return false;
 }
 
 function decorate(
@@ -321,8 +341,8 @@ class Decorator {
 
   /** Whether a node is a link with text to show, not part of another node. */
   #isLink(node: SyntaxNode): boolean {
-    if (node.name === "URL") return !URL_PARENTS.has(node.parent?.name ?? "");
-    if (node.name === "Autolink") return true;
+    if (!isLinkNode(node)) return false;
+    if (node.name !== "Link") return true;
     const { from, to } = linkText(node, this.#source);
     return from < to && !!this.#target(node);
   }
@@ -411,6 +431,11 @@ class Decorator {
 }
 
 const BULLET = new BulletWidget();
+
+function isLinkNode({ name, parent }: SyntaxNode): boolean {
+  if (name === "URL") return !URL_PARENTS.has(parent?.name ?? "");
+  return name === "Autolink" || name === "Link";
+}
 
 function isBlock(node: SyntaxNode): boolean {
   return node.type.is("Block");

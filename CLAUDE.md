@@ -38,6 +38,10 @@ Add anything you hand-roll or polyfill to `WORKAROUNDS` in `src/workarounds.test
 
 Style a list that drops down from a control with the `m3-menu` utility from `theme.css`, and its options with `m3-menu-item`, so Menu, Select, Autocomplete and anything new look the same. Each component adds only what's its own, like width or how an option shows it's highlighted.
 
+## Markdown Editor
+
+MarkdownEditor follows Obsidian's conventions, like its shortcuts and what shows as source while editing. When deciding how it should behave, find out what Obsidian does first, and raise it if something else seems better.
+
 ## Row Heights
 
 A row's height, whether a button, field, menu item or list item, comes from the shared size scale in the README's Shared Vocabulary, written as plain Tailwind classes like `h-10` or `py-2.5 text-sm`, so a `class` can override it. Never hard-code a height off the scale. If a component needs one the scale lacks, raise it rather than work around it.
