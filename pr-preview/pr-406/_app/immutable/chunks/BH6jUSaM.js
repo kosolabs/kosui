@@ -1,1 +1,0 @@
-import{n,r}from"./DJf6i8BK.js";import{t}from"./DZcdsECa.js";var e={name:`archive`,size:24,node:[[`rect`,{width:`20`,height:`5`,x:`2`,y:`3`,rx:`1`}],[`path`,{d:`M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8`}],[`path`,{d:`M10 12h4`}]]};e.node;var i=new Set([`$$slots`,`$$events`,`$$legacy`]);function a(a,o){let s=n(o,i);t(a,r(()=>s,{get icon(){return e}}))}export{a as t};
