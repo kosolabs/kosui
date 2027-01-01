@@ -1,5 +1,26 @@
 # kosui
 
+## [0.18.0](https://github.com/kosolabs/kosui/compare/v0.17.0...v0.18.0) (2027-01-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* Markdown's snippets receive Kosui's own `MarkdownTokens` instead of marked's `Tokens`. Most fields keep their names. A task list's checkbox is now `task` and `checked` on `listItem`, and `lang` on `code` is only the language, with the rest of the fence's text in `info`.
+
+### Features
+
+* Add MarkdownEditor ([#404](https://github.com/kosolabs/kosui/issues/404)) ([e66a499](https://github.com/kosolabs/kosui/commit/e66a499d158f75e323b27af6e29325aa6a6bedf4))
+* Ctrl+Enter or ⌘Enter opens the link at MarkdownEditor's cursor ([#410](https://github.com/kosolabs/kosui/issues/410)) ([c956998](https://github.com/kosolabs/kosui/commit/c95699818de1c3c88b6e03600f30e1fc6f9c212f))
+* Links in MarkdownEditor open when clicked ([#409](https://github.com/kosolabs/kosui/issues/409)) ([2e7fbd1](https://github.com/kosolabs/kosui/commit/2e7fbd1fd629a95f9f1d6d61cdd8054c9637d218))
+* Markdown plugins can add syntax and draw code blocks ([#403](https://github.com/kosolabs/kosui/issues/403)) ([301035c](https://github.com/kosolabs/kosui/commit/301035cd9ebb7ecd32084f86ca149a0ed9909bc7))
+
+
+### Bug Fixes
+
+* CommandPalette shows one scroll bar when a long list has shortcuts ([#411](https://github.com/kosolabs/kosui/issues/411)) ([03ff787](https://github.com/kosolabs/kosui/commit/03ff78785d8cf837f3533f98f6a70eebfd81b66d))
+* MarkdownEditor takes focus in a dialog and fills its height ([#407](https://github.com/kosolabs/kosui/issues/407)) ([b6854c6](https://github.com/kosolabs/kosui/commit/b6854c64fb1ca55700abdc3961292756f7399ec5))
+* MarkdownEditor's caret is one line tall beside a wrapped placeholder ([#408](https://github.com/kosolabs/kosui/issues/408)) ([8b26479](https://github.com/kosolabs/kosui/commit/8b26479dc1dd5886ae8d02bce566be51b736876e))
+
 ## [0.17.0](https://github.com/kosolabs/kosui/compare/v0.16.0...v0.17.0) (2026-12-30)
 
 
