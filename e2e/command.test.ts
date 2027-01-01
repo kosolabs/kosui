@@ -80,6 +80,15 @@ test.describe("Command Palette Tests", () => {
     await expect(opener(page)).toBeFocused();
   });
 
+  test("only the list scrolls when the actions don't fit", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 400 });
+    await open(page);
+    const overflow = (el: Element) => el.scrollHeight - el.clientHeight;
+    const listbox = palette(page).getByRole("listbox");
+    expect(await listbox.evaluate(overflow)).toBeGreaterThan(0);
+    expect(await palette(page).evaluate(overflow)).toBe(0);
+  });
+
   test("clicking an action runs it", async ({ page }) => {
     await open(page);
     await page.getByRole("option", { name: /Copy link/ }).click();

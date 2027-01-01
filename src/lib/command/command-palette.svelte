@@ -176,7 +176,7 @@
     id="{id}-listbox"
     role="listbox"
     aria-label={label}
-    class="grow overflow-y-auto p-2"
+    class="relative grow overflow-y-auto p-2"
   >
     {#each groups as { category, actions, start } (category)}
       {#if category}
