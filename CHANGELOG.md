@@ -1,5 +1,12 @@
 # kosui
 
+## [0.19.0](https://github.com/kosolabs/kosui/compare/v0.18.0...v0.19.0) (2027-01-01)
+
+
+### Features
+
+* Toasts tell timing out from being dismissed ([#412](https://github.com/kosolabs/kosui/issues/412)) ([f5a53b6](https://github.com/kosolabs/kosui/commit/f5a53b6abd62d5efe278a3caa1c68b299915ad24))
+
 ## [0.18.0](https://github.com/kosolabs/kosui/compare/v0.17.0...v0.18.0) (2027-01-01)
 
 
