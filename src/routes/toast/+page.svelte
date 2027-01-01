@@ -28,7 +28,7 @@
       action: action ? "Undo" : undefined,
       duration: DURATIONS[duration],
     });
-    result = acted ? "Undone" : "Dismissed";
+    result = acted === undefined ? "Timed out" : acted ? "Undone" : "Dismissed";
   }
 
   const options = $derived(

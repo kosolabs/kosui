@@ -61,7 +61,7 @@ test.describe("Toast Component Tests", () => {
     await expect(toast).toBeVisible();
     await page.mouse.move(0, 0);
     await expect(toast).toBeHidden({ timeout: 5000 });
-    await expect(result(page)).toHaveText("Dismissed");
+    await expect(result(page)).toHaveText("Timed out");
   });
 
   test("shows one at a time, in order", async ({ page }) => {
