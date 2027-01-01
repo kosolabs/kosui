@@ -58,7 +58,7 @@
     const entry = timing;
     if (!Number.isFinite(entry.remaining)) return;
     const started = performance.now();
-    const timer = setTimeout(() => toasts.settle(false), entry.remaining);
+    const timer = setTimeout(() => toasts.settle(undefined), entry.remaining);
     return () => {
       clearTimeout(timer);
       entry.remaining -= performance.now() - started;

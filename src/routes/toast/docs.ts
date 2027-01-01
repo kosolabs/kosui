@@ -13,14 +13,14 @@ export const docs: ComponentDocs = {
     {
       title: "Undo",
       description:
-        "`show` returns a promise that resolves with `true` if someone chose the action, and `false` if the toast timed out or was dismissed. Do the work right away and undo it if asked, rather than waiting for the toast to go.",
+        "`show` returns a promise that resolves with `true` if someone chose the action, `false` if they dismissed the toast, and `undefined` if it timed out. Do the work right away and undo it if asked, rather than waiting for the toast to go.",
       source: undoSource,
       component: UndoExample,
     },
     {
       title: "Withdraw",
       description:
-        "When what a toast offers goes away, abort its `signal`. The toast closes, or never shows if it's still waiting, and `show` resolves `false`.",
+        "When what a toast offers goes away, abort its `signal`. The toast closes, or never shows if it's still waiting, and `show` resolves `undefined`.",
       source: withdrawSource,
       component: WithdrawExample,
     },
@@ -57,7 +57,7 @@ export const docs: ComponentDocs = {
     {
       name: "getToasts().show(options)",
       description:
-        "Shows a toast, after any already showing or waiting. Returns `Promise<boolean>`: `true` if someone chose the action.",
+        "Shows a toast, after any already showing or waiting. Returns `Promise<boolean | undefined>`: `true` if someone chose the action, `false` if they dismissed the toast, and `undefined` if it timed out or was withdrawn.",
       rows: [
         {
           name: "message",

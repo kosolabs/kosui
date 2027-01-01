@@ -7,8 +7,14 @@ export type ToastOptions = {
   signal?: AbortSignal;
 };
 
+/**
+ * `true` if someone chose the action, `false` if they closed the toast, and
+ * `undefined` if it timed out or was withdrawn.
+ */
+export type ToastResult = boolean | undefined;
+
 export type ToastRequest = ToastOptions & {
-  resolve: (acted: boolean) => void;
+  resolve: (result: ToastResult) => void;
 };
 
 export class Toasts {
@@ -17,9 +23,9 @@ export class Toasts {
   #active: ToastRequest | undefined;
   #queue: ToastRequest[] = [];
 
-  show(options: ToastOptions): Promise<boolean> {
+  show(options: ToastOptions): Promise<ToastResult> {
     return new Promise((resolve) => {
-      if (options.signal?.aborted) return resolve(false);
+      if (options.signal?.aborted) return resolve(undefined);
       const request = { ...options, resolve };
       this.#queue.push(request);
       options.signal?.addEventListener("abort", () => this.#withdraw(request));
@@ -27,15 +33,15 @@ export class Toasts {
     });
   }
 
-  settle(acted: boolean) {
-    this.#active?.resolve(acted);
+  settle(result: ToastResult) {
+    this.#active?.resolve(result);
     this.#next();
   }
 
   #withdraw(request: ToastRequest) {
-    if (request === this.#active) return this.settle(false);
+    if (request === this.#active) return this.settle(undefined);
     this.#queue = this.#queue.filter((queued) => queued !== request);
-    request.resolve(false);
+    request.resolve(undefined);
   }
 
   #next() {
