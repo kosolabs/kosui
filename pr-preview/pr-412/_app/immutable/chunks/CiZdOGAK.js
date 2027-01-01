@@ -1,0 +1,1 @@
+import{Ct as e,St as n,t}from"./DJf6i8BK.js";import{t as r}from"./CAH0-SVB.js";function i(i,a){e(a,!0);let o=t(a,`disabled`,15);r(i,{label:`Disabled`,get value(){return o()},set value(e){o(e)}}),n()}export{i as t};
